@@ -1,5 +1,7 @@
+import { buildSprint, retainer, session, sprint, usd } from "../data/offers";
 import { publishedServices, servicePath } from "../data/services";
-import { CALENDLY_URL, HOME_DESCRIPTION, SITE_NAME } from "../data/site";
+import { CALENDLY_URL, CTA_LABEL, HOME_DESCRIPTION, SITE_NAME } from "../data/site";
+import { smallBusiness } from "../data/smallBusiness";
 import { workflowDemoPath, workflowPath } from "../data/workflowPaths";
 import { demoWorkflows, publishedWorkflows } from "./routes";
 import { absoluteUrl } from "./seo";
@@ -18,8 +20,17 @@ export function buildLlmsTxt(): string {
       ...publishedServices.map((s) => link(s.name, servicePath(s.slug), `${s.eyebrow}. ${s.line}`)),
     ].join("\n"),
     [
-      "## Automations",
+      "## Pricing",
       "",
+      `- ${sprint.name}: ${usd(sprint.price)} fixed fee. ${sprint.guarantee}`,
+      `- ${retainer.name}: ${usd(retainer.monthlyPrice)} per month.`,
+      `- ${buildSprint.name}: from ${usd(buildSprint.fromPrice)}, for retainer clients, one at a time.`,
+      `- ${session.name}: ${usd(session.price)}, with a written summary.`,
+    ].join("\n"),
+    [
+      "## Small business automations",
+      "",
+      link(smallBusiness.name, smallBusiness.path, `${smallBusiness.eyebrow}. ${smallBusiness.line}`),
       ...publishedWorkflows().map((w) => link(w.label, workflowPath(w.slug), w.cardSummary)),
     ].join("\n"),
     [
@@ -33,7 +44,7 @@ export function buildLlmsTxt(): string {
         ),
       ),
     ].join("\n"),
-    ["## Contact", "", `- [Book a 30-minute call](${CALENDLY_URL})`].join("\n"),
+    ["## Contact", "", `- [${CTA_LABEL}](${CALENDLY_URL})`].join("\n"),
   ];
   return `${sections.join("\n\n")}\n`;
 }

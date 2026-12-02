@@ -1,16 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { demoRegistry } from "../demos/registry";
 import { showcaseRegistry } from "../showcases/registry";
+import { objections } from "./objections";
+import { CAPACITY, FOUNDING_SLOTS, retainer, sprint, usd } from "./offers";
 import { getService, publishedServices, servicePath, services } from "./services";
+import { smallBusiness } from "./smallBusiness";
 import { SITE_SHORT_NAME } from "./site";
 import { workflows } from "./workflows";
 
 describe("services", () => {
-  it("lists the three service lines in home-page order", () => {
+  it("lists the startup path in order: the Sprint, then the retainer", () => {
     expect(publishedServices.map((s) => s.slug)).toEqual([
-      "automated-workflows",
-      "ai-integration",
-      "technical-consulting",
+      "ai-strategy-sprint",
+      "fractional-ai-lead",
     ]);
   });
 
@@ -20,8 +22,11 @@ describe("services", () => {
   });
 
   it("has unique, non-empty meta titles and descriptions of sane length", () => {
-    const titles = services.map((s) => s.metaTitle);
-    const descriptions = services.map((s) => s.metaDescription);
+    const titles = [...services.map((s) => s.metaTitle), smallBusiness.metaTitle];
+    const descriptions = [
+      ...services.map((s) => s.metaDescription),
+      smallBusiness.metaDescription,
+    ];
     expect(new Set(titles).size).toBe(titles.length);
     expect(new Set(descriptions).size).toBe(descriptions.length);
     for (const d of descriptions) {
@@ -31,15 +36,49 @@ describe("services", () => {
   });
 
   it("keeps every meta title, with the site suffix, within 60 characters", () => {
-    for (const s of services) {
-      expect(`${s.metaTitle} | ${SITE_SHORT_NAME}`.length, s.slug).toBeLessThanOrEqual(60);
+    for (const title of [...services.map((s) => s.metaTitle), smallBusiness.metaTitle]) {
+      expect(`${title} | ${SITE_SHORT_NAME}`.length, title).toBeLessThanOrEqual(60);
     }
   });
 
   it("resolves paths and lookups", () => {
-    expect(servicePath("ai-integration")).toBe("/services/ai-integration");
-    expect(getService("ai-integration")?.name).toBe("AI Integration");
+    expect(servicePath("ai-strategy-sprint")).toBe("/services/ai-strategy-sprint");
+    expect(getService("fractional-ai-lead")?.name).toBe("Fractional AI Lead");
     expect(getService("nope")).toBeUndefined();
+  });
+});
+
+describe("offers", () => {
+  it("prices the services from the offer ladder, not from a second copy", () => {
+    expect(getService("ai-strategy-sprint")?.price).toBe(sprint.price);
+    expect(getService("fractional-ai-lead")?.price).toBe(retainer.monthlyPrice);
+  });
+
+  it("keeps founding prices below full prices", () => {
+    expect(sprint.foundingPrice).toBeLessThan(sprint.price);
+    expect(retainer.foundingMonthlyPrice).toBeLessThan(retainer.monthlyPrice);
+  });
+
+  it("states capacity and founding slots as real, small limits", () => {
+    expect(CAPACITY).toEqual({ retainers: 3, sprints: 1 });
+    expect(FOUNDING_SLOTS).toBe(3);
+  });
+
+  it("formats dollars with a thousands separator", () => {
+    expect(usd(3000)).toBe("$3,000");
+    expect(usd(500)).toBe("$500");
+  });
+
+  it("lists the six Sprint deliverables", () => {
+    expect(sprint.deliverables).toHaveLength(6);
+  });
+});
+
+describe("objections", () => {
+  it("answers the four objections, each with a unique question", () => {
+    expect(objections).toHaveLength(4);
+    expect(new Set(objections.map((o) => o.q)).size).toBe(4);
+    for (const o of objections) expect(o.a.length).toBeGreaterThan(40);
   });
 });
 

@@ -23,8 +23,20 @@ test("next/link navigates in the browser, without reloading the document", async
     (window as unknown as { __clientNavMarker?: string }).__clientNavMarker = "alive";
   });
 
-  await page.getByRole("banner").getByRole("link", { name: "Automations" }).click();
-  await expect(page).toHaveURL("/services/automated-workflows");
+  await page.getByRole("banner").getByRole("link", { name: "Sprint", exact: true }).click();
+  await expect(page).toHaveURL("/services/ai-strategy-sprint");
+  await expect(page.locator("h1")).toHaveText("Two weeks to an AI plan you can show your board");
+  expect(
+    await page.evaluate(() => (window as unknown as { __clientNavMarker?: string }).__clientNavMarker),
+  ).toBe("alive");
+
+  // The small-business section is off the header; the footer still reaches it.
+  await waitForHydration(page);
+  await page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "Small business automations" })
+    .click();
+  await expect(page).toHaveURL("/small-business");
   await expect(page.locator("h1")).toHaveText(
     "Put AI to work on the busywork your business runs on",
   );
@@ -34,8 +46,32 @@ test("next/link navigates in the browser, without reloading the document", async
 
   await waitForHydration(page);
   await page.getByRole("main").getByRole("link", { name: /Missed-Call Text-Back/ }).click();
-  await expect(page).toHaveURL("/services/automated-workflows/missed-call-text-back");
+  await expect(page).toHaveURL("/small-business/missed-call-text-back");
   await expect(page.locator("h1")).toHaveText("A missed call doesn't wait for you to call back");
 
   expect(errors).toEqual([]);
+});
+
+test("the header and every startup page carry the one call to action", async ({ page }) => {
+  const label = "Book a 20-minute AI strategy call";
+  for (const route of ["/", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"]) {
+    await page.goto(route);
+    const header = page.getByRole("banner").getByRole("link", { name: label });
+    await expect(header).toHaveAttribute("href", /^https:\/\/calendly\.com\//);
+    // The hero and the final CTA.
+    await expect(page.getByRole("main").getByRole("link", { name: label })).toHaveCount(2);
+  }
+});
+
+test("the home page says who Brian is and hides the scorecard form until it works", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("#about")).toContainText("Brian Flannery");
+  await expect(page.locator("#about")).toContainText("Staff AI engineer");
+  await expect(page.locator("form")).toHaveCount(0);
+  await expect(page.getByRole("banner").getByRole("link", { name: "About" })).toHaveAttribute(
+    "href",
+    "/#about",
+  );
 });

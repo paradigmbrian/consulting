@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { allRoutes } from "./routes";
+import { allRoutes, demoRoutes } from "./routes";
 
 interface Redirect {
   from: string;
@@ -57,13 +57,43 @@ describe("netlify.toml", () => {
     for (const r of redirects) expect(built.has(r.from), r.from).toBe(false);
   });
 
-  it("keeps the nine legacy demo redirects, each a 301 to a built page", () => {
+  it("makes every redirect a 301", () => {
+    for (const r of redirects) expect(r.status, r.from).toBe(301);
+  });
+
+  it("keeps the nine legacy demo redirects, each straight to a built demo", () => {
+    const demos = new Set(demoRoutes());
+    const legacy = redirects.filter((r) => r.from.startsWith("/demos/"));
+    expect(legacy).toHaveLength(9);
+    for (const r of legacy) expect(demos.has(r.to), r.to).toBe(true);
+  });
+
+  it("redirects the moved and retired pages, and nothing else", () => {
+    const rest = redirects
+      .filter((r) => !r.from.startsWith("/demos/"))
+      .map((r) => [r.from, r.to]);
+    expect(rest).toEqual([
+      ["/services/automated-workflows", "/small-business"],
+      ["/services/automated-workflows/*", "/small-business/:splat"],
+      ["/services/ai-integration", "/services/ai-strategy-sprint"],
+      ["/services/technical-consulting", "/"],
+    ]);
+  });
+
+  it("points every redirect at a built page, in one hop", () => {
     const built = new Set(allRoutes());
-    expect(redirects).toHaveLength(9);
+    const sources = new Set(redirects.map((r) => r.from));
     for (const r of redirects) {
-      expect(r.from.startsWith("/demos/"), r.from).toBe(true);
-      expect(r.status).toBe(301);
+      if (r.to.includes(":splat")) continue;
       expect(built.has(r.to), r.to).toBe(true);
+      expect(sources.has(r.to), `${r.from} chains through ${r.to}`).toBe(false);
     }
+  });
+
+  // Netlify applies a redirect only when no file exists at the old path.
+  it("builds nothing under the old small-business prefix the splat covers", () => {
+    const moved = allRoutes().filter((route) => route.startsWith("/small-business/"));
+    expect(moved).toHaveLength(18);
+    expect(allRoutes().some((r) => r.startsWith("/services/automated-workflows"))).toBe(false);
   });
 });

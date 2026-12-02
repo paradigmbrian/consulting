@@ -1,9 +1,9 @@
-import AiIntegration from "@/components/AiIntegration";
+import FractionalAiLead from "@/components/FractionalAiLead";
 import JsonLd from "@/components/JsonLd";
 import { requireService, servicePath } from "@/data/services";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-const service = requireService("ai-integration");
+const service = requireService("fractional-ai-lead");
 
 export const metadata = pageMetadata({
   title: service.metaTitle,
@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <>
-      <AiIntegration />
+      <FractionalAiLead />
       <JsonLd data={serviceJsonLd(service)} />
     </>
   );

@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { CALENDLY_URL } from "../data/site";
+import { publishedServices, servicePath } from "../data/services";
+import { CALENDLY_URL, CTA_LABEL } from "../data/site";
+import { smallBusiness } from "../data/smallBusiness";
 import "./Footer.css";
 
 const Footer = () => {
@@ -8,20 +10,22 @@ const Footer = () => {
       <div className="container">
         <div className="footer-content">
           <nav className="footer-links">
-            <Link href="/services/automated-workflows">Automations</Link>
-            <Link href="/services/ai-integration">AI integration</Link>
-            <Link href="/services/technical-consulting">
-              Technical consulting
-            </Link>
+            {publishedServices.map((service) => (
+              <Link key={service.slug} href={servicePath(service.slug)}>
+                {service.name}
+              </Link>
+            ))}
+            <Link href="/#about">About</Link>
+            <Link href={smallBusiness.path}>{smallBusiness.navLabel}</Link>
             <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
-              Book a call
+              {CTA_LABEL}
             </a>
           </nav>
           <p className="footer-text">
             © {new Date().getFullYear()} Paradigm Shift Software Development, LLC
           </p>
           <p className="footer-tagline">
-            AI-powered automation, built on the tools you already use.
+            AI strategy for startups, from a staff AI engineer who ships it.
           </p>
         </div>
       </div>
@@ -30,4 +34,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

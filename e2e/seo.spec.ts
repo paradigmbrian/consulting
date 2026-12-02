@@ -29,15 +29,20 @@ test("structured data by page type", async ({ page }) => {
     return blocks.map((b) => JSON.parse(b)["@type"] as string).sort();
   };
 
-  expect(await typesOn("/")).toEqual(["Organization", "WebSite"]);
-  expect(await typesOn("/services/ai-integration")).toEqual(["Organization", "Service", "WebSite"]);
-  expect(await typesOn("/services/automated-workflows")).toEqual([
+  expect(await typesOn("/")).toEqual(["FAQPage", "Organization", "Person", "WebSite"]);
+  expect(await typesOn("/services/ai-strategy-sprint")).toEqual([
+    "Organization", "Service", "WebSite",
+  ]);
+  expect(await typesOn("/services/fractional-ai-lead")).toEqual([
+    "Organization", "Service", "WebSite",
+  ]);
+  expect(await typesOn("/small-business")).toEqual([
     "FAQPage", "Organization", "Service", "WebSite",
   ]);
-  expect(await typesOn("/services/automated-workflows/missed-call-text-back")).toEqual([
+  expect(await typesOn("/small-business/missed-call-text-back")).toEqual([
     "BreadcrumbList", "FAQPage", "Organization", "Service", "WebSite",
   ]);
-  expect(await typesOn("/services/automated-workflows/missed-call-text-back/demo")).toEqual([
+  expect(await typesOn("/small-business/missed-call-text-back/demo")).toEqual([
     "BreadcrumbList", "Organization", "WebSite",
   ]);
 });

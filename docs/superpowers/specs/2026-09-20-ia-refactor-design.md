@@ -1,7 +1,7 @@
 # IA Refactor — Offers and Proof — Design
 
 **Date:** 2026-09-20
-**Status:** Draft for review
+**Status:** Superseded on 2026-12-02 by `2026-12-02-startup-positioning-design.md`. The three-service sorter this spec builds on no longer exists. Do not implement.
 **Spec 3 of 3.** Depends on spec 1 (`2026-09-20-next-migration-design.md`) and spec 2
 (`2026-09-20-blog-design.md`): server components, `src/lib/seo.ts`, the SEO build gate,
 `loadPosts()`, `PostCard`, and the `services` front-matter key.

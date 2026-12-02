@@ -14,20 +14,31 @@ describe("buildLlmsTxt", () => {
     expect(text).toMatch(/[^\n]\n$/);
   });
 
-  it("lists three services, nine automations, nine demos and a contact link", () => {
+  it("lists two services, four prices, the automations, nine demos and a contact link", () => {
     // trimEnd: the file's own trailing newline is not part of the last section.
     const section = (heading: string): string[] =>
       text.trimEnd().split(`## ${heading}\n\n`)[1].split("\n\n")[0].split("\n");
-    expect(section("Services")).toHaveLength(3);
-    expect(section("Automations")).toHaveLength(9);
+    expect(section("Services")).toHaveLength(2);
+    expect(section("Pricing")).toHaveLength(4);
+    // The index page, then the nine workflows.
+    expect(section("Small business automations")).toHaveLength(10);
     expect(section("Interactive demos")).toHaveLength(9);
     expect(section("Contact")).toHaveLength(1);
   });
 
   it("uses absolute URLs in markdown links", () => {
     expect(text).toContain(
-      "- [AI Integration](https://paradigmshiftdev.io/services/ai-integration): ",
+      "- [14-Day AI Strategy Sprint](https://paradigmshiftdev.io/services/ai-strategy-sprint): ",
     );
+    expect(text).toContain("- [AI Automations](https://paradigmshiftdev.io/small-business): ");
     expect(text).not.toMatch(/\]\(\//);
+  });
+
+  it("states the approved prices and the one call to action", () => {
+    expect(text).toContain("14-Day AI Strategy Sprint: $3,000 fixed fee.");
+    expect(text).toContain("Fractional AI Lead: $3,000 per month.");
+    expect(text).toContain("AI Build Sprint: from $8,000");
+    expect(text).toContain("90-minute AI Strategy Session: $500");
+    expect(text).toContain("- [Book a 20-minute AI strategy call](https://calendly.com/");
   });
 });

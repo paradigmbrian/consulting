@@ -1,69 +1,34 @@
-import { FaCalendarAlt } from "react-icons/fa";
-import Link from "next/link";
-import { CALENDLY_URL } from "../data/site";
-import { publishedServices, servicePath } from "../data/services";
-import AwWhyWorkWithMe from "./workflows/AwWhyWorkWithMe";
-import AwHowItWorks from "./workflows/AwHowItWorks";
-import AwFinalCta from "./workflows/AwFinalCta";
-import "./shared-sections.css";
-import "./Home.css";
+import { CAPACITY } from "../data/offers";
+import About from "./startup/About";
+import CaseStudy from "./startup/CaseStudy";
+import FinalCta from "./startup/FinalCta";
+import FoundingClients from "./startup/FoundingClients";
+import Objections from "./startup/Objections";
+import OfferPath from "./startup/OfferPath";
+import PageHero from "./startup/PageHero";
+import Problems from "./startup/Problems";
+import ScorecardSignup from "./startup/ScorecardSignup";
 
-const Home = () => {
-  return (
-    <>
-      <section className="home-hero">
-        <div className="container">
-          <div className="home-hero-content">
-            <p className="wf-eyebrow">Senior software expertise</p>
-            <h1 className="home-hero-title">
-              Real engineering, three ways to put it to work
-            </h1>
-            <p className="home-hero-subtitle">
-              AI automations, AI built into your product, and technical guidance
-              for founders — backed by 10+ years shipping production
-              software. Which are you?
-            </p>
-            <a
-              href={CALENDLY_URL}
-              className="home-hero-btn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaCalendarAlt className="home-hero-btn-icon" />
-              Book a call →
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="home-sorter">
-        <div className="container">
-          <div className="home-sorter-grid">
-            {publishedServices.map((service) => (
-              <Link
-                key={service.slug}
-                href={servicePath(service.slug)}
-                className={
-                  service.accent
-                    ? "home-service-card home-service-card-accent"
-                    : "home-service-card"
-                }
-              >
-                <p className="home-service-for">{service.eyebrow}</p>
-                <h2 className="home-service-name">{service.name}</h2>
-                <p className="home-service-line">{service.line}</p>
-                <span className="home-service-link">Explore →</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <AwWhyWorkWithMe />
-      <AwHowItWorks title="How we work" />
-      <AwFinalCta />
-    </>
-  );
-};
+const Home = () => (
+  <>
+    <PageHero
+      eyebrow="AI strategy for pre-seed to Series B startups"
+      title="Get your startup's AI strategy in line, from a staff AI engineer who ships it."
+      subtitle="For founders and CTOs who are spending on AI and can't yet say what it's returning."
+      note={`Free. I take at most ${CAPACITY.retainers} retainer clients and ${CAPACITY.sprints} sprint at a time.`}
+    />
+    <Problems />
+    <OfferPath />
+    <About />
+    <CaseStudy />
+    <FoundingClients />
+    <ScorecardSignup />
+    <Objections />
+    <FinalCta
+      title="Start with 20 minutes"
+      body="Tell me where your AI work stands. You'll know by the end of the call if the Sprint is worth it for you."
+    />
+  </>
+);
 
 export default Home;

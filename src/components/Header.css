@@ -71,6 +71,21 @@
   font-size: 0.9rem;
 }
 
+/* The full CTA label needs room; below 968px the short one shows instead. */
+.site-header-cta-short {
+  display: none;
+}
+
+@media (max-width: 968px) {
+  .site-header-cta-full {
+    display: none;
+  }
+
+  .site-header-cta-short {
+    display: inline;
+  }
+}
+
 @media (max-width: 640px) {
   /* `.container` (index.css) sets the `padding: 0 …` shorthand on this same
      element at equal specificity, and index.css now loads first, so any

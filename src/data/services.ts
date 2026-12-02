@@ -1,58 +1,48 @@
+import { retainer, sprint } from "./offers";
+
 export interface Service {
   slug: string;
-  label: string; // short label
-  name: string; // card heading on the home page
+  label: string; // short label, used in the header
+  name: string; // full offer name
   eyebrow: string; // who it is for
-  line: string; // one-line pitch on the home page card
-  summary: string;
-  accent: boolean; // accent-styled card on the home page
+  line: string; // one-line pitch
   metaTitle: string; // <title>, before the site suffix
   metaDescription: string; // 70–160 characters
+  /** Price in USD, emitted in the Service JSON-LD. */
+  price: number;
+  /** Set when the price recurs. */
+  billing?: "month";
   published: boolean;
 }
 
-/** Ordered as they appear on the home page. */
+/**
+ * The startup path, in order: the Sprint, then the retainer. The small-business
+ * automations are not a service line here; they live in data/smallBusiness.ts.
+ */
 export const services: Service[] = [
   {
-    slug: "automated-workflows",
-    label: "Automated Workflows",
-    name: "AI Automations",
-    eyebrow: "For small-business owners",
-    line: "Put AI to work on the busywork — missed calls, quotes, invoices, reviews — on the tools you already use.",
-    summary:
-      "Design and build automated workflows that remove manual, repetitive operations from your business.",
-    accent: true,
-    metaTitle: "AI Automations for Small Business",
+    slug: "ai-strategy-sprint",
+    label: "Sprint",
+    name: sprint.name,
+    eyebrow: "For founders and CTOs",
+    line: "Two weeks, one fixed fee. You finish with a ranked AI roadmap, a production readiness check and a one-pager for your board.",
+    metaTitle: "14-Day AI Strategy Sprint",
     metaDescription:
-      "AI-powered automations that answer missed calls, chase invoices, ask for reviews and turn messy requests into quotes, built around the tools you already use.",
+      "A fixed-fee 14-day sprint for startups: AI spend review, a ranked roadmap of 3 to 5 opportunities, a production readiness check and a board-ready one-pager.",
+    price: sprint.price,
     published: true,
   },
   {
-    slug: "ai-integration",
-    label: "AI Integration",
-    name: "AI Integration",
-    eyebrow: "For startups & product teams",
-    line: "Embed AI into the product you already have — starting with a fixed-fee roadmap, not a rebuild.",
-    summary:
-      "Embed AI into an existing product, starting with a fixed-fee roadmap instead of a rebuild.",
-    accent: true,
-    metaTitle: "AI Integration for Product Teams",
+    slug: "fractional-ai-lead",
+    label: "Fractional AI Lead",
+    name: retainer.name,
+    eyebrow: "For startups without an AI lead",
+    line: "A staff AI engineer on retainer: a monthly strategy call, async Slack access, and reviews of your roadmap, spend and architecture.",
+    metaTitle: "Fractional AI Lead for Startups",
     metaDescription:
-      "Embed AI into the product you already have. Start with a fixed-fee roadmap, not a rebuild, from a senior engineer with 10+ years shipping production software.",
-    published: true,
-  },
-  {
-    slug: "technical-consulting",
-    label: "Technical Consulting",
-    name: "Technical Consulting",
-    eyebrow: "For non-technical founders",
-    line: "Technical clarity before you build or hire — fixed-scope audits and MVP blueprints.",
-    summary:
-      "Fractional CTO guidance, technical audits, and MVP blueprints for non-technical founders making early product decisions.",
-    accent: false,
-    metaTitle: "Technical Consulting for Founders",
-    metaDescription:
-      "Technical clarity before you build or hire: fixed-scope tech audits, MVP blueprints and fractional CTO guidance for non-technical founders.",
+      "A staff AI engineer on retainer for your startup: a monthly strategy call, async Slack access, roadmap and spend reviews, and architecture reviews.",
+    price: retainer.monthlyPrice,
+    billing: "month",
     published: true,
   },
 ];

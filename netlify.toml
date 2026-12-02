@@ -14,51 +14,78 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Legacy demo URLs → their home under the service route. Every other URL is a
-# real file in out/ (Next static export), so there is no SPA catch-all, and
-# unknown URLs get out/404.html automatically.
+# Redirects for URLs that moved. Every other URL is a real file in out/ (Next
+# static export), so there is no SPA catch-all, and unknown URLs get
+# out/404.html automatically. Each rule points straight at the final URL, so
+# no request takes two hops.
+#
+# 1. Legacy demo URLs → the demo under its small-business page.
 [[redirects]]
   from = "/demos/win-back-campaign"
-  to = "/services/automated-workflows/win-back-campaigns/demo"
+  to = "/small-business/win-back-campaigns/demo"
   status = 301
 
 [[redirects]]
   from = "/demos/missed-call-text-back"
-  to = "/services/automated-workflows/missed-call-text-back/demo"
+  to = "/small-business/missed-call-text-back/demo"
   status = 301
 
 [[redirects]]
   from = "/demos/review-generation"
-  to = "/services/automated-workflows/review-generation/demo"
+  to = "/small-business/review-generation/demo"
   status = 301
 
 [[redirects]]
   from = "/demos/automated-quoting"
-  to = "/services/automated-workflows/automated-quoting/demo"
+  to = "/small-business/automated-quoting/demo"
   status = 301
 
 [[redirects]]
   from = "/demos/invoice-reminders"
-  to = "/services/automated-workflows/invoice-reminders/demo"
+  to = "/small-business/invoice-reminders/demo"
   status = 301
 
 [[redirects]]
   from = "/demos/onboarding"
-  to = "/services/automated-workflows/new-customer-onboarding/demo"
+  to = "/small-business/new-customer-onboarding/demo"
   status = 301
 
 [[redirects]]
   from = "/demos/dispatch"
-  to = "/services/automated-workflows/job-dispatch/demo"
+  to = "/small-business/job-dispatch/demo"
   status = 301
 
 [[redirects]]
   from = "/demos/weekly-reports"
-  to = "/services/automated-workflows/weekly-owner-reports/demo"
+  to = "/small-business/weekly-owner-reports/demo"
   status = 301
 
 [[redirects]]
   from = "/demos/tool-sync"
-  to = "/services/automated-workflows/tool-sync/demo"
+  to = "/small-business/tool-sync/demo"
   status = 301
 
+# 2. The small-business automations moved from /services/automated-workflows
+#    to /small-business (Dec 2026 startup repositioning). The splat covers the
+#    nine workflow pages and their demos.
+[[redirects]]
+  from = "/services/automated-workflows"
+  to = "/small-business"
+  status = 301
+
+[[redirects]]
+  from = "/services/automated-workflows/*"
+  to = "/small-business/:splat"
+  status = 301
+
+# 3. Retired service pages. The AI Opportunity Audit and the Founder Tech Audit
+#    folded into the 14-Day AI Strategy Sprint.
+[[redirects]]
+  from = "/services/ai-integration"
+  to = "/services/ai-strategy-sprint"
+  status = 301
+
+[[redirects]]
+  from = "/services/technical-consulting"
+  to = "/"
+  status = 301

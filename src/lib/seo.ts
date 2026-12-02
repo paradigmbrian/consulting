@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { requireService, servicePath, type Service } from "../data/services";
+import { servicePath, type Service } from "../data/services";
+import { smallBusiness } from "../data/smallBusiness";
 import {
   COMPANY_LINKEDIN_URL,
   HOME_DESCRIPTION,
+  OWNER_NAME,
+  OWNER_ROLE,
   SITE_NAME,
   SITE_SHORT_NAME,
   SITE_URL,
@@ -15,6 +18,7 @@ type JsonLd = Record<string, unknown>;
 const CONTEXT = "https://schema.org";
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
+const PERSON_ID = `${SITE_URL}/#founder`;
 
 export const absoluteUrl = (path: string): string =>
   path === "/" ? SITE_URL : `${SITE_URL}${path}`;
@@ -87,6 +91,18 @@ export const organizationJsonLd = (): JsonLd => ({
   logo: `${SITE_URL}/favicon/ps-favicon-512.png`,
   description: HOME_DESCRIPTION,
   sameAs: [COMPANY_LINKEDIN_URL],
+  founder: { "@id": PERSON_ID },
+});
+
+/** Brian. The employer is deliberately absent: this is his own company. */
+export const personJsonLd = (): JsonLd => ({
+  "@context": CONTEXT,
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: OWNER_NAME,
+  jobTitle: OWNER_ROLE,
+  url: SITE_URL,
+  worksFor: { "@id": ORGANIZATION_ID },
 });
 
 export const websiteJsonLd = (): JsonLd => ({
@@ -106,6 +122,35 @@ export const serviceJsonLd = (s: Service): JsonLd => ({
   url: absoluteUrl(servicePath(s.slug)),
   provider: { "@id": ORGANIZATION_ID },
   audience: { "@type": "Audience", audienceType: s.eyebrow.replace(/^For /, "") },
+  offers: {
+    "@type": "Offer",
+    price: s.price,
+    priceCurrency: "USD",
+    ...(s.billing === "month"
+      ? {
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: s.price,
+            priceCurrency: "USD",
+            unitCode: "MON",
+          },
+        }
+      : {}),
+  },
+});
+
+/** The small-business automations index. Priced per project, so no Offer. */
+export const smallBusinessJsonLd = (): JsonLd => ({
+  "@context": CONTEXT,
+  "@type": "Service",
+  name: smallBusiness.name,
+  description: smallBusiness.metaDescription,
+  url: absoluteUrl(smallBusiness.path),
+  provider: { "@id": ORGANIZATION_ID },
+  audience: {
+    "@type": "Audience",
+    audienceType: smallBusiness.eyebrow.replace(/^For /, ""),
+  },
 });
 
 /** Stats are deliberately absent: no figure travels without its source. */
@@ -141,13 +186,10 @@ export const breadcrumbJsonLd = (
   })),
 });
 
-const automationsCrumbs = (): { name: string; path: string }[] => {
-  const automations = requireService("automated-workflows");
-  return [
-    { name: "Home", path: "/" },
-    { name: automations.name, path: servicePath(automations.slug) },
-  ];
-};
+const automationsCrumbs = (): { name: string; path: string }[] => [
+  { name: "Home", path: "/" },
+  { name: smallBusiness.name, path: smallBusiness.path },
+];
 
 export const workflowBreadcrumb = (w: PublishedWorkflow): JsonLd =>
   breadcrumbJsonLd([

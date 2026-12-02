@@ -1,7 +1,11 @@
 # Paradigm Shift Software Development — Consulting Website
 
 ## Overview
-Consulting website for Paradigm Shift Software Development (PDS). Three service lines: **Technical Consulting** (targets non-technical founders who need technical clarity before building or hiring), **AI Integration** (targets startups and product teams embedding AI into an existing product), and **Automated Workflows** (targets small trades-business owners — HVAC, plumbing, cleaning — who lose time and revenue to repetitive work). Each of the nine automated workflows has its own service page with an interactive demo nested inside it.
+Consulting website for Paradigm Shift Software Development (PDS). It targets **startups first**: non-technical founders and stretched-thin CTOs at pre-seed to Series B startups who need their AI strategy in line. The site sells one path: a free 20-minute AI strategy call → the **14-Day AI Strategy Sprint** → the **Fractional AI Lead** retainer, with AI Build Sprints for retainer clients and a 90-minute session as the small option. Startup pages are written in first person ("I"); the site names Brian.
+
+**Small-business automations** (trades owners — HVAC, plumbing, cleaning) are kept whole at `/small-business`, off the home page and the header, linked from the footer and the free ebook kit. Each of the nine workflows has its own page with an interactive demo nested inside it. Those pages keep the firm voice ("we") and their own "automation consult" button.
+
+Audience, offers and prices are approved in the vault doc `Consulting/marketing/ideal-customer-and-offers.md`. Never invent a testimonial, a client name, a metric or a scarcity claim.
 
 **Live site:** https://paradigmshiftdev.io/
 **Hosting:** Netlify (auto-deploys from build)
@@ -20,26 +24,35 @@ src/
     layout.tsx        # <html>, index.css, root metadata, Organization/WebSite JSON-LD
     not-found.tsx     # → out/404.html
     (site)/           # Pages wrapped in Header + <main> + Footer
-      page.tsx          # "/"
-      services/…        # the three service pages + automated-workflows/[slug]
-    services/automated-workflows/[slug]/demo/page.tsx
+      page.tsx          # "/" — the startup home page
+      services/…        # ai-strategy-sprint, fractional-ai-lead
+      small-business/…  # the automations index + [slug] workflow pages
+    small-business/[slug]/demo/page.tsx
                       # OUTSIDE (site) on purpose — demos are full-bleed
     og/[name]/route.tsx   # build-time Open Graph PNGs (out/og/<name>.png)
     sitemap.ts, robots.ts, llms.txt/route.ts
   index.css         # Global styles and CSS variables (the theme lives here)
   components/       # Each section is a component with paired .tsx + .css
+    startup/        # Sections of the startup pages (home, Sprint, Fractional AI
+                    # Lead) + one startup.css. PageHero is the hero for all three.
+    BookCallButton.tsx  # THE call to action. Label and URL come from data/site.ts
     workflows/      # WorkflowPage template + its sections + one WorkflowPage.css
                     # AwHowItWorks / AwWhyWorkWithMe / AwFinalCta are SHARED with
-                    # the home and automations pages. AwHowItWorks takes a required
+                    # the small-business index page. AwHowItWorks takes a required
                     # `title` prop so it cannot collide with a page's own
                     # "How it works" section.
   data/
-    services.ts     # The three service lines — SOURCE OF TRUTH (home cards, metadata, JSON-LD)
+    offers.ts       # Prices, founding prices, capacity, deliverables — SOURCE OF
+                    # TRUTH for every figure on the startup pages and in llms.txt
+    services.ts     # The two startup offer pages (header, metadata, JSON-LD)
+    smallBusiness.ts  # Path, name and metadata of the small-business index
+    objections.ts   # The home-page objections; also FAQPage JSON-LD
     workflows.ts    # The 9 automated workflows — SOURCE OF TRUTH for cards and pages
     workflowPaths.ts  # workflowPath / workflowDemoPath. Demos import THIS, not
                       # workflows.ts, so page copy stays out of demo bundles
     faq.ts          # The automations-index FAQ
-    site.ts         # SITE_URL, names, home title/description, CALENDLY_URL
+    site.ts         # SITE_URL, names, home title/description, CALENDLY_URL,
+                    # CTA_LABEL, SCORECARD_SIGNUP_ENABLED
   lib/
     routes.ts       # Every URL the build emits — one list for sitemap, OG, tests
     seo.ts          # pageMetadata() + JSON-LD builders, all derived from data/
@@ -75,8 +88,14 @@ any statistic.
   valid JSON-LD, agreement between `sitemap.xml` and the built pages, and the presence of
   `llms.txt`, `robots.txt`, `sitemap.xml` and `favicon.ico`.
 - **URLs have no trailing slash.** Netlify serves `out/services/x.html` at `/services/x`.
-- **Redirects.** `netlify.toml` holds only the nine legacy `/demos/*` 301s. There is no
+- **Redirects.** `netlify.toml` holds thirteen 301s: the nine legacy `/demos/*` rules, the
+  old `/services/automated-workflows` index plus one splat for everything under it, and the
+  two retired service pages. Every rule points at the final URL (no chains). There is no
   SPA catch-all; unknown URLs get `out/404.html`. `src/lib/netlify.test.ts` enforces this.
+- **One CTA.** Startup pages and the header use `BookCallButton` / `CTA_LABEL` only.
+- **Scorecard signup is hidden** until `SCORECARD_SIGNUP_ENABLED` is true (no form provider
+  yet). `TODO(brian)` marks the open items: the 20-minute Calendly event, the photo, the
+  form provider, founding-client testimonials.
 - **Static export limits.** No middleware, no ISR, no server actions, no `next/image`
   optimizer. Route handlers must be `force-static`.
 - **`e2e/package.json` is `{ "type": "commonjs" }` on purpose.** The root package is
@@ -90,6 +109,7 @@ any statistic.
   `next/og` bundles one regular weight; the hex colours in the route mirror `index.css`.
 - **No CMS** — all content is hardcoded in components or `data/`.
 - **Calendly integration** — CTAs link to https://calendly.com/brian-paradigmshiftdev/30min
+  (still the 30-minute event; the label says 20 minutes)
 - **Responsive** — mobile-first CSS with breakpoints at 768px and 968px
 - `src/demos/commercialCleaning/` is retained but has no route.
 
@@ -109,3 +129,13 @@ any statistic.
 ## Content Reference
 Consulting offer details, pricing, and copy are documented in the Obsidian vault at:
 `/Users/brian/Documents/dev-vault/projects/paradigm/Consulting/`
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

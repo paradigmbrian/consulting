@@ -12,7 +12,9 @@ import {
   ogName,
   organizationJsonLd,
   pageMetadata,
+  personJsonLd,
   serviceJsonLd,
+  smallBusinessJsonLd,
   websiteJsonLd,
   workflowBreadcrumb,
   workflowJsonLd,
@@ -26,15 +28,15 @@ const missedCall = publishedWorkflows().find(
 describe("urls", () => {
   it("builds absolute URLs with no trailing slash", () => {
     expect(absoluteUrl("/")).toBe("https://paradigmshiftdev.io");
-    expect(absoluteUrl("/services/ai-integration")).toBe(
-      "https://paradigmshiftdev.io/services/ai-integration",
+    expect(absoluteUrl("/services/ai-strategy-sprint")).toBe(
+      "https://paradigmshiftdev.io/services/ai-strategy-sprint",
     );
   });
 
   it("names OG images after the path", () => {
     expect(ogName("/")).toBe("home");
-    expect(ogName("/services/automated-workflows/tool-sync/demo")).toBe(
-      "services-automated-workflows-tool-sync-demo",
+    expect(ogName("/small-business/tool-sync/demo")).toBe(
+      "small-business-tool-sync-demo",
     );
     expect(ogImagePath("/")).toBe("/og/home.png");
   });
@@ -42,26 +44,26 @@ describe("urls", () => {
 
 describe("pageMetadata", () => {
   const meta = pageMetadata({
-    title: "AI Integration",
+    title: "14-Day AI Strategy Sprint",
     description: "Desc",
-    path: "/services/ai-integration",
+    path: "/services/ai-strategy-sprint",
   });
 
   it("sets title, description and a self-canonical", () => {
-    expect(meta.title).toBe("AI Integration");
+    expect(meta.title).toBe("14-Day AI Strategy Sprint");
     expect(meta.description).toBe("Desc");
-    expect(meta.alternates?.canonical).toBe("/services/ai-integration");
+    expect(meta.alternates?.canonical).toBe("/services/ai-strategy-sprint");
   });
 
   it("sets Open Graph and Twitter with the generated card", () => {
     expect(meta.openGraph).toMatchObject({
-      url: "/services/ai-integration",
-      title: "AI Integration | Paradigm Shift",
+      url: "/services/ai-strategy-sprint",
+      title: "14-Day AI Strategy Sprint | Paradigm Shift",
       description: "Desc",
       siteName: "Paradigm Shift Software Development",
     });
     expect(JSON.stringify(meta.openGraph)).toContain(
-      "/og/services-ai-integration.png",
+      "/og/services-ai-strategy-sprint.png",
     );
     expect(meta.twitter).toMatchObject({ card: "summary_large_image" });
   });
@@ -127,6 +129,7 @@ describe("JSON-LD", () => {
       name: "Paradigm Shift Software Development",
       url: "https://paradigmshiftdev.io",
       sameAs: ["https://www.linkedin.com/company/paradigm-shift-tech-consulting/"],
+      founder: { "@id": "https://paradigmshiftdev.io/#founder" },
     });
     expect(websiteJsonLd()).toMatchObject({
       "@type": "WebSite",
@@ -135,13 +138,44 @@ describe("JSON-LD", () => {
     });
   });
 
-  it("describes a service, provided by the organization", () => {
-    expect(serviceJsonLd(requireService("ai-integration"))).toMatchObject({
-      "@type": "Service",
-      name: "AI Integration",
-      url: "https://paradigmshiftdev.io/services/ai-integration",
-      provider: { "@id": "https://paradigmshiftdev.io/#organization" },
+  it("names the founder without naming an employer", () => {
+    expect(personJsonLd()).toEqual({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://paradigmshiftdev.io/#founder",
+      name: "Brian Flannery",
+      jobTitle: "Staff AI Engineer",
+      url: "https://paradigmshiftdev.io",
+      worksFor: { "@id": "https://paradigmshiftdev.io/#organization" },
     });
+  });
+
+  it("describes a service, provided by the organization, with its price", () => {
+    expect(serviceJsonLd(requireService("ai-strategy-sprint"))).toMatchObject({
+      "@type": "Service",
+      name: "14-Day AI Strategy Sprint",
+      url: "https://paradigmshiftdev.io/services/ai-strategy-sprint",
+      provider: { "@id": "https://paradigmshiftdev.io/#organization" },
+      audience: { audienceType: "founders and CTOs" },
+      offers: { "@type": "Offer", price: 3000, priceCurrency: "USD" },
+    });
+  });
+
+  it("marks the retainer price as monthly", () => {
+    expect(serviceJsonLd(requireService("fractional-ai-lead"))).toMatchObject({
+      offers: { price: 3000, priceSpecification: { unitCode: "MON" } },
+    });
+  });
+
+  it("describes the small-business index as a service with no price", () => {
+    const data = smallBusinessJsonLd();
+    expect(data).toMatchObject({
+      "@type": "Service",
+      name: "AI Automations",
+      url: "https://paradigmshiftdev.io/small-business",
+      audience: { audienceType: "small-business owners" },
+    });
+    expect(data.offers).toBeUndefined();
   });
 
   it("describes a workflow as a service and never emits stats", () => {
@@ -149,7 +183,7 @@ describe("JSON-LD", () => {
     expect(data).toMatchObject({
       "@type": "Service",
       name: missedCall.label,
-      url: "https://paradigmshiftdev.io/services/automated-workflows/missed-call-text-back",
+      url: "https://paradigmshiftdev.io/small-business/missed-call-text-back",
     });
     expect(JSON.stringify(data)).not.toContain("sourceUrl");
   });
@@ -177,8 +211,9 @@ describe("JSON-LD", () => {
       { "@type": "ListItem", position: 1, name: "Home", item: "https://paradigmshiftdev.io" },
       { "@type": "ListItem", position: 2, name: "X", item: "https://paradigmshiftdev.io/x" },
     ]);
-    const crumbs = workflowBreadcrumb(missedCall).itemListElement as unknown[];
+    const crumbs = workflowBreadcrumb(missedCall).itemListElement as { item: string }[];
     expect(crumbs).toHaveLength(3);
+    expect(crumbs[1].item).toBe("https://paradigmshiftdev.io/small-business");
   });
 
   it("ends a demo breadcrumb at the demo itself", () => {
@@ -191,7 +226,7 @@ describe("JSON-LD", () => {
     expect(crumbs.map((c) => c.position)).toEqual([1, 2, 3, 4]);
     expect(crumbs[3]).toMatchObject({
       name: "Demo",
-      item: "https://paradigmshiftdev.io/services/automated-workflows/missed-call-text-back/demo",
+      item: "https://paradigmshiftdev.io/small-business/missed-call-text-back/demo",
     });
   });
 });

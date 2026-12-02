@@ -1,9 +1,9 @@
-import TechnicalConsulting from "@/components/TechnicalConsulting";
+import AiStrategySprint from "@/components/AiStrategySprint";
 import JsonLd from "@/components/JsonLd";
 import { requireService, servicePath } from "@/data/services";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-const service = requireService("technical-consulting");
+const service = requireService("ai-strategy-sprint");
 
 export const metadata = pageMetadata({
   title: service.metaTitle,
@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <>
-      <TechnicalConsulting />
+      <AiStrategySprint />
       <JsonLd data={serviceJsonLd(service)} />
     </>
   );

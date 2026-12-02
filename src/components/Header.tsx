@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { HiLightBulb } from "react-icons/hi";
 import { FaCalendarAlt } from "react-icons/fa";
-import { CALENDLY_URL } from "../data/site";
+import { publishedServices, servicePath } from "../data/services";
+import { CALENDLY_URL, CTA_LABEL } from "../data/site";
 import "./Header.css";
 
 const Header = () => {
@@ -13,23 +14,30 @@ const Header = () => {
           <span className="site-header-brand-text">Paradigm Shift</span>
         </Link>
         <nav className="site-header-nav">
-          <Link href="/services/automated-workflows" className="site-header-link">
-            Automations
+          {publishedServices.map((service) => (
+            <Link
+              key={service.slug}
+              href={servicePath(service.slug)}
+              className="site-header-link"
+            >
+              {service.label}
+            </Link>
+          ))}
+          <Link href="/#about" className="site-header-link">
+            About
           </Link>
-          <Link href="/services/ai-integration" className="site-header-link">
-            AI Integration
-          </Link>
-          <Link href="/services/technical-consulting" className="site-header-link">
-            Consulting
-          </Link>
+          {/* One CTA. Narrow screens show the short label; the accessible name
+              is always the full one. */}
           <a
             href={CALENDLY_URL}
             className="site-header-cta"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={CTA_LABEL}
           >
-            <FaCalendarAlt className="site-header-cta-icon" />
-            Book a call
+            <FaCalendarAlt className="site-header-cta-icon" aria-hidden="true" />
+            <span className="site-header-cta-full">{CTA_LABEL}</span>
+            <span className="site-header-cta-short">Book a call</span>
           </a>
         </nav>
       </div>

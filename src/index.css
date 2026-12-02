@@ -128,9 +128,7 @@ button {
 
 /* Offset in-page anchor targets so the sticky header doesn't cover them. */
 #use-cases,
-#how-it-works,
-#offer,
-#ai-offer {
+#how-it-works {
   scroll-margin-top: 5rem;
 }
 

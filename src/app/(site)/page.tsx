@@ -1,6 +1,8 @@
 import Home from "@/components/Home";
+import JsonLd from "@/components/JsonLd";
+import { objections } from "@/data/objections";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/data/site";
-import { pageMetadata } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, personJsonLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: HOME_TITLE,
@@ -10,5 +12,11 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <Home />;
+  return (
+    <>
+      <Home />
+      <JsonLd data={personJsonLd()} />
+      <JsonLd data={faqJsonLd(objections)} />
+    </>
+  );
 }

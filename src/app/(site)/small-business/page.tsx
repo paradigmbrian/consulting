@@ -1,22 +1,20 @@
 import AutomatedWorkflows from "@/components/AutomatedWorkflows";
 import JsonLd from "@/components/JsonLd";
 import { automationsFaq } from "@/data/faq";
-import { requireService, servicePath } from "@/data/services";
-import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
-
-const service = requireService("automated-workflows");
+import { smallBusiness } from "@/data/smallBusiness";
+import { faqJsonLd, pageMetadata, smallBusinessJsonLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: service.metaTitle,
-  description: service.metaDescription,
-  path: servicePath(service.slug),
+  title: smallBusiness.metaTitle,
+  description: smallBusiness.metaDescription,
+  path: smallBusiness.path,
 });
 
 export default function Page() {
   return (
     <>
       <AutomatedWorkflows />
-      <JsonLd data={serviceJsonLd(service)} />
+      <JsonLd data={smallBusinessJsonLd()} />
       <JsonLd data={faqJsonLd(automationsFaq)} />
     </>
   );

@@ -1,8 +1,9 @@
 # Consulting Website
 
-Paradigm Shift Software Development's consulting site: three service lines — AI
-automations for small businesses, AI integration, and technical consulting — with
-nine interactive workflow demos.
+Paradigm Shift Software Development's consulting site. It targets startups first:
+one path from a free AI strategy call to the 14-Day AI Strategy Sprint to a
+Fractional AI Lead retainer. The small-business automations and their nine
+interactive demos live at `/small-business`.
 
 ## Tech Stack
 
