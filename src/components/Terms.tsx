@@ -1,0 +1,251 @@
+/* Draft, pending lawyer review. */
+/*
+ * A plain-English public summary of the two client agreement templates
+ * (vault: Consulting/contracts/sprint-agreement.md and
+ * fractional-ai-lead-agreement.md). It is not a new contract. Every term here
+ * comes from those documents; each [TODO] is an item they leave open.
+ */
+import type { ReactNode } from "react";
+import { buildProject, retainer, session, sprint, usd } from "../data/offers";
+import {
+  CONTACT_EMAIL,
+  LEGAL_NAME,
+  LEGAL_STATE,
+  TERMS_LAST_UPDATED,
+  TERMS_TITLE,
+} from "../data/terms";
+import "./shared-sections.css";
+import "./Terms.css";
+
+const Todo = ({ children }: { children: ReactNode }) => (
+  <span className="tm-todo">[TODO: {children}]</span>
+);
+
+const Terms = () => (
+  <>
+    <section className="tm-header">
+      <div className="container">
+        <p className="wf-eyebrow">{LEGAL_NAME}</p>
+        <h1>{TERMS_TITLE}</h1>
+        <p className="tm-updated">Last updated: {TERMS_LAST_UPDATED}</p>
+      </div>
+    </section>
+
+    <div className="tm-body">
+      <div className="tm-intro">
+        <p>
+          <strong>Who we are.</strong> {LEGAL_NAME} is a {LEGAL_STATE} limited
+          liability company (&quot;we&quot;, &quot;us&quot;). We sell AI strategy
+          consulting to startups. To reach us, email{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+        <p>
+          These terms cover the services on this site. If you have signed a
+          written agreement with us, the signed agreement controls where it
+          differs from this page.
+        </p>
+      </div>
+
+      <section className="tm-section" id="services">
+        <h2>Services</h2>
+
+        <h3>
+          {sprint.name}: {usd(sprint.price)} fixed
+        </h3>
+        <p>
+          A kickoff call, an AI usage and spend review, a ranked roadmap of 3
+          to 5 opportunities, a production readiness check, a board-ready
+          one-pager, and a walkthrough call. The {sprint.days} days start at the
+          kickoff call.
+        </p>
+        <p>
+          The founding price is {usd(sprint.foundingPrice)} for early clients
+          who give a testimonial. A founding client gives a short written
+          testimonial and a 15-minute call for an anonymized case study. You
+          approve the final wording and can stay anonymous.
+        </p>
+
+        <h3>
+          {retainer.name}: {usd(retainer.monthlyPrice)} a month
+        </h3>
+        <p>
+          A monthly strategy call, async access with replies within 2 business
+          days, a monthly roadmap and spend review, and architecture reviews.
+          The retainer covers up to a set number of hours each month, stated in
+          your agreement. Unused hours do not roll over.
+        </p>
+        <p>
+          The founding rate is {usd(retainer.foundingMonthlyPrice)} a month for
+          the first {retainer.foundingMonths} months, then{" "}
+          {usd(retainer.monthlyPrice)}.
+        </p>
+
+        <h3>
+          {session.name}: {usd(session.price)}
+        </h3>
+        <p>One session, with written follow-up notes.</p>
+
+        <h3>Out of scope</h3>
+        <p>
+          Unless we both agree in writing, the services do not include
+          production code, on-call or incident response, managing your team, or
+          hiring. Hands-on builds are quoted separately as an{" "}
+          {buildProject.name}.
+        </p>
+      </section>
+
+      <section className="tm-section" id="payment">
+        <h2>Payment</h2>
+        <ul>
+          <li>You pay for the Sprint and the Session in full, up front.</li>
+          <li>
+            The retainer is billed monthly in advance by an automatic Stripe
+            subscription.
+          </li>
+          <li>You can pay by card or by ACH bank transfer, through Stripe.</li>
+          <li>
+            Retainer work pauses if a payment is more than 10 days late, until
+            it is paid.
+          </li>
+          <li>
+            We may change the price of an existing retainer with 60 days&apos;
+            written notice.
+          </li>
+        </ul>
+      </section>
+
+      <section className="tm-section" id="refunds">
+        <h2>Refunds and guarantee</h2>
+
+        <h3>Sprint</h3>
+        <ul>
+          <li>
+            <strong>Guarantee.</strong> If you don&apos;t think the roadmap is
+            worth more than you paid, you get a full refund. Ask in writing
+            (email is fine) within 7 days after the walkthrough call.
+          </li>
+          <li>
+            Refunds go back to the original payment method within 10 business
+            days.
+          </li>
+          <li>
+            <strong>Ending early.</strong> If we end a Sprint early, you get a
+            full refund. If you end it before the walkthrough call, you get a
+            refund of the unused share of the fee and keep what we have
+            delivered.
+          </li>
+          <li>
+            <strong>Credit.</strong> If you start the retainer within{" "}
+            {sprint.creditWindowDays} days of the walkthrough call, the Sprint
+            fee is credited toward your first retainer month.
+          </li>
+        </ul>
+
+        <h3>Retainer</h3>
+        <p>
+          Either side can cancel at any time with 30 days&apos; written notice
+          (email is fine). The current paid month runs to its end. There are no
+          partial-month refunds.
+        </p>
+
+        <h3>Session</h3>
+        <p>
+          <Todo>
+            Brian, refund policy for the {usd(session.price)} session? Suggest:
+            full refund if cancelled 24+ hours before.
+          </Todo>
+        </p>
+      </section>
+
+      <section className="tm-section" id="scheduling">
+        <h2>Scheduling and availability</h2>
+        <p>
+          This is a part-time practice. Calls happen at times we both agree on.
+          We are not available for emergencies or production incidents, so do
+          not rely on us for on-call response.
+        </p>
+        <p>
+          If a delay on your side holds up a Sprint, the timeline extends by
+          the same amount.
+        </p>
+      </section>
+
+      <section className="tm-section" id="confidentiality">
+        <h2>Confidentiality</h2>
+        <p>
+          Both sides keep each other&apos;s non-public information confidential,
+          and use it only for the work, for 3 years after the work ends. This
+          does not cover information that is public, already known,
+          independently developed, or that the law requires a side to disclose.
+        </p>
+        <p>
+          We never share your information with other clients or with an
+          employer. We never put it into AI tools that train on the data.
+        </p>
+      </section>
+
+      <section className="tm-section" id="ownership">
+        <h2>Ownership</h2>
+        <p>
+          Once you have paid, you own the deliverables made for you. We keep
+          our pre-existing templates, frameworks and know-how. You get a
+          permanent, free license to any of those that appear in your
+          deliverables.
+        </p>
+        <p>
+          We may describe the work in anonymized form, with no company name and
+          no confidential details.
+        </p>
+      </section>
+
+      <section className="tm-section" id="advice">
+        <h2>Advice, not guarantees</h2>
+        <p>
+          Our recommendations are advice. You make the final decisions and are
+          responsible for what you build and ship. We do not guarantee specific
+          business, cost or technical results. If you are unhappy, the refund
+          policy above is your remedy.
+        </p>
+      </section>
+
+      <section className="tm-section" id="liability">
+        <h2>Limit of liability</h2>
+        <p>
+          Each side&apos;s total liability is capped at the fees you paid. For a
+          retainer, the cap is the fees paid in the 3 months before the claim.
+          Neither side is liable for indirect or lost-profit damages. This does
+          not limit liability for breaking confidentiality or for fraud.
+        </p>
+      </section>
+
+      <section className="tm-section" id="contractor">
+        <h2>Independent contractor</h2>
+        <p>We are an independent contractor, not your employee.</p>
+      </section>
+
+      <section className="tm-section" id="law">
+        <h2>Governing law</h2>
+        <p>
+          {LEGAL_STATE} law governs these terms.{" "}
+          <Todo>Brian/lawyer to confirm, and the county for disputes.</Todo>
+        </p>
+        <p>
+          A dispute goes first to a good-faith call. If it is not resolved after
+          30 days, it goes to{" "}
+          <Todo>small claims court / mediation in ___ County, {LEGAL_STATE}</Todo>.
+        </p>
+      </section>
+
+      <section className="tm-section" id="changes">
+        <h2>Changes to these terms</h2>
+        <p>
+          We may update this page. The &quot;Last updated&quot; date at the top
+          shows when. A change does not affect a signed agreement that is
+          already in place.
+        </p>
+      </section>
+    </div>
+  </>
+);
+
+export default Terms;

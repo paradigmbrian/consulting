@@ -27,6 +27,7 @@ src/
       page.tsx          # "/" — the startup home page
       services/…        # ai-strategy-sprint, fractional-ai-lead
       small-business/…  # the automations index + [slug] workflow pages
+      terms/            # /terms — public Terms of Service (Stripe checkout links to it)
     small-business/[slug]/demo/page.tsx
                       # OUTSIDE (site) on purpose — demos are full-bleed
     og/[name]/route.tsx   # build-time Open Graph PNGs (out/og/<name>.png)
@@ -51,6 +52,7 @@ src/
     workflowPaths.ts  # workflowPath / workflowDemoPath. Demos import THIS, not
                       # workflows.ts, so page copy stays out of demo bundles
     faq.ts          # The automations-index FAQ
+    terms.ts        # /terms path, title, last-updated date, legal name, contact email
     site.ts         # SITE_URL, names, home title/description, CALENDLY_URL,
                     # CTA_LABEL, SCORECARD_SIGNUP_ENABLED
   lib/
@@ -97,6 +99,11 @@ any statistic.
   yet). `TODO(brian)` marks the open items: the 20-minute Calendly event, the photo, the
   form provider, founding-client testimonials, and `FOUNDING_SLOTS_OPEN` (lower it as
   founding clients sign; at 0 the founding copy leaves the site).
+- **Terms of Service (`/terms`, `components/Terms.tsx`) is a draft pending lawyer review.**
+  It summarizes the two agreement templates in the vault (`Consulting/contracts/`), which
+  are the source of truth: never add a term that is not in them. Visible `[TODO: …]` marks
+  are open legal items. Change `TERMS_LAST_UPDATED` whenever the text changes. The site has
+  no privacy policy.
 - **Static export limits.** No middleware, no ISR, no server actions, no `next/image`
   optimizer. Route handlers must be `force-static`.
 - **`e2e/package.json` is `{ "type": "commonjs" }` on purpose.** The root package is

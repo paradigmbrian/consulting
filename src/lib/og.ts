@@ -1,6 +1,7 @@
 import { publishedServices, servicePath } from "../data/services";
 import { smallBusiness } from "../data/smallBusiness";
 import { SITE_SHORT_NAME } from "../data/site";
+import { TERMS_PATH, TERMS_TITLE } from "../data/terms";
 import { workflowDemoPath, workflowPath } from "../data/workflowPaths";
 import { demoWorkflows, publishedWorkflows } from "./routes";
 import { ogName } from "./seo";
@@ -26,5 +27,6 @@ export function ogCards(): OgCard[] {
     card(smallBusiness.path, smallBusiness.eyebrow, smallBusiness.name),
     ...publishedWorkflows().map((w) => card(workflowPath(w.slug), automations, w.label)),
     ...demoWorkflows().map((w) => card(workflowDemoPath(w.slug), "Interactive demo", w.label)),
+    card(TERMS_PATH, SITE_SHORT_NAME, TERMS_TITLE),
   ];
 }

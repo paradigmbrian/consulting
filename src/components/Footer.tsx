@@ -2,6 +2,7 @@ import Link from "next/link";
 import { publishedServices, servicePath } from "../data/services";
 import { CALENDLY_URL, CTA_LABEL } from "../data/site";
 import { smallBusiness } from "../data/smallBusiness";
+import { TERMS_PATH, TERMS_TITLE } from "../data/terms";
 import "./Footer.css";
 
 const Footer = () => {
@@ -20,6 +21,7 @@ const Footer = () => {
             <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
               {CTA_LABEL}
             </a>
+            <Link href={TERMS_PATH}>{TERMS_TITLE}</Link>
           </nav>
           <p className="footer-text">
             © {new Date().getFullYear()} Paradigm Shift Software Development, LLC
