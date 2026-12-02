@@ -1,7 +1,7 @@
 # Paradigm Shift Software Development — Consulting Website
 
 ## Overview
-Consulting website for Paradigm Shift Software Development (PDS). It targets **startups first**: non-technical founders and stretched-thin CTOs at pre-seed to Series B startups who need their AI strategy in line. The site sells one path: a free 20-minute AI strategy call → the **14-Day AI Strategy Sprint** → the **Fractional AI Lead** retainer, with AI Build Sprints for retainer clients and a 90-minute session as the small option. Startup pages are written in first person ("I"); the site names Brian.
+Consulting website for Paradigm Shift Software Development (PDS). It targets **startups first**: non-technical founders and stretched-thin CTOs at pre-seed to Series B startups who need their AI strategy in line. The site sells one path: a free 20-minute AI strategy call → the **14-Day AI Strategy Sprint** → the **Fractional AI Lead** retainer, with AI Build Projects for retainer clients and a 90-minute session as the small option. Startup pages are written in first person ("I"); the site names Brian.
 
 **Small-business automations** (trades owners — HVAC, plumbing, cleaning) are kept whole at `/small-business`, off the home page and the header, linked from the footer and the free ebook kit. Each of the nine workflows has its own page with an interactive demo nested inside it. Those pages keep the firm voice ("we") and their own "automation consult" button.
 
@@ -95,7 +95,8 @@ any statistic.
 - **One CTA.** Startup pages and the header use `BookCallButton` / `CTA_LABEL` only.
 - **Scorecard signup is hidden** until `SCORECARD_SIGNUP_ENABLED` is true (no form provider
   yet). `TODO(brian)` marks the open items: the 20-minute Calendly event, the photo, the
-  form provider, founding-client testimonials.
+  form provider, founding-client testimonials, and `FOUNDING_SLOTS_OPEN` (lower it as
+  founding clients sign; at 0 the founding copy leaves the site).
 - **Static export limits.** No middleware, no ISR, no server actions, no `next/image`
   optimizer. Route handlers must be `force-static`.
 - **`e2e/package.json` is `{ "type": "commonjs" }` on purpose.** The root package is

@@ -2,7 +2,16 @@ import { describe, expect, it } from "vitest";
 import { demoRegistry } from "../demos/registry";
 import { showcaseRegistry } from "../showcases/registry";
 import { objections } from "./objections";
-import { CAPACITY, FOUNDING_SLOTS, retainer, sprint, usd } from "./offers";
+import {
+  CAPACITY,
+  FOUNDING_SLOTS,
+  FOUNDING_SLOTS_OPEN,
+  foundingOffer,
+  retainer,
+  sprint,
+  sprintCredit,
+  usd,
+} from "./offers";
 import { getService, publishedServices, servicePath, services } from "./services";
 import { smallBusiness } from "./smallBusiness";
 import { SITE_SHORT_NAME } from "./site";
@@ -62,6 +71,26 @@ describe("offers", () => {
   it("states capacity and founding slots as real, small limits", () => {
     expect(CAPACITY).toEqual({ retainers: 3, sprints: 1 });
     expect(FOUNDING_SLOTS).toBe(3);
+  });
+
+  it("never claims more open founding spots than exist", () => {
+    expect(Number.isInteger(FOUNDING_SLOTS_OPEN)).toBe(true);
+    expect(FOUNDING_SLOTS_OPEN).toBeGreaterThanOrEqual(0);
+    expect(FOUNDING_SLOTS_OPEN).toBeLessThanOrEqual(FOUNDING_SLOTS);
+  });
+
+  it("states the founding deal as one package only while a spot is open", () => {
+    expect(foundingOffer === null).toBe(FOUNDING_SLOTS_OPEN === 0);
+    if (!foundingOffer) return;
+    expect(foundingOffer.label).toContain(String(FOUNDING_SLOTS_OPEN));
+    expect(foundingOffer.terms).toContain(usd(sprint.foundingPrice));
+    expect(foundingOffer.terms).toContain(usd(retainer.foundingMonthlyPrice));
+    expect(foundingOffer.terms).toContain("testimonial");
+  });
+
+  it("credits the fee the client paid, inside the credit window", () => {
+    expect(sprintCredit).toContain("fee you paid");
+    expect(sprintCredit).toContain(`${sprint.creditWindowDays} days`);
   });
 
   it("formats dollars with a thousands separator", () => {

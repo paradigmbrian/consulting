@@ -37,7 +37,7 @@ describe("buildLlmsTxt", () => {
   it("states the approved prices and the one call to action", () => {
     expect(text).toContain("14-Day AI Strategy Sprint: $3,000 fixed fee.");
     expect(text).toContain("Fractional AI Lead: $3,000 per month.");
-    expect(text).toContain("AI Build Sprint: from $8,000");
+    expect(text).toContain("AI Build Project: from $8,000");
     expect(text).toContain("90-minute AI Strategy Session: $500");
     expect(text).toContain("- [Book a 20-minute AI strategy call](https://calendly.com/");
   });

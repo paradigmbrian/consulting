@@ -1,4 +1,4 @@
-import { buildSprint, retainer, session, sprint, usd } from "../data/offers";
+import { buildProject, retainer, session, sprint, usd } from "../data/offers";
 import { publishedServices, servicePath } from "../data/services";
 import { CALENDLY_URL, CTA_LABEL, HOME_DESCRIPTION, SITE_NAME } from "../data/site";
 import { smallBusiness } from "../data/smallBusiness";
@@ -24,7 +24,7 @@ export function buildLlmsTxt(): string {
       "",
       `- ${sprint.name}: ${usd(sprint.price)} fixed fee. ${sprint.guarantee}`,
       `- ${retainer.name}: ${usd(retainer.monthlyPrice)} per month.`,
-      `- ${buildSprint.name}: from ${usd(buildSprint.fromPrice)}, for retainer clients, one at a time.`,
+      `- ${buildProject.name}: from ${usd(buildProject.fromPrice)}, for retainer clients, one at a time.`,
       `- ${session.name}: ${usd(session.price)}, with a written summary.`,
     ].join("\n"),
     [

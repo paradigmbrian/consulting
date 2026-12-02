@@ -1,13 +1,14 @@
 import Link from "next/link";
 import {
-  buildSprint,
-  FOUNDING_SLOTS,
+  buildProject,
   retainer,
   session,
   sprint,
+  sprintCredit,
   usd,
 } from "../../data/offers";
 import { servicePath } from "../../data/services";
+import FoundingTerm from "./FoundingTerm";
 import "./startup.css";
 
 /** "Kickoff call (60 minutes)" → "Kickoff call": the home page keeps it short. */
@@ -57,11 +58,7 @@ const OfferPath = () => (
                   <strong>Guarantee:</strong> if the roadmap isn&apos;t worth more
                   than you paid, you get a full refund.
                 </li>
-                <li>
-                  <strong>Founding price:</strong> {usd(sprint.foundingPrice)} for
-                  the first {FOUNDING_SLOTS} clients, in exchange for a
-                  testimonial.
-                </li>
+                <FoundingTerm />
               </ul>
               <Link href={servicePath("ai-strategy-sprint")} className="su-step-link">
                 See what the Sprint covers →
@@ -87,9 +84,7 @@ const OfferPath = () => (
               </ul>
               <ul className="su-terms">
                 <li>
-                  <strong>Sprint credit:</strong> the Sprint fee counts toward
-                  your first month if you continue within{" "}
-                  {sprint.creditWindowDays} days.
+                  <strong>Sprint credit:</strong> {sprintCredit}
                 </li>
               </ul>
               <Link href={servicePath("fractional-ai-lead")} className="su-step-link">
@@ -103,7 +98,7 @@ const OfferPath = () => (
           <div className="su-extra">
             <p className="su-extra-label">For retainer clients</p>
             <h3>
-              {buildSprint.name}, from {usd(buildSprint.fromPrice)}
+              {buildProject.name}, from {usd(buildProject.fromPrice)}
             </h3>
             <p>
               I ship one AI feature or your observability setup. One build at a

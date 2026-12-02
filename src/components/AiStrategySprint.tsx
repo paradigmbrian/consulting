@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { CAPACITY, FOUNDING_SLOTS, retainer, session, sprint, usd } from "../data/offers";
+import { CAPACITY, retainer, session, sprint, sprintCredit, usd } from "../data/offers";
 import { servicePath } from "../data/services";
 import CaseStudy from "./startup/CaseStudy";
 import FinalCta from "./startup/FinalCta";
+import FoundingTerm from "./startup/FoundingTerm";
 import PageHero from "./startup/PageHero";
 import "./startup/startup.css";
 
@@ -58,17 +59,12 @@ const AiStrategySprint = () => (
               {usd(sprint.price)} <span className="su-price-unit">fixed fee</span>
             </p>
             <ul className="su-terms">
-              <li>
-                <strong>Founding price:</strong> {usd(sprint.foundingPrice)} for
-                the first {FOUNDING_SLOTS} clients, in exchange for a testimonial.
-              </li>
+              <FoundingTerm />
               <li>
                 <strong>Guarantee:</strong> {sprint.guarantee}
               </li>
               <li>
-                <strong>Credit:</strong> if you continue to the {retainer.name}{" "}
-                retainer within {sprint.creditWindowDays} days, the Sprint fee
-                counts toward your first month.
+                <strong>Sprint credit:</strong> {sprintCredit}
               </li>
             </ul>
           </div>

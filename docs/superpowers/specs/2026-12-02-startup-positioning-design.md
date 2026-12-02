@@ -12,7 +12,7 @@ The site speaks to three audiences with three menus. Brian has no paid clients, 
 
 ## Goals
 
-- The homepage addresses startups only and shows one path: free call → 14-Day AI Strategy Sprint → Fractional AI Lead. Build Sprints are the next step for retainer clients. The 90-minute session is the small "not ready yet?" option.
+- The homepage addresses startups only and shows one path: free call → 14-Day AI Strategy Sprint → Fractional AI Lead. Build Projects are the next step for retainer clients. The 90-minute session is the small "not ready yet?" option.
 - One CTA label on every startup page and in the header: **Book a 20-minute AI strategy call**.
 - The site names Brian, his role, and his 10 years at startups.
 - Small-business automations stay complete, at `/small-business`, off the homepage and header.
@@ -59,7 +59,7 @@ The site speaks to three audiences with three menus. Brian has no paid clients, 
 |---|---|
 | `/` | Startup homepage (sections below) |
 | `/services/ai-strategy-sprint` | Sprint detail |
-| `/services/fractional-ai-lead` | Retainer detail + AI Build Sprint |
+| `/services/fractional-ai-lead` | Retainer detail + AI Build Project |
 | `/small-business` | Was `/services/automated-workflows` |
 | `/small-business/[slug]` | Nine workflow pages |
 | `/small-business/[slug]/demo` | Nine demos (still outside `(site)`, full-bleed) |
@@ -87,7 +87,7 @@ Copy is as approved in session on 2026-12-02. Order:
 
 1. **Hero.** Eyebrow "AI strategy for pre-seed to Series B startups". H1 "Get your startup's AI strategy in line, from a staff AI engineer who ships it." Sub "For founders and CTOs who are spending on AI and can't yet say what it's returning." CTA. Capacity line: "Free. I take at most 3 retainer clients and 1 sprint at a time."
 2. **Sound familiar?** Four problems: no plan; no time to keep up; a bill with no return attached; flying blind in production.
-3. **One path.** Three numbered steps (the order is real): free call; Sprint at $3,000 fixed with inclusions, guarantee, founding price; Fractional AI Lead at $3,000/month with the Sprint credit. Below: Build Sprint (from $8,000, retainer clients, one at a time) and the $500 session. Each of steps 2 and 3 links to its page.
+3. **One path.** Three numbered steps (the order is real): free call; Sprint at $3,000 fixed with inclusions, guarantee, founding price; Fractional AI Lead at $3,000/month with the Sprint credit. Below: AI Build Project (from $8,000, retainer clients, one at a time) and the $500 session. Each of steps 2 and 3 links to its page.
 4. **About** (`id="about"`). Photo placeholder (initials block, `TODO` for the real photo), "I'm Brian Flannery", staff AI engineer, 10 years at startups, about 10 hours a week.
 5. **Case study.** "An AI agent in a live product in about two weeks." Unfamiliar codebase and data model, context-aware agent, embedded in the live product. No name, no metrics.
 6. **Founding clients.** States the founding offer. Placeholder for their words.
@@ -99,7 +99,7 @@ Copy is as approved in session on 2026-12-02. Order:
 
 **`/services/ai-strategy-sprint`:** who it is for; the six deliverables with the two 60-minute calls; what you have on day 14; price, founding price, guarantee, retainer credit; "what happens after" (retainer); "not ready yet?" ($500 session); case study; CTA.
 
-**`/services/fractional-ai-lead`:** what the retainer includes; price and founding price (first 3 clients, first 3 months); the "works for the CTO" position; capacity (3 clients); AI Build Sprint for retainer clients (from $8,000, one at a time, one AI feature or the observability setup); the full-time-hire comparison; CTA.
+**`/services/fractional-ai-lead`:** what the retainer includes; price and founding price (first 3 clients, first 3 months); the "works for the CTO" position; capacity (3 clients); AI Build Project for retainer clients (from $8,000, one at a time, one AI feature or the observability setup); the full-time-hire comparison; CTA.
 
 ## Data and code
 
@@ -139,3 +139,15 @@ This rewrite cannot pass without these changes; they are part of the task.
 - Real photo.
 - Scorecard form provider; then set the flag to true.
 - Founding-client testimonials as they arrive; lower the founding slot count as slots fill.
+
+## Changes after the site review (2026-12-02)
+
+Source: `Consulting/marketing/site-review-2026-12-02.md` in the vault.
+
+- **Placeholder removed.** "Their words will go here." is gone. The Founding clients section now states how many founding spots are open.
+- **One founding package.** Every page words the deal the same way, from `foundingOffer` in `src/data/offers.ts`: the Sprint for $1,500, then Fractional AI Lead at $2,000 a month for the first 3 months, in exchange for a testimonial.
+- **Sprint credit made exact.** The credit is the fee the client paid (`sprintCredit`). A founding client who paid $1,500 gets $1,500 off month one.
+- **`FOUNDING_SLOTS_OPEN`.** Brian lowers it as founding clients sign. At 0 the founding copy leaves the site.
+- **"AI Build Sprint" is now "AI Build Project".** "Sprint" means the 14-day offer only.
+- **Redirects.** The review reported the old URLs as 200. They return 301 on the live site; no change was needed.
+- **Not done, needs Brian:** the 20-minute Calendly event, the photo and personal profile links, one concrete case-study detail. The small-business page polish is deferred.

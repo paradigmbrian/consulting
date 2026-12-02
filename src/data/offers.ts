@@ -14,11 +14,16 @@ export const CAPACITY = { retainers: 3, sprints: 1 } as const;
 
 /**
  * Founding prices go to the first FOUNDING_SLOTS clients, in exchange for a
- * testimonial. TODO(brian): the copy says "the first 3 clients". When all three
- * slots are taken, remove the founding-price copy rather than leave a claim
- * that is no longer true.
+ * testimonial.
  */
 export const FOUNDING_SLOTS = 3;
+
+/**
+ * How many founding spots are still free. The site prints this number.
+ * TODO(brian): lower it each time a founding client signs. At 0 every founding
+ * line leaves the site by itself, so the claim can never be stale.
+ */
+export const FOUNDING_SLOTS_OPEN: number = 3;
 
 export interface Deliverable {
   title: string;
@@ -97,10 +102,26 @@ export const retainer = {
   includes: retainerIncludes,
 };
 
-export const buildSprint = {
-  name: "AI Build Sprint",
+/** Not a "Sprint": that word belongs to the 14-day offer alone. */
+export const buildProject = {
+  name: "AI Build Project",
   fromPrice: 8000,
 };
+
+/**
+ * The founding deal as ONE package, worded the same on every page. `null` when
+ * no founding spot is open.
+ */
+export const foundingOffer: { label: string; terms: string } | null =
+  FOUNDING_SLOTS_OPEN > 0
+    ? {
+        label: `${FOUNDING_SLOTS_OPEN} ${FOUNDING_SLOTS_OPEN === 1 ? "spot" : "spots"} open`,
+        terms: `The Sprint for ${usd(sprint.foundingPrice)}, then ${retainer.name} at ${usd(retainer.foundingMonthlyPrice)} a month for your first ${retainer.foundingMonths} months, in exchange for a testimonial.`,
+      }
+    : null;
+
+/** The credit is the fee the client paid, at full or founding price. */
+export const sprintCredit = `The Sprint fee you paid counts toward your first retainer month if you continue within ${sprint.creditWindowDays} days.`;
 
 export const session = {
   name: "90-minute AI Strategy Session",

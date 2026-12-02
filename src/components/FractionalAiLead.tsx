@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { buildSprint, CAPACITY, FOUNDING_SLOTS, retainer, sprint, usd } from "../data/offers";
+import { buildProject, CAPACITY, retainer, sprint, sprintCredit, usd } from "../data/offers";
 import { servicePath } from "../data/services";
 import CaseStudy from "./startup/CaseStudy";
 import FinalCta from "./startup/FinalCta";
+import FoundingTerm from "./startup/FoundingTerm";
 import PageHero from "./startup/PageHero";
 import "./startup/startup.css";
 
@@ -65,18 +66,16 @@ const FractionalAiLead = () => (
               {usd(retainer.monthlyPrice)} <span className="su-price-unit">per month</span>
             </p>
             <ul className="su-terms">
-              <li>
-                <strong>Founding price:</strong> {usd(retainer.foundingMonthlyPrice)}{" "}
-                a month for the first {FOUNDING_SLOTS} clients, for their first{" "}
-                {retainer.foundingMonths} months.
-              </li>
+              <FoundingTerm />
               <li>
                 <strong>Start with the Sprint:</strong> the{" "}
                 <Link href={servicePath("ai-strategy-sprint")} className="su-text-link">
                   {sprint.name}
                 </Link>{" "}
-                gives us both the plan. Its fee counts toward your first month
-                if you continue within {sprint.creditWindowDays} days.
+                gives us both the plan.
+              </li>
+              <li>
+                <strong>Sprint credit:</strong> {sprintCredit}
               </li>
             </ul>
           </div>
@@ -89,7 +88,7 @@ const FractionalAiLead = () => (
         <div className="su-inner-narrow su-prose">
           <p className="wf-eyebrow su-title">For retainer clients</p>
           <h2 className="su-title">
-            {buildSprint.name}, from {usd(buildSprint.fromPrice)}
+            {buildProject.name}, from {usd(buildProject.fromPrice)}
           </h2>
           <p className="su-body">
             When the roadmap calls for a build your team has no room for, I ship
