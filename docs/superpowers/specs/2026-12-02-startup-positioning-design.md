@@ -85,7 +85,7 @@ Thirteen rules. Still no SPA catch-all.
 
 Copy is as approved in session on 2026-12-02. Order:
 
-1. **Hero.** Eyebrow "AI strategy for pre-seed to Series B startups". H1 "Get your startup's AI strategy in line, from a staff AI engineer who ships it." Sub "For founders and CTOs who are spending on AI and can't yet say what it's returning." CTA. Capacity line: "Free. I work with 3 retainer clients and 1 sprint at a time."
+1. **Hero.** Eyebrow "AI strategy for pre-seed to Series B startups". H1 "Get your startup's AI strategy in line, from a staff AI engineer who ships it." Sub "For founders and CTOs who are spending on AI and can't yet say what it's returning." CTA. Capacity line: "Free. I take at most 3 retainer clients and 1 sprint at a time."
 2. **Sound familiar?** Four problems: no plan; no time to keep up; a bill with no return attached; flying blind in production.
 3. **One path.** Three numbered steps (the order is real): free call; Sprint at $3,000 fixed with inclusions, guarantee, founding price; Fractional AI Lead at $3,000/month with the Sprint credit. Below: Build Sprint (from $8,000, retainer clients, one at a time) and the $500 session. Each of steps 2 and 3 links to its page.
 4. **About** (`id="about"`). Photo placeholder (initials block, `TODO` for the real photo), "I'm Brian Flannery", staff AI engineer, 10 years at startups, about 10 hours a week.
