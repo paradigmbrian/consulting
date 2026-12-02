@@ -5,7 +5,7 @@
  * analytics, cookies and hosting lines are filled from a scan of this site on
  * 2 Dec 2026: no analytics or tracking script, hosted on Netlify. If analytics
  * is ever added, the "Visit the site" row, the provider list and the Cookies
- * section must change first. Each [TODO] is an item only Brian can settle.
+ * section must change first.
  */
 import type { ReactNode } from "react";
 import {
@@ -16,10 +16,6 @@ import {
 import { CONTACT_EMAIL, LEGAL_NAME, LEGAL_STATE } from "../data/terms";
 import "./shared-sections.css";
 import "./Terms.css";
-
-const Todo = ({ children }: { children: ReactNode }) => (
-  <span className="tm-todo">[TODO: {children}]</span>
-);
 
 const Email = () => <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 
@@ -68,7 +64,7 @@ const collected: { when: ReactNode; collect: string; use: string }[] = [
   {
     when: <strong>Visit the site</strong>,
     collect:
-      "Our hosting provider keeps standard server logs (such as IP address, browser type and pages visited) for security and to keep the site running.",
+      "We don't use analytics or tracking tools. Our hosting provider keeps standard server logs (such as IP address, browser type and pages visited) for security and to keep the site running.",
     use: "Keep the site secure and working",
   },
 ];
@@ -197,9 +193,10 @@ const Privacy = () => (
       <section className="tm-section" id="cookies">
         <h2>Cookies</h2>
         <p>
-          Our site doesn&apos;t use advertising or tracking cookies. Embedded
-          tools (like the Tally form or Calendly booking page) may set their own
-          cookies needed for them to work.
+          Our site doesn&apos;t use analytics, advertising or tracking cookies.
+          Embedded tools (like the Tally form or Calendly booking page) may set
+          their own cookies needed for them to work. You can block cookies in
+          your browser settings.
         </p>
       </section>
 
@@ -296,12 +293,11 @@ const Privacy = () => (
         <address className="tm-address">
           {LEGAL_NAME}
           <br />
-          <Todo>
-            mailing address or registered agent address, also needed in
-            MailerLite emails
-          </Todo>
+          5900 Balcones Drive, Ste 100
           <br />
-          {LEGAL_STATE}, United States
+          Austin, TX 78731
+          <br />
+          United States
           <br />
           <Email />
         </address>
