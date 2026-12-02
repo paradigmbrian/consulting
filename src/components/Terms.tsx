@@ -6,7 +6,9 @@
  * comes from those documents or from Brian directly (the Session refund and
  * the Travis County venue, 2 Dec 2026).
  */
+import Link from "next/link";
 import { buildProject, retainer, session, sprint, usd } from "../data/offers";
+import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
 import {
   CONTACT_EMAIL,
   LEGAL_COUNTY,
@@ -177,6 +179,10 @@ const Terms = () => (
         <p>
           We never share your information with other clients or with an
           employer. We never put it into AI tools that train on the data.
+        </p>
+        <p>
+          For how we handle personal information, see our{" "}
+          <Link href={PRIVACY_PATH}>{PRIVACY_TITLE}</Link>.
         </p>
       </section>
 

@@ -28,6 +28,7 @@ src/
       services/…        # ai-strategy-sprint, fractional-ai-lead
       small-business/…  # the automations index + [slug] workflow pages
       terms/            # /terms — public Terms of Service (Stripe checkout links to it)
+      privacy/          # /privacy — public Privacy Policy (MailerLite, the scorecard form)
     small-business/[slug]/demo/page.tsx
                       # OUTSIDE (site) on purpose — demos are full-bleed
     og/[name]/route.tsx   # build-time Open Graph PNGs (out/og/<name>.png)
@@ -53,6 +54,7 @@ src/
                       # workflows.ts, so page copy stays out of demo bundles
     faq.ts          # The automations-index FAQ
     terms.ts        # /terms path, title, last-updated date, legal name, contact email
+    privacy.ts      # /privacy path, title, last-updated date, hosting provider
     site.ts         # SITE_URL, names, home title/description, CALENDLY_URL,
                     # CTA_LABEL, SCORECARD_SIGNUP_ENABLED
   lib/
@@ -101,8 +103,13 @@ any statistic.
   founding clients sign; at 0 the founding copy leaves the site).
 - **Terms of Service (`/terms`, `components/Terms.tsx`) is a draft pending lawyer review.**
   It summarizes the two agreement templates in the vault (`Consulting/contracts/`), which
-  are the source of truth: never add a term that is not in them or given by Brian. Change `TERMS_LAST_UPDATED` whenever the text changes. The site has
-  no privacy policy.
+  are the source of truth: never add a term that is not in them or given by Brian. Change `TERMS_LAST_UPDATED` whenever the text changes.
+- **Privacy Policy (`/privacy`, `components/Privacy.tsx`) is also a draft pending lawyer
+  review.** Its text is the vault doc `Consulting/contracts/privacy-policy.md`; add no data
+  use, tool or legal claim that is not in it. The policy says the site has **no analytics
+  and no tracking cookies**, which is true today. Before adding analytics, a tracking
+  script, a web font from a third party or an embed, update the policy first (the "Visit
+  the site" row, the provider list, the Cookies section) and `PRIVACY_LAST_UPDATED`.
 - **Static export limits.** No middleware, no ISR, no server actions, no `next/image`
   optimizer. Route handlers must be `force-static`.
 - **`e2e/package.json` is `{ "type": "commonjs" }` on purpose.** The root package is

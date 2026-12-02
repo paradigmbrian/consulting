@@ -1,4 +1,4 @@
-/* Terms of Service: one readable column. */
+/* The legal pages (/terms and /privacy): one readable column. */
 .tm-header {
   padding: var(--spacing-xl) var(--spacing-sm) var(--spacing-md);
   text-align: center;
@@ -64,4 +64,109 @@
 .tm-section h3 {
   font-size: 1rem;
   margin: var(--spacing-sm) 0 0.25rem;
+}
+
+/* An open item that only Brian can settle. Visible on purpose. */
+.tm-todo {
+  background: var(--warm-soft);
+  color: var(--warm-ink);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.35rem;
+  font-weight: 600;
+}
+
+.tm-address {
+  font-style: normal;
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+/* "What we collect" table. A phone gets one stacked card per row, so the page
+   never scrolls sideways. */
+.tm-table-wrap {
+  margin: var(--spacing-sm) 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.tm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tm-table th,
+.tm-table td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+  color: var(--color-text-light);
+  font-weight: 400;
+  border-top: 1px solid var(--color-border);
+}
+
+.tm-table thead th {
+  background: var(--color-bg-light);
+  color: var(--color-text);
+  font-weight: 700;
+  border-top: 0;
+}
+
+.tm-table tbody th {
+  width: 26%;
+}
+
+@media (max-width: 767px) {
+  .tm-table,
+  .tm-table tbody,
+  .tm-table tr,
+  .tm-table th,
+  .tm-table td {
+    display: block;
+    width: auto;
+  }
+
+  /* Hidden from sight only; screen readers still get the column names. */
+  .tm-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tm-table tr + tr {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .tm-table th,
+  .tm-table td {
+    border-top: 0;
+    padding: 0.2rem 0.9rem;
+  }
+
+  .tm-table tbody th {
+    width: auto;
+    padding-top: 0.9rem;
+    background: var(--color-bg-light);
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .tm-table td:last-child {
+    padding-bottom: 0.9rem;
+  }
+
+  .tm-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    margin-top: 0.4rem;
+  }
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { publishedServices, servicePath } from "../data/services";
 import { CALENDLY_URL, CTA_LABEL } from "../data/site";
+import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
 import { smallBusiness } from "../data/smallBusiness";
 import { LEGAL_NAME, TERMS_PATH, TERMS_TITLE } from "../data/terms";
 import "./Footer.css";
@@ -22,6 +23,7 @@ const Footer = () => {
               {CTA_LABEL}
             </a>
             <Link href={TERMS_PATH}>{TERMS_TITLE}</Link>
+            <Link href={PRIVACY_PATH}>{PRIVACY_TITLE}</Link>
           </nav>
           <p className="footer-text">
             © {new Date().getFullYear()} {LEGAL_NAME}
