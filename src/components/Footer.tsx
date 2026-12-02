@@ -2,7 +2,7 @@ import Link from "next/link";
 import { publishedServices, servicePath } from "../data/services";
 import { CALENDLY_URL, CTA_LABEL } from "../data/site";
 import { smallBusiness } from "../data/smallBusiness";
-import { TERMS_PATH, TERMS_TITLE } from "../data/terms";
+import { LEGAL_NAME, TERMS_PATH, TERMS_TITLE } from "../data/terms";
 import "./Footer.css";
 
 const Footer = () => {
@@ -24,7 +24,7 @@ const Footer = () => {
             <Link href={TERMS_PATH}>{TERMS_TITLE}</Link>
           </nav>
           <p className="footer-text">
-            © {new Date().getFullYear()} Paradigm Shift Software Development, LLC
+            © {new Date().getFullYear()} {LEGAL_NAME}
           </p>
           <p className="footer-tagline">
             AI strategy for startups, from a staff AI engineer who ships it.
