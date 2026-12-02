@@ -56,7 +56,8 @@ const OfferPath = () => (
               <ul className="su-terms">
                 <li>
                   <strong>Guarantee:</strong> if the roadmap isn&apos;t worth more
-                  than you paid, you get a full refund.
+                  than you paid, you get a full refund. Ask in writing within{" "}
+                  {sprint.guaranteeWindowDays} days after the walkthrough call.
                 </li>
                 <FoundingTerm />
               </ul>

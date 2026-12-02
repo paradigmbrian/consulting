@@ -101,8 +101,7 @@ any statistic.
   founding clients sign; at 0 the founding copy leaves the site).
 - **Terms of Service (`/terms`, `components/Terms.tsx`) is a draft pending lawyer review.**
   It summarizes the two agreement templates in the vault (`Consulting/contracts/`), which
-  are the source of truth: never add a term that is not in them. Visible `[TODO: …]` marks
-  are open legal items. Change `TERMS_LAST_UPDATED` whenever the text changes. The site has
+  are the source of truth: never add a term that is not in them or given by Brian. Change `TERMS_LAST_UPDATED` whenever the text changes. The site has
   no privacy policy.
 - **Static export limits.** No middleware, no ISR, no server actions, no `next/image`
   optimizer. Route handlers must be `force-static`.

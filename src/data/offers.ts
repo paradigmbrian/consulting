@@ -66,8 +66,10 @@ export const sprint = {
   price: 3000,
   foundingPrice: 1500,
   deliverables: sprintDeliverables,
+  /** Days after the walkthrough call in which the client can ask for the refund. */
+  guaranteeWindowDays: 7,
   guarantee:
-    "If you don't think the roadmap is worth more than you paid, you get a full refund.",
+    "If you don't think the roadmap is worth more than you paid, you get a full refund. Ask in writing within 7 days after the walkthrough call.",
   /** Days after the Sprint in which the fee still counts toward the retainer. */
   creditWindowDays: 30,
 };

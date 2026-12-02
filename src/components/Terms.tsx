@@ -3,12 +3,13 @@
  * A plain-English public summary of the two client agreement templates
  * (vault: Consulting/contracts/sprint-agreement.md and
  * fractional-ai-lead-agreement.md). It is not a new contract. Every term here
- * comes from those documents; each [TODO] is an item they leave open.
+ * comes from those documents or from Brian directly (the Session refund and
+ * the Travis County venue, 2 Dec 2026).
  */
-import type { ReactNode } from "react";
 import { buildProject, retainer, session, sprint, usd } from "../data/offers";
 import {
   CONTACT_EMAIL,
+  LEGAL_COUNTY,
   LEGAL_NAME,
   LEGAL_STATE,
   TERMS_LAST_UPDATED,
@@ -16,10 +17,6 @@ import {
 } from "../data/terms";
 import "./shared-sections.css";
 import "./Terms.css";
-
-const Todo = ({ children }: { children: ReactNode }) => (
-  <span className="tm-todo">[TODO: {children}]</span>
-);
 
 const Terms = () => (
   <>
@@ -122,7 +119,8 @@ const Terms = () => (
           <li>
             <strong>Guarantee.</strong> If you don&apos;t think the roadmap is
             worth more than you paid, you get a full refund. Ask in writing
-            (email is fine) within 7 days after the walkthrough call.
+            (email is fine) within {sprint.guaranteeWindowDays} days after the
+            walkthrough call.
           </li>
           <li>
             Refunds go back to the original payment method within 10 business
@@ -150,10 +148,8 @@ const Terms = () => (
 
         <h3>Session</h3>
         <p>
-          <Todo>
-            Brian, refund policy for the {usd(session.price)} session? Suggest:
-            full refund if cancelled 24+ hours before.
-          </Todo>
+          Full refund if you cancel at least 24 hours before the session.
+          Within 24 hours, we&apos;ll reschedule once at no charge.
         </p>
       </section>
 
@@ -226,13 +222,14 @@ const Terms = () => (
       <section className="tm-section" id="law">
         <h2>Governing law</h2>
         <p>
-          {LEGAL_STATE} law governs these terms.{" "}
-          <Todo>Brian/lawyer to confirm, and the county for disputes.</Todo>
+          {LEGAL_STATE} law governs these terms. The county for disputes is{" "}
+          {LEGAL_COUNTY} County, {LEGAL_STATE}.
         </p>
         <p>
-          A dispute goes first to a good-faith call. If it is not resolved after
-          30 days, it goes to{" "}
-          <Todo>small claims court / mediation in ___ County, {LEGAL_STATE}</Todo>.
+          A dispute goes first to a good-faith call. If the call does not
+          resolve it within 30 days, it goes to small claims court in{" "}
+          {LEGAL_COUNTY} County, {LEGAL_STATE}, or to mediation there if both
+          sides agree.
         </p>
       </section>
 

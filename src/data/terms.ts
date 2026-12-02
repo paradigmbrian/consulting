@@ -13,4 +13,5 @@ export const TERMS_LAST_UPDATED = "December 2, 2026";
 
 export const LEGAL_NAME = "Paradigm Shift Software Development LLC";
 export const LEGAL_STATE = "Texas";
+export const LEGAL_COUNTY = "Travis";
 export const CONTACT_EMAIL = "brian@paradigmshiftdev.io";

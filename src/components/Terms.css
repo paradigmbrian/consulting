@@ -65,12 +65,3 @@
   font-size: 1rem;
   margin: var(--spacing-sm) 0 0.25rem;
 }
-
-/* An open item that Brian or the lawyer must settle. Visible on purpose. */
-.tm-todo {
-  background: var(--warm-soft);
-  color: var(--warm-ink);
-  border-radius: 0.25rem;
-  padding: 0.1rem 0.35rem;
-  font-weight: 600;
-}
