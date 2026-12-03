@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paradigm Shift home page, restyled</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f172a;background:#ffffff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+.ps-nav a{color:#c9d3e6;text-decoration:none}.ps-nav a:hover{color:#ffffff}
+.ps-foot a{color:#a3b0c7;text-decoration:none}.ps-foot a:hover{color:#ffffff}
+.ps-cta{transition:transform .15s ease,box-shadow .15s ease}
+.ps-cta:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(245,158,11,.35)}
+.ps-card{transition:transform .2s ease,box-shadow .2s ease}
+.ps-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.12)}
+.ps-q summary{cursor:pointer;list-style:none}
+.ps-q summary::-webkit-details-marker{display:none}
+.ps-q[open] .ps-plus{transform:rotate(45deg)}
+.ps-plus{transition:transform .2s ease}
+@media (max-width:760px){.ps-navlinks{display:none}}
+</style>
+</helmet>
+<div style="width: 100%; overflow-x: hidden">
+
+<!-- Header -->
+<div style="background: #0b1220; border-bottom: 1px solid #1c2740">
+<div class="ps-nav" style="max-width: 1160px; margin: 0 auto; padding: 14px clamp(20px, 5vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem">
+<span aria-hidden="true" style="width: 14px; height: 14px; background: #f59e0b; border-radius: 3px; transform: rotate(45deg); display: inline-block"></span>
+<span>Paradigm Shift</span>
+</a>
+<div style="display: flex; align-items: center; gap: 28px">
+<div class="ps-navlinks" style="display: flex; gap: 28px; font-size: 0.95rem; font-weight: 500">
+<a href="#path">Sprint</a>
+<a href="#path">Fractional AI Lead</a>
+<a href="#about">About</a>
+</div>
+<a class="ps-cta" href="https://calendly.com/brian-paradigmshiftdev/30min" style="background: #f59e0b; color: #241a02; font-weight: 700; font-size: 0.9rem; padding: 12px 18px; border-radius: 8px; text-decoration: none; min-height: 20px">Book a 20-minute AI strategy call</a>
+</div>
+</div>
+</div>
+
+<!-- Hero -->
+<div id="top" style="background-color: #0b1220; background-image: linear-gradient(#141d33 1px, transparent 1px), linear-gradient(90deg, #141d33 1px, transparent 1px); background-size: 56px 56px">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 9vw, 112px) clamp(20px, 5vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<p style="margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8ab4ff">AI strategy for pre-seed to Series B startups</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2.4rem, 5.2vw, 4.1rem); line-height: 1.04; letter-spacing: -0.03em; color: #ffffff; text-wrap: balance">Get your startup's AI strategy <span style="color: #f59e0b">in line</span>, from an engineer who ships it.</h1>
+<p style="margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: #c9d3e6; max-width: 34em">For founders and CTOs who are spending on AI and can't yet say what it's returning.</p>
+<a class="ps-cta" href="https://calendly.com/brian-paradigmshiftdev/30min" style="display: inline-flex; align-items: center; gap: 10px; background: #f59e0b; color: #241a02; font-weight: 700; font-size: 1.1rem; padding: 18px 28px; border-radius: 10px; text-decoration: none">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+<span>Book a 20-minute AI strategy call</span>
+</a>
+<p style="margin: 0; font-size: 0.95rem; color: #a3b0c7">Free. I take at most 3 retainer clients and 1 sprint at a time.</p>
+</div>
+
+<div style="flex: 1 1 380px; min-width: 0; position: relative">
+<div aria-hidden="true" style="position: absolute; inset: 18px -14px -18px 14px; border: 1px solid #24304a; border-radius: 18px"></div>
+<div style="position: relative; background: #131c2e; border: 1px solid #2b3a5c; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 30px 60px rgba(0,0,0,.45)">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8ab4ff">14-Day AI Strategy Sprint</p>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.35rem; color: #ffffff">What you finish with</p>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; gap: 14px; align-items: baseline; padding: 11px 0; border-top: 1px solid #24304a"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem; color: #f59e0b">01</span><span style="color: #e6ebf5; font-weight: 500">Kickoff call</span></div>
+<div style="display: flex; gap: 14px; align-items: baseline; padding: 11px 0; border-top: 1px solid #24304a"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem; color: #f59e0b">02</span><span style="color: #e6ebf5; font-weight: 500">AI usage and spend review</span></div>
+<div style="display: flex; gap: 14px; align-items: baseline; padding: 11px 0; border-top: 1px solid #24304a"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem; color: #f59e0b">03</span><span style="color: #e6ebf5; font-weight: 500">Ranked roadmap</span></div>
+<div style="display: flex; gap: 14px; align-items: baseline; padding: 11px 0; border-top: 1px solid #24304a"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem; color: #f59e0b">04</span><span style="color: #e6ebf5; font-weight: 500">Production readiness check</span></div>
+<div style="display: flex; gap: 14px; align-items: baseline; padding: 11px 0; border-top: 1px solid #24304a"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem; color: #f59e0b">05</span><span style="color: #e6ebf5; font-weight: 500">Board-ready one-pager</span></div>
+<div style="display: flex; gap: 14px; align-items: baseline; padding: 11px 0; border-top: 1px solid #24304a; border-bottom: 1px solid #24304a"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem; color: #f59e0b">06</span><span style="color: #e6ebf5; font-weight: 500">Walkthrough call</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2rem; color: #ffffff; letter-spacing: -0.02em">$3,000 <span style="font-family: Inter, sans-serif; font-size: 0.95rem; font-weight: 500; color: #a3b0c7; letter-spacing: 0">fixed</span></p>
+<p style="margin: 0; font-size: 0.85rem; color: #a3b0c7">Full refund guarantee</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Fact strip -->
+<div style="border-top: 1px solid #1c2740; background: #0b1220">
+<div style="max-width: 1160px; margin: 0 auto; padding: 28px clamp(20px, 5vw, 48px); display: flex; flex-wrap: wrap; gap: 24px 48px">
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.7rem; color: #ffffff">10 years</span><span style="font-size: 0.9rem; color: #a3b0c7">at startups, pre-seed through Series B</span></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.7rem; color: #ffffff">14 days</span><span style="font-size: 0.9rem; color: #a3b0c7">from kickoff call to a board-ready plan</span></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.7rem; color: #ffffff">3 clients</span><span style="font-size: 0.9rem; color: #a3b0c7">on retainer at most</span></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.7rem; color: #ffffff">1 sprint</span><span style="font-size: 0.9rem; color: #a3b0c7">at a time</span></div>
+</div>
+</div>
+</div>
+
+<!-- Problems -->
+<div style="background: #f4f6fa">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -0.025em">Sound familiar?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div class="ps-card" style="flex: 1 1 230px; min-width: 0; background: #ffffff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #0b1220; color: #f59e0b; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"></path></svg></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: #94a3b8">01</span>
+</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; line-height: 1.2">No plan</h3>
+<p style="margin: 0; color: #566072">AI tools and experiments pile up. Nobody can say which ones matter to the business.</p>
+</div>
+<div class="ps-card" style="flex: 1 1 230px; min-width: 0; background: #ffffff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #0b1220; color: #f59e0b; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: #94a3b8">02</span>
+</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; line-height: 1.2">No time to keep up</h3>
+<p style="margin: 0; color: #566072">New models and tools ship every week. Your team can't sort signal from hype and still ship product.</p>
+</div>
+<div class="ps-card" style="flex: 1 1 230px; min-width: 0; background: #ffffff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #0b1220; color: #f59e0b; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"></path></svg></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: #94a3b8">03</span>
+</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; line-height: 1.2">A bill with no return attached</h3>
+<p style="margin: 0; color: #566072">Usage and cost go up every month. Nobody can say what you get back.</p>
+</div>
+<div class="ps-card" style="flex: 1 1 230px; min-width: 0; background: #ffffff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #0b1220; color: #f59e0b; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-2.6 3.1M6.5 7.6A15 15 0 0 0 3 12s4 6 9 6c1.2 0 2.3-.3 3.3-.8"></path></svg></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: #94a3b8">04</span>
+</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; line-height: 1.2">Flying blind in production</h3>
+<p style="margin: 0; color: #566072">No telemetry or alerts on your AI features, so you hear about problems from customers.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- One path -->
+<div id="path" style="background: #ffffff">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 56px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -0.025em">One path</h2>
+<p style="margin: 0; flex: 1 1 380px; max-width: 34em; font-size: 1.1rem; color: #566072">Start with a free call. If there is a fit, the Sprint gives you the plan. If you want me to stay on after that, the retainer is the next step.</p>
+</div>
+
+<div style="display: flex; flex-direction: column">
+
+<!-- Step 1 -->
+<div style="display: flex; gap: clamp(12px, 2.5vw, 28px)">
+<div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; flex: 0 0 48px">
+<span style="width: 48px; height: 48px; border-radius: 50%; background: #2563eb; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; justify-content: center">1</span>
+<span style="flex: 1; width: 2px; background: #cbd5e1"></span>
+</div>
+<div style="flex: 1; min-width: 0; padding-bottom: 28px">
+<div style="background: #f4f6fa; border: 1px solid #e3e8ef; border-radius: 16px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.45rem; line-height: 1.2">Free 20-minute AI strategy call</h3>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.7rem; letter-spacing: -0.02em">Free</span>
+</div>
+<p style="margin: 0; color: #566072; font-size: 1.05rem">Tell me where you are. I'll tell you what I'd look at first.</p>
+</div>
+</div>
+</div>
+
+<!-- Step 2 -->
+<div style="display: flex; gap: clamp(12px, 2.5vw, 28px)">
+<div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; flex: 0 0 48px">
+<span style="width: 48px; height: 48px; border-radius: 50%; background: #f59e0b; color: #241a02; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; justify-content: center">2</span>
+<span style="flex: 1; width: 2px; background: #cbd5e1"></span>
+</div>
+<div style="flex: 1; min-width: 0; padding-bottom: 28px">
+<div style="background: #0b1220; border-radius: 20px; padding: clamp(22px, 3.5vw, 40px); display: flex; flex-direction: column; gap: 22px; box-shadow: 0 24px 48px rgba(11,18,32,.25)">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; color: #ffffff">14-Day AI Strategy Sprint</h3>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2rem, 3.6vw, 2.8rem); letter-spacing: -0.03em; color: #ffffff">$3,000 <span style="font-family: Inter, sans-serif; font-size: 1rem; font-weight: 500; letter-spacing: 0; color: #a3b0c7">fixed</span></span>
+</div>
+<p style="margin: 0; color: #c9d3e6; font-size: 1.1rem; max-width: 40em">Two weeks. You finish with a plan you can show your board and your team can build from.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #131c2e; border: 1px solid #2b3a5c; color: #e6ebf5; font-size: 0.95rem; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><span>Kickoff call</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #131c2e; border: 1px solid #2b3a5c; color: #e6ebf5; font-size: 0.95rem; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><span>AI usage and spend review</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #131c2e; border: 1px solid #2b3a5c; color: #e6ebf5; font-size: 0.95rem; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><span>Ranked roadmap</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #131c2e; border: 1px solid #2b3a5c; color: #e6ebf5; font-size: 0.95rem; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><span>Production readiness check</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #131c2e; border: 1px solid #2b3a5c; color: #e6ebf5; font-size: 0.95rem; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><span>Board-ready one-pager</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #131c2e; border: 1px solid #2b3a5c; color: #e6ebf5; font-size: 0.95rem; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><span>Walkthrough call</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 300px; min-width: 0; background: #131c2e; border: 1px solid #2b3a5c; border-radius: 14px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8ab4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 26px; margin-top: 2px"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.800-1-8-4.500-8-9V6l8-3zM9 12l2 2 4-4"></path></svg>
+<p style="margin: 0; color: #c9d3e6; font-size: 0.95rem"><strong style="color: #ffffff">Guarantee:</strong> if the roadmap isn't worth more than you paid, you get a full refund. Ask in writing within 7 days after the walkthrough call.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; background: #f59e0b; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; color: #241a02">Founding clients: 3 spots open</p>
+<p style="margin: 0; color: #241a02; font-size: 0.95rem">The Sprint for $1,500, then Fractional AI Lead at $2,000 a month for your first 3 months, in exchange for a testimonial.</p>
+</div>
+</div>
+<a href="#path" style="color: #8ab4ff; font-weight: 600; text-decoration: none">See what the Sprint covers →</a>
+</div>
+</div>
+</div>
+
+<!-- Step 3 -->
+<div style="display: flex; gap: clamp(12px, 2.5vw, 28px)">
+<div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; flex: 0 0 48px">
+<span style="width: 48px; height: 48px; border-radius: 50%; background: #2563eb; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; justify-content: center">3</span>
+</div>
+<div style="flex: 1; min-width: 0">
+<div style="background: #ffffff; border: 2px solid #0b1220; border-radius: 20px; padding: clamp(22px, 3.5vw, 40px); display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15">Fractional AI Lead</h3>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2rem, 3.6vw, 2.8rem); letter-spacing: -0.03em">$3,000 <span style="font-family: Inter, sans-serif; font-size: 1rem; font-weight: 500; letter-spacing: 0; color: #566072">/ month</span></span>
+</div>
+<p style="margin: 0; color: #566072; font-size: 1.1rem; max-width: 40em">Hands-on AI help on call for the decisions that are too big to guess on.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #f4f6fa; border: 1px solid #e3e8ef; font-size: 0.95rem; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><span>Monthly strategy call</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #f4f6fa; border: 1px solid #e3e8ef; font-size: 0.95rem; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><span>Async Slack access</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #f4f6fa; border: 1px solid #e3e8ef; font-size: 0.95rem; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><span>Roadmap and spend reviews</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #f4f6fa; border: 1px solid #e3e8ef; font-size: 0.95rem; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><span>Architecture reviews</span></span>
+</div>
+<p style="margin: 0; background: #eef4ff; border-radius: 12px; padding: 14px 18px; color: #334155; font-size: 0.95rem"><strong style="color: #0f172a">Sprint credit:</strong> The Sprint fee you paid counts toward your first retainer month if you continue within 30 days.</p>
+<a href="#path" style="font-weight: 600; text-decoration: none">See how the retainer works →</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Extras -->
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 320px; min-width: 0; border: 1px dashed #94a3b8; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #566072">For retainer clients</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem">AI Build Project, from $8,000</h3>
+<p style="margin: 0; color: #566072">I ship one AI feature or your observability setup. One build at a time.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; border: 1px dashed #94a3b8; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #566072">Not ready yet?</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem">90-minute AI Strategy Session, $500</h3>
+<p style="margin: 0; color: #566072">One working session on your biggest AI question, with a written summary.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- About -->
+<div id="about" style="background: #f4f6fa">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 48px); display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px); align-items: flex-start">
+<div style="flex: 0 1 300px; min-width: 0; position: relative">
+<div aria-hidden="true" style="position: absolute; inset: 16px -16px -16px 16px; background: #f59e0b; border-radius: 20px"></div>
+<div role="img" aria-label="Brian Flannery (photo to come)" style="position: relative; aspect-ratio: 4 / 5; max-width: 100%; background: #0b1220; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 5rem; color: #ffffff; letter-spacing: -0.04em">BF</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #1d4ed8">About</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -0.025em">I'm Brian Flannery</h2>
+<p style="margin: 0; font-weight: 600; font-size: 1.15rem">10 years at startups. Shipping AI in production today.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="padding: 8px 14px; border-radius: 999px; background: #ffffff; border: 1px solid #e3e8ef; font-weight: 600; font-size: 0.92rem">Early engineer</span>
+<span aria-hidden="true" style="color: #94a3b8; font-weight: 700">→</span>
+<span style="padding: 8px 14px; border-radius: 999px; background: #ffffff; border: 1px solid #e3e8ef; font-weight: 600; font-size: 0.92rem">Tech lead</span>
+<span aria-hidden="true" style="color: #94a3b8; font-weight: 700">→</span>
+<span style="padding: 8px 14px; border-radius: 999px; background: #0b1220; color: #ffffff; font-weight: 600; font-size: 0.92rem">AI in production</span>
+</div>
+<p style="margin: 0; color: #566072; font-size: 1.08rem; max-width: 38em">I ship AI in production every day. I've spent 10 years at startups, from pre-seed through Series B and into enterprise, as an early engineer, a tech lead, and now building AI systems in production.</p>
+<p style="margin: 0; color: #566072; font-size: 1.08rem; max-width: 38em">I know the parts founders skip: observability, cost tracking and alerting. I consult about 10 hours a week, which is why the client list stays short.</p>
+</div>
+</div>
+</div>
+
+<!-- Case study -->
+<div style="background: #0b1220">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8ab4ff">Case study</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -0.025em; color: #ffffff; max-width: 18em; text-wrap: balance">An AI agent in a live product in <span style="color: #f59e0b">about two weeks</span></h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 280px; min-width: 0; background: #131c2e; border: 1px solid #2b3a5c; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2.2rem; line-height: 1; color: #2b3a5c">01</span>
+<h3 style="margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8ab4ff">The situation</h3>
+<p style="margin: 0; color: #e6ebf5; font-size: 1.05rem">An early-stage startup wanted AI inside its existing product, not a chatbot beside it.</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; background: #131c2e; border: 1px solid #2b3a5c; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2.2rem; line-height: 1; color: #2b3a5c">02</span>
+<h3 style="margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8ab4ff">What I did</h3>
+<p style="margin: 0; color: #e6ebf5; font-size: 1.05rem">I started with a codebase and a data model I had never seen. I learned both, then built an agent that uses the product's own data as context.</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; background: #131c2e; border: 1px solid #f59e0b; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2.2rem; line-height: 1; color: #f59e0b">03</span>
+<h3 style="margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8ab4ff">The result</h3>
+<p style="margin: 0; color: #e6ebf5; font-size: 1.05rem">The context-aware agent shipped into the live product in about two weeks.</p>
+</div>
+</div>
+<p style="margin: 0; color: #a3b0c7; font-size: 0.92rem">The company is not named, and I have no metrics I can publish.</p>
+</div>
+</div>
+
+<!-- Founding clients -->
+<div style="background: #ffffff">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 48px)">
+<div style="border: 2px solid #0b1220; border-radius: 24px; display: flex; flex-wrap: wrap; overflow: hidden">
+<div style="flex: 1 1 320px; min-width: 0; background: #f59e0b; padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 20px; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.05; letter-spacing: -0.025em; color: #241a02">Founding clients</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px">
+<span role="img" aria-label="Spot 1, open" style="width: 52px; height: 52px; border-radius: 50%; border: 3px dashed #241a02; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #241a02">1</span>
+<span role="img" aria-label="Spot 2, open" style="width: 52px; height: 52px; border-radius: 50%; border: 3px dashed #241a02; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #241a02">2</span>
+<span role="img" aria-label="Spot 3, open" style="width: 52px; height: 52px; border-radius: 50%; border: 3px dashed #241a02; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #241a02">3</span>
+</div>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.4rem; color: #241a02">3 spots open.</p>
+</div>
+</div>
+<div style="flex: 2 1 420px; min-width: 0; padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 16px; justify-content: center">
+<p style="margin: 0; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.45; font-weight: 500; color: #0f172a">The Sprint for <strong>$1,500</strong>, then Fractional AI Lead at <strong>$2,000 a month</strong> for your first 3 months, in exchange for a testimonial.</p>
+<p style="margin: 0; color: #566072; font-size: 1.05rem">The Sprint fee you paid counts toward your first retainer month if you continue within 30 days.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Objections -->
+<div style="background: #f4f6fa">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 48px); display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 300px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -0.025em">Questions founders ask</h2>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<details class="ps-q" open style="background: #ffffff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 20px 24px">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.2rem"><span>“We don't have budget for this.”</span><span class="ps-plus" aria-hidden="true" style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: #0b1220; color: #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; line-height: 1">+</span></summary>
+<p style="margin: 14px 0 0; color: #566072; font-size: 1.05rem; max-width: 40em">The Sprint is a fixed fee, well under one month of an engineer's salary. Founding clients pay $1,500 in exchange for a testimonial. If the roadmap isn't worth more than you paid, you get a full refund.</p>
+</details>
+<details class="ps-q" style="background: #ffffff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 20px 24px">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.2rem"><span>“We'll hire someone full-time.”</span><span class="ps-plus" aria-hidden="true" style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: #0b1220; color: #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; line-height: 1">+</span></summary>
+<p style="margin: 14px 0 0; color: #566072; font-size: 1.05rem; max-width: 40em">A senior AI hire costs $200K+ and takes months to find. Get the plan now. If you do hire, I'll write the job description.</p>
+</details>
+<details class="ps-q" style="background: #ffffff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 20px 24px">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.2rem"><span>“My team can figure it out.”</span><span class="ps-plus" aria-hidden="true" style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: #0b1220; color: #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; line-height: 1">+</span></summary>
+<p style="margin: 14px 0 0; color: #566072; font-size: 1.05rem; max-width: 40em">They can, eventually. I've already made these mistakes at startups from pre-seed through Series B. The Sprint saves months, and your team still builds it.</p>
+</details>
+<details class="ps-q" style="background: #ffffff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 20px 24px">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.2rem"><span>“You'll step on my CTO's toes.”</span><span class="ps-plus" aria-hidden="true" style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: #0b1220; color: #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; line-height: 1">+</span></summary>
+<p style="margin: 14px 0 0; color: #566072; font-size: 1.05rem; max-width: 40em">I work for the CTO, as a sparring partner and an extra senior pair of hands. The CTO owns every decision.</p>
+</details>
+</div>
+</div>
+</div>
+
+<!-- Final CTA -->
+<div style="background-color: #0b1220; background-image: linear-gradient(#141d33 1px, transparent 1px), linear-gradient(90deg, #141d33 1px, transparent 1px); background-size: 56px 56px">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(64px, 10vw, 128px) clamp(20px, 5vw, 48px); display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.02; letter-spacing: -0.03em; color: #ffffff">Start with <span style="color: #f59e0b">20 minutes</span></h2>
+<p style="margin: 0; color: #c9d3e6; font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 34em">Tell me where your AI work stands. You'll know by the end of the call if the Sprint is worth it for you.</p>
+<a class="ps-cta" href="https://calendly.com/brian-paradigmshiftdev/30min" style="display: inline-flex; align-items: center; gap: 10px; background: #f59e0b; color: #241a02; font-weight: 700; font-size: 1.1rem; padding: 18px 28px; border-radius: 10px; text-decoration: none">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+<span>Book a 20-minute AI strategy call</span>
+</a>
+</div>
+</div>
+
+<!-- Footer -->
+<div style="background: #060a14; border-top: 1px solid #1c2740">
+<div class="ps-foot" style="max-width: 1160px; margin: 0 auto; padding: 40px clamp(20px, 5vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; font-size: 0.92rem">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #ffffff; font-size: 1.05rem">Paradigm Shift</span>
+<span style="color: #a3b0c7">AI strategy for startups, from an engineer who ships it.</span>
+<span style="color: #a3b0c7">© 2026 Paradigm Shift Software Development LLC</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-start">
+<a href="#path">14-Day AI Strategy Sprint</a>
+<a href="#path">Fractional AI Lead</a>
+<a href="#about">About</a>
+<a href="#top">Small business automations</a>
+<a href="#top">Terms of Service</a>
+<a href="#top">Privacy Policy</a>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":5600}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
