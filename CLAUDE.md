@@ -124,7 +124,9 @@ any statistic.
   client-side navigation. It is the only third-party script on the site, and only on that
   page; the Privacy Policy already names Tally and its cookies. Tests abort requests to
   `tally.so` (`e2e/scorecard.spec.ts`, `e2e/visual.spec.ts`): never submit the form in a
-  test, because a submission starts a real email flow. The home hero, the Sprint page and
+  test, because a submission starts a real email flow. The form sits in a white card in
+  the hero so it is in the first screen (a test enforces that on desktop and phone);
+  Tally draws dark text on a transparent ground, so it must stay on a light surface. The home hero, the Sprint page and
   the footer link to it.
 - `TODO(brian)` marks the open items: the 20-minute Calendly event, the photo,
   founding-client testimonials, and `FOUNDING_SLOTS_OPEN` (lower it as founding clients

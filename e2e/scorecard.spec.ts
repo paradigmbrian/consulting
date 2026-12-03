@@ -68,3 +68,30 @@ test("the home hero, the Sprint page and the footer link to the scorecard", asyn
   // The form frame is also there after a client-side navigation.
   await expect(page.locator("iframe[title='The Startup AI Scorecard']")).toHaveCount(1);
 });
+
+// The page has one job. The form must be in the first screen, not below it.
+for (const [name, width, height] of [
+  ["a desktop", 1280, 800],
+  ["a phone", 375, 812],
+] as const) {
+  test(`the form starts inside the first screen on ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/scorecard");
+    const frame = page.locator(".su-hero iframe[title='The Startup AI Scorecard']");
+    await expect(frame).toHaveCount(1);
+    const top = await frame.evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeLessThan(height);
+  });
+}
+
+test("the scorecard hero says what the result contains and who built it", async ({ page }) => {
+  await page.goto("/scorecard");
+  const hero = page.locator(".su-hero");
+  await expect(hero).toContainText(
+    "Get your score, a breakdown by area, and the one place to start.",
+  );
+  await expect(hero.getByRole("link", { name: "Brian Flannery" })).toHaveAttribute(
+    "href",
+    "/#about",
+  );
+});

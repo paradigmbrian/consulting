@@ -1088,22 +1088,47 @@
 
 /* ---------- The /scorecard page: the embedded Tally form ---------- */
 
-.su-scorecard-form {
-  max-width: 760px;
+/* The form card can be much taller than the text: line both up at the top. */
+.su-hero-inner-top {
+  align-items: flex-start;
+}
+
+/* A white card on the dark hero. Tally draws dark text on a transparent
+   ground, so the form needs a light surface. */
+.su-form-card {
+  position: relative;
+  background: var(--color-bg);
+  border-radius: 18px;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
 }
 
-/* Tally sets the height. The frame is transparent, so it sits on the section. */
+/* Tally sets the height. */
 .su-tally {
   display: block;
   width: 100%;
   border: 0;
 }
 
-.su-fine-print {
+/* The card is light, so its text leaves the on-dark colours of the band. */
+.su-band .su-form-card p {
   font-size: 0.9rem;
+  color: var(--color-text-light);
+}
+
+.su-band .su-form-card .su-text-link {
+  color: var(--color-primary-dark);
+}
+
+.su-band .su-form-card .su-text-link:hover {
+  color: var(--color-text);
+}
+
+.su-band .su-form-card a:focus-visible {
+  outline-color: var(--color-primary);
 }
 
 /* A short section that only carries one line (a link). */
