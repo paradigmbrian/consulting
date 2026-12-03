@@ -10,6 +10,7 @@ import {
   FaShieldAlt,
 } from "react-icons/fa";
 import { CAPACITY, retainer, session, sprint, sprintCredit, usd } from "../data/offers";
+import BookCallButton from "./BookCallButton";
 import { SCORECARD_PATH } from "../data/scorecard";
 import { servicePath } from "../data/services";
 import CaseStudy from "./startup/CaseStudy";
@@ -135,6 +136,7 @@ const AiStrategySprint = () => (
                 One working session on your biggest AI question, with a written
                 summary. Ask for it on the free call.
               </p>
+              <BookCallButton label={session.ctaLabel} />
             </div>
           </div>
         </div>

@@ -26,6 +26,7 @@ export const PROFILE_LINKS: { label: string; href: string }[] = [
     href: "https://www.linkedin.com/company/paradigm-shift-software-development",
   },
   { label: "X", href: "https://x.com/paradigmbrian" },
+  { label: "YouTube", href: "https://www.youtube.com/@paradigmbrian" },
 ];
 
 export const HOME_TITLE = "AI Strategy for Startups | Paradigm Shift Software Development";

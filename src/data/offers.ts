@@ -129,6 +129,8 @@ export const session = {
   name: "90-minute AI Strategy Session",
   minutes: 90,
   price: 500,
+  /** The session is booked on the free 20-minute call, so the button links there. */
+  ctaLabel: "Book a session",
 };
 
 /**

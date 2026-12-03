@@ -9,6 +9,7 @@ import {
   usd,
 } from "../../data/offers";
 import { servicePath } from "../../data/services";
+import BookCallButton from "../BookCallButton";
 import FoundingTerm from "./FoundingTerm";
 import { shortTitle } from "./shortTitle";
 import "./startup.css";
@@ -135,6 +136,7 @@ const OfferPath = () => (
               {session.name}, {usd(session.price)}
             </h3>
             <p>One working session on your biggest AI question, with a written summary.</p>
+            <BookCallButton label={session.ctaLabel} />
           </div>
         </div>
       </div>

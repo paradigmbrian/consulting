@@ -4,6 +4,12 @@ import { expect, test } from "@playwright/test";
 // LinkedIn profile. The About section is first person but names no person.
 const LINKEDIN = "https://www.linkedin.com/company/paradigm-shift-software-development";
 const X = "https://x.com/paradigmbrian";
+const YOUTUBE = "https://www.youtube.com/@paradigmbrian";
+const PROFILES = [
+  ["LinkedIn", LINKEDIN],
+  ["X", X],
+  ["YouTube", YOUTUBE],
+] as const;
 
 test("about shows the logo mark, not a photo or initials", async ({ page }) => {
   await page.goto("/");
@@ -28,11 +34,12 @@ test("about speaks in first person and names no person", async ({ page }) => {
     "I've spent 10 years building at venture-backed startups, from pre-seed through Series B, with a stretch inside an enterprise along the way.",
   );
   await expect(about).toContainText(
-    "Today I do the job I sell. I'm the fractional technical lead for a B2B software company, where I own the architecture and the roadmap.",
+    "Today I build and run AI systems in production, which is why I know the parts founders skip.",
   );
   await expect(about).toContainText(
     "My last build cut AI cost per question by 76%, with every call tracked to the cent.",
   );
+  await expect(about).not.toContainText(/fractional technical lead|the job I sell/);
   await expect(about).toContainText(
     "I consult about 10 hours a week, which is why the client list stays short: at most 3 retainer clients and 1 Sprint at a time.",
   );
@@ -58,7 +65,7 @@ test("about has the three 'how we'd work together' items", async ({ page }) => {
 test("profile links are under the About text", async ({ page }) => {
   await page.goto("/");
   const about = page.locator("#about");
-  for (const [name, href] of [["LinkedIn", LINKEDIN], ["X", X]] as const) {
+  for (const [name, href] of PROFILES) {
     const link = about.getByRole("link", { name, exact: true });
     await expect(link).toHaveAttribute("href", href);
     await expect(link).toHaveAttribute("target", "_blank");
@@ -70,7 +77,7 @@ for (const path of ["/", "/scorecard", "/services/ai-strategy-sprint", "/small-b
   test(`the footer on ${path} has the profile links and no personal profile`, async ({ page }) => {
     await page.goto(path);
     const footer = page.getByRole("contentinfo");
-    for (const [name, href] of [["LinkedIn", LINKEDIN], ["X", X]] as const) {
+    for (const [name, href] of PROFILES) {
       const link = footer.getByRole("link", { name, exact: true });
       await expect(link).toHaveAttribute("href", href);
       await expect(link).toHaveAttribute("target", "_blank");

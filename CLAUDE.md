@@ -98,7 +98,9 @@ any statistic.
   two retired service pages. Every rule points at the final URL (no chains). There is no
   SPA catch-all; unknown URLs get `out/404.html`. `src/lib/netlify.test.ts` enforces this.
 - **One CTA.** Startup pages and the header use `BookCallButton` / `CTA_LABEL` only. The button is
-  amber on dark grounds (`tone="amber"`) and blue on light ones; the label never changes.
+  amber on dark grounds (`tone="amber"`) and blue on light ones. One exception (Brian,
+  3 Dec 2026): the 90-minute session has a "Book a session" button (`session.ctaLabel`),
+  which links to the same 20-minute call.
 - **The look of the startup pages (2026-12 restyle).** Dark "ink" bands (hero, the Sprint
   panel, price panels, the home case study, the final call) alternate with light sections;
   no two dark bands touch (service pages use `<CaseStudy tone="light" />` for that reason).
@@ -116,7 +118,7 @@ any statistic.
 - **The About section names no person** (Brian, 3 Dec 2026): first person ("I") like the
   other startup sections, but no name, no photo, no personal career path, and never a link
   to a personal LinkedIn profile. The mark is the header's logo. The only profile links are
-  the company LinkedIn page and X (`PROFILE_LINKS` in `data/site.ts`), under the About text
+  the company LinkedIn page, X and YouTube (`PROFILE_LINKS` in `data/site.ts`), under the About text
   and in the footer. `e2e/about.spec.ts` pins the copy and these rules. Brian's name is on
   no visible page; it stays only in the home page's JSON-LD (founder).
 - **Voice** (Brian, 3 Dec 2026): "I" where the site speaks personally, because a founder
@@ -128,7 +130,8 @@ any statistic.
   pins the wording.
 - **Founding spots are drawn from data.** `foundingSlotStates()` in `offers.ts` gives one
   entry for each spot; the ticket draws a dashed circle for an open one, a solid one for a
-  taken one.
+  taken one. The circles are decoration (`aria-hidden`); one line under them gives the
+  count ("3 founding spots open.").
 - **The Startup AI Scorecard (`/scorecard`, `components/Scorecard.tsx`)** embeds the Tally
   form `Z96Ggy` (`data/scorecard.ts`). Tally scores the answers, shows the result and feeds
   the email list; the site only embeds it. `startup/TallyEmbed.tsx` is the ONE marketing

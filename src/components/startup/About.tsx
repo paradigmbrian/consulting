@@ -46,15 +46,15 @@ const About = () => (
             infrastructure under them.
           </p>
           <p>
-            Today I do the job I sell. I&apos;m the fractional technical lead
-            for a B2B software company, where I own the architecture and the
-            roadmap. There I designed and shipped a customer-facing AI agent
-            that answers from the product&apos;s own data and cites its sources.
+            Today I build and run AI systems in production, which is why I
+            know the parts founders skip. I designed and shipped a
+            customer-facing AI agent that answers from the product&apos;s own
+            data and cites its sources.
           </p>
           <p>
-            That work is why I know the parts founders skip: observability,
-            cost tracking and alerting. My last build cut AI cost per question
-            by 76%, with every call tracked to the cent.
+            Those parts are observability, cost tracking and alerting. My last
+            build cut AI cost per question by 76%, with every call tracked to
+            the cent.
           </p>
           <p>
             I consult about 10 hours a week, which is why the client list stays
