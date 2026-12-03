@@ -7,8 +7,8 @@ test("founding spots are one line, not one line for each spot", async ({ page })
   const ticket = page.locator(".su-ticket");
   await expect(ticket.locator(".su-ticket-label")).toHaveText("3 founding spots open.");
   await expect(ticket).not.toContainText(/Spot \d, (open|taken)/);
-  // The circles stay as decoration, hidden from screen readers.
-  await expect(ticket.locator(".su-slots")).toHaveAttribute("aria-hidden", "true");
+  // No numbered circles: the line is the only count.
+  await expect(ticket.locator(".su-slots, .su-slot")).toHaveCount(0);
 });
 
 for (const path of ["/", "/services/ai-strategy-sprint"]) {

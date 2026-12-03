@@ -1,7 +1,6 @@
 import {
   FOUNDING_SLOTS_OPEN,
   foundingOffer,
-  foundingSlotStates,
   sprintCredit,
 } from "../../data/offers";
 import "./startup.css";
@@ -19,18 +18,6 @@ const FoundingClients = () =>
           <div className="su-ticket-side">
             <h2 className="su-title">Founding clients</h2>
             <div>
-              {/* One circle for each founding spot: dashed while it is open.
-                  The circles are decoration; the one line under them says it. */}
-              <div className="su-slots" aria-hidden="true">
-                {foundingSlotStates().map((state, i) => (
-                  <span
-                    key={i}
-                    className={state === "taken" ? "su-slot su-slot-taken" : "su-slot"}
-                  >
-                    {i + 1}
-                  </span>
-                ))}
-              </div>
               <p className="su-ticket-label">
                 <strong>
                   {FOUNDING_SLOTS_OPEN} founding {FOUNDING_SLOTS_OPEN === 1 ? "spot" : "spots"}{" "}

@@ -84,11 +84,11 @@ test("the path is a three-step timeline with the Sprint as the dark feature pane
   await expect(sprintPanel.locator(".su-pill")).toHaveCount(6);
 });
 
-test("founding spots: one circle for each spot, and the amber block names the open count", async ({
+test("founding spots: no circles, and the amber block names the open count", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".su-slots > *")).toHaveCount(3);
+  await expect(page.locator(".su-slots, .su-slot")).toHaveCount(0);
   await expect(page.locator(".su-founding-block").first()).toContainText("spots open");
 });
 

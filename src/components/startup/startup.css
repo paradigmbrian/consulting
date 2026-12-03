@@ -1000,31 +1000,6 @@
   line-height: 1.05;
 }
 
-.su-slots {
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.su-slot {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 3px dashed var(--warm-ink);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--warm-ink);
-}
-
-.su-slot-taken {
-  border-style: solid;
-  background: var(--warm-ink);
-  color: var(--color-warm);
-}
-
 .su-ticket-side .su-ticket-label {
   font-family: var(--font-display);
   font-weight: 700;

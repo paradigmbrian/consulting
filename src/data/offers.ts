@@ -134,8 +134,9 @@ export const session = {
 };
 
 /**
- * One entry for each founding spot, taken spots first, so the page can draw a
- * circle for each. `open` is clamped, so a wrong count can never draw more
+ * One entry for each founding spot, taken spots first. No page uses it now: the
+ * ticket's circles were removed on 3 Dec 2026 for one line of text. Kept so the
+ * circles can come back without new logic. `open` is clamped, so a wrong count can never draw more
  * spots than exist.
  */
 export const foundingSlotStates = (

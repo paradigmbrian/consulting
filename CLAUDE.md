@@ -128,10 +128,9 @@ any statistic.
   They come from his own project report. Add or change a figure only when he gives it;
   never name the company, product, customers, cloud vendor or model. `e2e/case-study.spec.ts`
   pins the wording.
-- **Founding spots are drawn from data.** `foundingSlotStates()` in `offers.ts` gives one
-  entry for each spot; the ticket draws a dashed circle for an open one, a solid one for a
-  taken one. The circles are decoration (`aria-hidden`); one line under them gives the
-  count ("3 founding spots open.").
+- **Founding spots are one line.** The ticket says "3 founding spots open." from
+  `FOUNDING_SLOTS_OPEN`; the numbered circles were removed (Brian, 3 Dec 2026).
+  `foundingSlotStates()` in `offers.ts` is kept but no page uses it.
 - **The Startup AI Scorecard (`/scorecard`, `components/Scorecard.tsx`)** embeds the Tally
   form `Z96Ggy` (`data/scorecard.ts`). Tally scores the answers, shows the result and feeds
   the email list; the site only embeds it. `startup/TallyEmbed.tsx` is the ONE marketing
