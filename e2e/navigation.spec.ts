@@ -67,7 +67,7 @@ test("the home page has an About section and no form", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator("#about")).toContainText("AI strategy from an engineer who ships it");
+  await expect(page.locator("#about")).toContainText("Who you’ll work with");
   await expect(page.locator("#about")).toContainText("10 years at startups");
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.getByRole("banner").getByRole("link", { name: "About" })).toHaveAttribute(
