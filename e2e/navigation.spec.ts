@@ -63,11 +63,11 @@ test("the header and every startup page carry the one call to action", async ({ 
   }
 });
 
-test("the home page says who Brian is and hides the scorecard form until it works", async ({
+test("the home page has an About section and no form", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator("#about")).toContainText("Brian Flannery");
+  await expect(page.locator("#about")).toContainText("A one-engineer AI practice");
   await expect(page.locator("#about")).toContainText("10 years at startups");
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.getByRole("banner").getByRole("link", { name: "About" })).toHaveAttribute(

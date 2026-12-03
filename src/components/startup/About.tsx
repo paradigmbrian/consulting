@@ -1,22 +1,19 @@
 import { HiLightBulb } from "react-icons/hi";
 import { CAPACITY } from "../../data/offers";
-import { OWNER_NAME, PROFILE_LINKS, SITE_SHORT_NAME, YEARS_AT_STARTUPS } from "../../data/site";
+import { PROFILE_LINKS, SITE_SHORT_NAME, YEARS_AT_STARTUPS } from "../../data/site";
 import "./startup.css";
 
-/** No job title and no employer, on purpose. */
-const roles = ["Early engineer", "Tech lead", "AI in production"];
-
 const workItems: { lead: string; rest: string }[] = [
-  { lead: "You talk to me.", rest: "Every call, review and message." },
+  { lead: "You talk to the engineer.", rest: "Every call, review and message." },
   { lead: "Fixed scope and price.", rest: "You know the cost before we start." },
-  { lead: "A plan you keep.", rest: "The roadmap is yours, whether or not I stay on." },
+  { lead: "A plan you keep.", rest: "The roadmap is yours, whether or not we stay on." },
 ];
 
 const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
 
 /**
- * No photo of Brian, on purpose (3 Dec 2026): the mark is the header's logo.
- * The section leads with how the work goes, not with who he looks like.
+ * The company speaks here ("we"), on purpose (Brian, 3 Dec 2026): no name, no
+ * photo, no "I" and no personal career path. The mark is the header's logo.
  */
 const About = () => (
   <section id="about" className="su-section su-section-alt su-anchor">
@@ -27,34 +24,26 @@ const About = () => (
         </div>
         <div className="su-about-text">
           <p className="su-eyebrow">About</p>
-          <h2 className="su-title su-about-name">
-            {SITE_SHORT_NAME} is {OWNER_NAME}
-          </h2>
+          <h2 className="su-title su-about-name">A one-engineer AI practice</h2>
           <p className="su-about-role">
             {YEARS_AT_STARTUPS} years at startups. Shipping AI in production today.
           </p>
-          <ol className="su-roles" aria-label="Career path">
-            {roles.map((role) => (
-              <li key={role}>
-                <span>{role}</span>
-              </li>
-            ))}
-          </ol>
           <p>
-            {SITE_SHORT_NAME} is a one-person AI practice. You work with me
-            directly, not with an account manager or a junior team. I&apos;ve
-            spent {YEARS_AT_STARTUPS} years at startups, from pre-seed through
-            Series B and into enterprise, as an early engineer, a tech lead, and
-            now building AI systems in production.
+            At {SITE_SHORT_NAME} you work directly with the engineer who does
+            the work, not with an account manager or a junior team. The practice
+            is built on {YEARS_AT_STARTUPS} years at startups, from pre-seed
+            through Series B and into enterprise, and on AI systems that run in
+            production today.
           </p>
           <p>
-            I know the parts founders skip: observability, cost tracking and
-            alerting. My last build cut AI cost per question by 76%, with every
+            We know the parts founders skip: observability, cost tracking and
+            alerting. Our last build cut AI cost per question by 76%, with every
             call tracked to the cent.
           </p>
           <p>
-            I consult about 10 hours a week, which is why the client list stays
-            short: at most {plural(CAPACITY.retainers, "retainer client")} and{" "}
+            Consulting is capped at about 10 hours a week, which is why the
+            client list stays short: at most{" "}
+            {plural(CAPACITY.retainers, "retainer client")} and{" "}
             {plural(CAPACITY.sprints, "Sprint")} at a time.
           </p>
           <ul className="su-profiles" aria-label={`${SITE_SHORT_NAME} profiles`}>

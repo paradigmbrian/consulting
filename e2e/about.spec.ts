@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // Brian, 3 Dec 2026: no personal photo, and never a link to a personal
-// LinkedIn profile. The About section leads with how the work goes.
+// LinkedIn profile. The About section speaks as the company and names no person.
 const LINKEDIN = "https://www.linkedin.com/company/paradigm-shift-software-development";
 const X = "https://x.com/paradigmbrian";
 
@@ -16,21 +16,24 @@ test("about shows the logo mark, not a photo or initials", async ({ page }) => {
   expect(Math.round(box!.height)).toBe(96);
 });
 
-test("about carries the approved copy", async ({ page }) => {
+test("about speaks as the company and names no person", async ({ page }) => {
   await page.goto("/");
   const about = page.locator("#about");
-  await expect(about.locator("h2")).toHaveText("Paradigm Shift is Brian Flannery");
+  await expect(about.locator("h2")).toHaveText("A one-engineer AI practice");
   await expect(about).toContainText("10 years at startups. Shipping AI in production today.");
   await expect(about).toContainText(
-    "Paradigm Shift is a one-person AI practice. You work with me directly, not with an account manager or a junior team.",
+    "At Paradigm Shift you work directly with the engineer who does the work, not with an account manager or a junior team.",
   );
   await expect(about).toContainText(
-    "My last build cut AI cost per question by 76%, with every call tracked to the cent.",
+    "Our last build cut AI cost per question by 76%, with every call tracked to the cent.",
   );
   await expect(about).toContainText(
-    "I consult about 10 hours a week, which is why the client list stays short: at most 3 retainer clients and 1 Sprint at a time.",
+    "Consulting is capped at about 10 hours a week, which is why the client list stays short: at most 3 retainer clients and 1 Sprint at a time.",
   );
-  await expect(about.locator(".su-roles > li")).toHaveCount(3);
+  // No name, no first person, no personal career path.
+  await expect(about).not.toContainText(/Brian|Flannery/);
+  await expect(about).not.toContainText(/\b(I|I’ve|I've|I'm|I’m|me|my)\b/);
+  await expect(about.locator(".su-roles")).toHaveCount(0);
 });
 
 test("about has the three 'how we'd work together' items", async ({ page }) => {
@@ -38,9 +41,9 @@ test("about has the three 'how we'd work together' items", async ({ page }) => {
   const about = page.locator("#about");
   await expect(about.getByRole("heading", { name: "How we’d work together" })).toBeVisible();
   await expect(about.locator(".su-work > li")).toHaveText([
-    "You talk to me. Every call, review and message.",
+    "You talk to the engineer. Every call, review and message.",
     "Fixed scope and price. You know the cost before we start.",
-    "A plan you keep. The roadmap is yours, whether or not I stay on.",
+    "A plan you keep. The roadmap is yours, whether or not we stay on.",
   ]);
 });
 

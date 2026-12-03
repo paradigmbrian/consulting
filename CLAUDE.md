@@ -112,12 +112,13 @@ any statistic.
   `next/font/google`, which downloads them at build time and serves them from our domain.
   Never add a `<link>` to a font host: `e2e/restyle.spec.ts` fails if the home page asks
   any other host for anything.
-- **No job title, no employer** anywhere on the site (Brian, 3 Dec 2026). The About role
-  line ends with "AI in production".
-- **No photo of Brian, and no link to his personal LinkedIn** (Brian, 3 Dec 2026). The
-  About mark is the header's logo. The only profile links are the company LinkedIn page
-  and X (`PROFILE_LINKS` in `data/site.ts`), under the About text and in the footer.
-  `e2e/about.spec.ts` pins the About copy and these rules.
+- **No job title, no employer** anywhere on the site (Brian, 3 Dec 2026).
+- **The About section is the company's voice** (Brian, 3 Dec 2026): "we", no name, no
+  photo, no "I", no personal career path, and never a link to a personal LinkedIn profile.
+  The mark is the header's logo. The only profile links are the company LinkedIn page and
+  X (`PROFILE_LINKS` in `data/site.ts`), under the About text and in the footer.
+  `e2e/about.spec.ts` pins the copy and these rules. The other startup sections still
+  speak in first person ("I").
 - **The case study (`startup/CaseStudy.tsx`) is anonymous and its numbers are Brian's.**
   They come from his own project report. Add or change a figure only when he gives it;
   never name the company, product, customers, cloud vendor or model. `e2e/case-study.spec.ts`

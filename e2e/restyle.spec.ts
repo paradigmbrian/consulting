@@ -101,13 +101,9 @@ test("dark bands: the case study and the final call", async ({ page }) => {
   await expect(page.locator(".su-cta a[href*='calendly']")).toHaveCSS("background-color", AMBER);
 });
 
-test("about shows the role line without a job title", async ({ page }) => {
+test("about has no career path and the page has no job title", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#about .su-roles > li")).toHaveText([
-    "Early engineer",
-    "Tech lead",
-    "AI in production",
-  ]);
+  await expect(page.locator("#about .su-roles")).toHaveCount(0);
   await expect(page.locator("body")).not.toContainText(/staff/i);
 });
 
