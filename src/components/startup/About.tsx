@@ -14,7 +14,8 @@ const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ?
 /**
  * First person ("I") like the other startup sections, but with no name, no
  * photo and no career path, on purpose (Brian, 3 Dec 2026). The mark is the
- * header's logo.
+ * header's logo. The career facts come from Brian's resume (2026), with every
+ * company, product and vendor left out: add none of them back.
  */
 const About = () => (
   <section id="about" className="su-section su-section-alt su-anchor">
@@ -31,14 +32,24 @@ const About = () => (
           </p>
           <p>
             {SITE_SHORT_NAME} is a one-person AI practice. You work with me
-            directly, not with an account manager or a junior team. I&apos;ve
-            spent {YEARS_AT_STARTUPS} years at startups, from pre-seed through
-            Series B and into enterprise.
+            directly, not with an account manager or a junior team.
           </p>
           <p>
-            I know the parts founders skip: observability, cost tracking and
-            alerting. My last build cut AI cost per question by 76%, with every
-            call tracked to the cent.
+            I&apos;ve spent {YEARS_AT_STARTUPS} years as an early engineer at
+            venture-backed startups, from pre-seed through Series B and into
+            enterprise. I build SaaS products end to end: the interface, the
+            APIs, the data model and the cloud infrastructure under them.
+          </p>
+          <p>
+            Today I do the job I sell. I&apos;m the fractional technical lead
+            for a B2B software company, where I own the architecture and the
+            roadmap. There I designed and shipped a customer-facing AI agent
+            that answers from the product&apos;s own data and cites its sources.
+          </p>
+          <p>
+            That work is why I know the parts founders skip: observability,
+            cost tracking and alerting. My last build cut AI cost per question
+            by 76%, with every call tracked to the cent.
           </p>
           <p>
             I consult about 10 hours a week, which is why the client list stays

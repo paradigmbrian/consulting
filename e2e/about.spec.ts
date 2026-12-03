@@ -22,7 +22,13 @@ test("about speaks in first person and names no person", async ({ page }) => {
   await expect(about.locator("h2")).toHaveText("A one-engineer AI practice");
   await expect(about).toContainText("10 years at startups. Shipping AI in production today.");
   await expect(about).toContainText(
-    "Paradigm Shift is a one-person AI practice. You work with me directly, not with an account manager or a junior team. I've spent 10 years at startups, from pre-seed through Series B and into enterprise.",
+    "Paradigm Shift is a one-person AI practice. You work with me directly, not with an account manager or a junior team.",
+  );
+  await expect(about).toContainText(
+    "I've spent 10 years as an early engineer at venture-backed startups, from pre-seed through Series B and into enterprise.",
+  );
+  await expect(about).toContainText(
+    "Today I do the job I sell. I'm the fractional technical lead for a B2B software company, where I own the architecture and the roadmap.",
   );
   await expect(about).toContainText(
     "My last build cut AI cost per question by 76%, with every call tracked to the cent.",
@@ -30,8 +36,11 @@ test("about speaks in first person and names no person", async ({ page }) => {
   await expect(about).toContainText(
     "I consult about 10 hours a week, which is why the client list stays short: at most 3 retainer clients and 1 Sprint at a time.",
   );
-  // No name and no personal career path.
+  // No name, no job title, and no company, product or vendor from the resume.
   await expect(about).not.toContainText(/Brian|Flannery/);
+  await expect(about).not.toContainText(
+    /staff|lead engineer|principal|CTO|Capital One|Sync|Loudcrowd|UNION|RallySource|Databricks|Snowflake|Anthropic|Teams/i,
+  );
   await expect(about.locator(".su-roles")).toHaveCount(0);
 });
 
