@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { FaCoins, FaCompass, FaShieldAlt } from "react-icons/fa";
 import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
-import { CALENDLY_URL, CTA_LABEL, OWNER_NAME, YEARS_AT_STARTUPS } from "../data/site";
+import { CALENDLY_URL, CTA_LABEL, SITE_SHORT_NAME } from "../data/site";
 import IconCard from "./startup/IconCard";
 import TallyEmbed from "./startup/TallyEmbed";
 import "./Home.css";
@@ -42,11 +42,10 @@ const Scorecard = () => (
               area, and the one place to start.
             </p>
             <p className="su-hero-note">
-              Built by{" "}
+              Built by an engineer who ships AI in production.{" "}
               <Link href="/#about" className="su-hero-link">
-                {OWNER_NAME}
+                About {SITE_SHORT_NAME}
               </Link>
-              . {YEARS_AT_STARTUPS} years at startups.
             </p>
           </div>
 

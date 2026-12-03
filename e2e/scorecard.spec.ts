@@ -84,13 +84,15 @@ for (const [name, width, height] of [
   });
 }
 
-test("the scorecard hero says what the result contains and who built it", async ({ page }) => {
+test("the scorecard hero says what the result contains and names no person", async ({ page }) => {
   await page.goto("/scorecard");
   const hero = page.locator(".su-hero");
   await expect(hero).toContainText(
     "Get your score, a breakdown by area, and the one place to start.",
   );
-  await expect(hero.getByRole("link", { name: "Brian Flannery" })).toHaveAttribute(
+  await expect(hero).toContainText("Built by an engineer who ships AI in production.");
+  await expect(hero).not.toContainText(/Brian|Flannery/);
+  await expect(hero.getByRole("link", { name: "About Paradigm Shift" })).toHaveAttribute(
     "href",
     "/#about",
   );
