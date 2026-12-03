@@ -48,7 +48,23 @@
   --spacing-md: 2rem;
   --spacing-lg: 4rem;
   --spacing-xl: 6rem;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+  /* ===== Dark surfaces (the 2026-12 restyle): hero, feature panels, bands ===== */
+  --ink: #0b1220;             /* dark ground */
+  --ink-raised: #131c2e;      /* card on the dark ground */
+  --ink-line: #2b3a5c;        /* border on the dark ground */
+  --ink-line-soft: #1c2740;   /* hairline between dark bands */
+  --ink-grid: #141d33;        /* the faint grid drawn on dark bands */
+  --ink-deep: #060a14;        /* footer */
+  --on-ink: #e6ebf5;          /* body text on dark */
+  --on-ink-strong: #ffffff;   /* headings on dark */
+  --on-ink-soft: #c9d3e6;     /* lede text on dark */
+  --on-ink-muted: #a3b0c7;    /* secondary text on dark */
+  --on-ink-label: #8ab4ff;    /* eyebrows and links on dark */
+  --radius-card: 16px;
+  --radius-panel: 20px;
+  --radius-btn: 10px;
+  --font-display: var(--font-space-grotesk), var(--font-sans);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
     "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
 }
@@ -71,6 +87,14 @@ h6 {
   font-weight: 700;
   line-height: 1.2;
   color: var(--color-text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 h1 {

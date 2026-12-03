@@ -1,9 +1,19 @@
 import type { Metadata } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import JsonLd from "@/components/JsonLd";
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_SHORT_NAME, SITE_URL } from "@/data/site";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "../index.css";
+
+/* next/font downloads these at build time and serves them from our own domain,
+   so the browser asks no third party for a font (see the Privacy Policy). */
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-space-grotesk",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
         {children}
         <JsonLd data={organizationJsonLd()} />
