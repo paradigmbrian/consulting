@@ -27,7 +27,7 @@ const About = () => (
           </div>
           <div className="su-about-heading">
             <p className="su-eyebrow">About</p>
-            <h2 className="su-title su-about-name">A one-engineer AI practice</h2>
+            <h2 className="su-title su-about-name">AI strategy from an engineer who ships it</h2>
             <p className="su-about-role">
               {YEARS_AT_STARTUPS} years at startups. Shipping AI in production today.
             </p>

@@ -19,7 +19,7 @@ test("about shows the logo mark, not a photo or initials", async ({ page }) => {
 test("about speaks in first person and names no person", async ({ page }) => {
   await page.goto("/");
   const about = page.locator("#about");
-  await expect(about.locator("h2")).toHaveText("A one-engineer AI practice");
+  await expect(about.locator("h2")).toHaveText("AI strategy from an engineer who ships it");
   await expect(about).toContainText("10 years at startups. Shipping AI in production today.");
   await expect(about).toContainText(
     "Paradigm Shift is a one-person AI practice. You work with me directly, not with an account manager or a junior team.",
