@@ -1,6 +1,6 @@
 # Site restyle: make the startup pages hold attention
 
-*3 Dec 2026 · status: draft, waiting for Brian's approval*
+*3 Dec 2026 · status: approved by Brian on 3 Dec 2026 (version A of the mockup)*
 
 Mockup of the home page: https://claude.ai/artifact/QjSmW2rZGCLjZvszV5LV6H
 
@@ -45,7 +45,7 @@ get attention.
 2. **New identity.** New palette and a dark-first look on every page. More effect, but every page and demo changes and the brand is discarded.
 3. **Home page only.** Lower risk, but the service pages would then look like a different site.
 
-Brian picked approach 1 on 3 Dec 2026.
+Brian picked approach 1 on 3 Dec 2026. He then compared three colour versions of the mockup (A mixed, B darker, C lighter) and picked A, which this doc describes.
 
 ## Design
 
@@ -70,7 +70,7 @@ Brian picked approach 1 on 3 Dec 2026.
 | Fact strip (new) | Four figures under the hero: 10 years, 14 days, 3 clients, 1 sprint. Each comes from `offers.ts` or the About copy. |
 | Sound familiar? | Four cards in one row, each with an icon tile and a number. Cards lift on hover. |
 | One path | A vertical timeline with numbered nodes and a line between them. The Sprint is a dark feature panel with a large price; the founding offer is an amber block inside it; the guarantee has a shield icon. Deliverables become pills. |
-| About | The photo tile is larger with an amber offset block behind it. A three-step role line (Early engineer → Tech lead → Staff AI engineer) sits above the text. |
+| About | The photo tile is larger with an amber offset block behind it. A three-step role line (Early engineer → Tech lead → AI in production) sits above the text. No job title appears anywhere on the site. |
 | Case study | A dark band. Three numbered cards; the result card has an amber border. "about two weeks" is amber in the heading. |
 | Founding clients | A two-part ticket. The amber side shows one dashed circle for each spot. |
 | Questions founders ask | Heading on the left, accordion on the right, with a round plus icon. |
