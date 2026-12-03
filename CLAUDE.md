@@ -114,6 +114,10 @@ any statistic.
   any other host for anything.
 - **No job title, no employer** anywhere on the site (Brian, 3 Dec 2026). The About role
   line ends with "AI in production".
+- **No photo of Brian, and no link to his personal LinkedIn** (Brian, 3 Dec 2026). The
+  About mark is the header's logo. The only profile links are the company LinkedIn page
+  and X (`PROFILE_LINKS` in `data/site.ts`), under the About text and in the footer.
+  `e2e/about.spec.ts` pins the About copy and these rules.
 - **The case study (`startup/CaseStudy.tsx`) is anonymous and its numbers are Brian's.**
   They come from his own project report. Add or change a figure only when he gives it;
   never name the company, product, customers, cloud vendor or model. `e2e/case-study.spec.ts`
@@ -132,7 +136,7 @@ any statistic.
   the hero so it is in the first screen (a test enforces that on desktop and phone);
   Tally draws dark text on a transparent ground, so it must stay on a light surface. The home hero, the Sprint page and
   the footer link to it.
-- `TODO(brian)` marks the open items: the photo,
+- `TODO(brian)` marks the open items:
   founding-client testimonials, and `FOUNDING_SLOTS_OPEN` (lower it as founding clients
   sign; at 0 the founding copy leaves the site).
 - **Terms of Service (`/terms`, `components/Terms.tsx`) is a draft pending lawyer review.**

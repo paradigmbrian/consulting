@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { publishedServices, servicePath } from "../data/services";
-import { CALENDLY_URL, CTA_LABEL, SITE_SHORT_NAME } from "../data/site";
+import { CALENDLY_URL, CTA_LABEL, PROFILE_LINKS, SITE_SHORT_NAME } from "../data/site";
 import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
 import { SCORECARD_NAV_LABEL, SCORECARD_PATH } from "../data/scorecard";
 import { smallBusiness } from "../data/smallBusiness";
@@ -20,6 +20,15 @@ const Footer = () => {
             <p className="footer-text">
               © {new Date().getFullYear()} {LEGAL_NAME}
             </p>
+            <ul className="footer-profiles" aria-label={`${SITE_SHORT_NAME} profiles`}>
+              {PROFILE_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <nav className="footer-links">
             {publishedServices.map((service) => (

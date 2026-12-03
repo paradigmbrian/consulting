@@ -1,0 +1,79 @@
+import { expect, test } from "@playwright/test";
+
+// Brian, 3 Dec 2026: no personal photo, and never a link to a personal
+// LinkedIn profile. The About section leads with how the work goes.
+const LINKEDIN = "https://www.linkedin.com/company/paradigm-shift-software-development";
+const X = "https://x.com/paradigmbrian";
+
+test("about shows the logo mark, not a photo or initials", async ({ page }) => {
+  await page.goto("/");
+  const about = page.locator("#about");
+  await expect(about.getByRole("img", { name: "Paradigm Shift", exact: true })).toHaveCount(1);
+  await expect(about.locator("img, .su-about-photo")).toHaveCount(0);
+  await expect(about).not.toContainText("BF");
+  const box = await about.locator(".su-about-mark").boundingBox();
+  expect(Math.round(box!.width)).toBe(96);
+  expect(Math.round(box!.height)).toBe(96);
+});
+
+test("about carries the approved copy", async ({ page }) => {
+  await page.goto("/");
+  const about = page.locator("#about");
+  await expect(about.locator("h2")).toHaveText("Paradigm Shift is Brian Flannery");
+  await expect(about).toContainText("10 years at startups. Shipping AI in production today.");
+  await expect(about).toContainText(
+    "Paradigm Shift is a one-person AI practice. You work with me directly, not with an account manager or a junior team.",
+  );
+  await expect(about).toContainText(
+    "My last build cut AI cost per question by 76%, with every call tracked to the cent.",
+  );
+  await expect(about).toContainText(
+    "I consult about 10 hours a week, which is why the client list stays short: at most 3 retainer clients and 1 Sprint at a time.",
+  );
+  await expect(about.locator(".su-roles > li")).toHaveCount(3);
+});
+
+test("about has the three 'how we'd work together' items", async ({ page }) => {
+  await page.goto("/");
+  const about = page.locator("#about");
+  await expect(about.getByRole("heading", { name: "How we’d work together" })).toBeVisible();
+  await expect(about.locator(".su-work > li")).toHaveText([
+    "You talk to me. Every call, review and message.",
+    "Fixed scope and price. You know the cost before we start.",
+    "A plan you keep. The roadmap is yours, whether or not I stay on.",
+  ]);
+});
+
+test("profile links are under the About text", async ({ page }) => {
+  await page.goto("/");
+  const about = page.locator("#about");
+  for (const [name, href] of [["LinkedIn", LINKEDIN], ["X", X]] as const) {
+    const link = about.getByRole("link", { name, exact: true });
+    await expect(link).toHaveAttribute("href", href);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+  }
+});
+
+for (const path of ["/", "/scorecard", "/services/ai-strategy-sprint", "/small-business", "/privacy"]) {
+  test(`the footer on ${path} has the profile links and no personal profile`, async ({ page }) => {
+    await page.goto(path);
+    const footer = page.getByRole("contentinfo");
+    for (const [name, href] of [["LinkedIn", LINKEDIN], ["X", X]] as const) {
+      const link = footer.getByRole("link", { name, exact: true });
+      await expect(link).toHaveAttribute("href", href);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
+    }
+    await expect(page.locator("a[href*='linkedin.com/in/']")).toHaveCount(0);
+  });
+}
+
+test("the home page has no sideways scroll at 375px", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});

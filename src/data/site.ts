@@ -16,6 +16,18 @@ export const OWNER_NAME = "Brian Flannery";
 /** Shown in the fact strip under the home hero. The About copy says the same. */
 export const YEARS_AT_STARTUPS = 10;
 
+/**
+ * The company profiles, shown under the About text and in the footer. Never
+ * add Brian's personal LinkedIn profile here or anywhere else on the site.
+ */
+export const PROFILE_LINKS: { label: string; href: string }[] = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/paradigm-shift-software-development",
+  },
+  { label: "X", href: "https://x.com/paradigmbrian" },
+];
+
 export const HOME_TITLE = "AI Strategy for Startups | Paradigm Shift Software Development";
 export const HOME_DESCRIPTION =
   "AI strategy for pre-seed to Series B startups: a 14-day fixed-fee sprint and a fractional AI lead, from an engineer who ships AI in production.";
