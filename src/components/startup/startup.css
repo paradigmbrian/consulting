@@ -701,6 +701,12 @@
   margin-top: 0.85rem;
 }
 
+.su-extra p.su-btn-note {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  margin-top: 0.35rem;
+}
+
 .su-extra-label {
   font-size: 0.72rem;
   font-weight: 700;

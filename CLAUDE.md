@@ -97,10 +97,12 @@ any statistic.
   old `/services/automated-workflows` index plus one splat for everything under it, and the
   two retired service pages. Every rule points at the final URL (no chains). There is no
   SPA catch-all; unknown URLs get `out/404.html`. `src/lib/netlify.test.ts` enforces this.
-- **One CTA.** Startup pages and the header use `BookCallButton` / `CTA_LABEL` only. The button is
-  amber on dark grounds (`tone="amber"`) and blue on light ones. One exception (Brian,
-  3 Dec 2026): the 90-minute session has a "Book a session" button (`session.ctaLabel`),
-  which links to the same 20-minute call.
+- **One CTA for the free call.** Startup pages and the header use `BookCallButton` /
+  `CTA_LABEL` only. The button is amber on dark grounds (`tone="amber"`) and blue on light ones.
+- **The paid 90-minute session is pay-first** (Brian, 3 Dec 2026). `startup/SessionButton.tsx`
+  links to the Stripe payment link in `session.checkoutUrl` (`data/offers.ts`), in the same
+  tab, with the note "Pay first, then pick your time on the next screen." It is never a
+  Calendly link. It is the only Stripe link on the site.
 - **The look of the startup pages (2026-12 restyle).** Dark "ink" bands (hero, the Sprint
   panel, price panels, the home case study, the final call) alternate with light sections;
   no two dark bands touch (service pages use `<CaseStudy tone="light" />` for that reason).

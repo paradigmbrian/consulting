@@ -129,8 +129,13 @@ export const session = {
   name: "90-minute AI Strategy Session",
   minutes: 90,
   price: 500,
-  /** The session is booked on the free 20-minute call, so the button links there. */
-  ctaLabel: "Book a session",
+  /**
+   * Buyers pay first, then pick a time on the screen Stripe shows next (Brian,
+   * 3 Dec 2026). The label states the price so nobody meets it by surprise.
+   */
+  checkoutUrl: "https://buy.stripe.com/4gMdR86bR6JQ3db0Lfbsc04",
+  ctaLabel: "Pay & book a session ($500)",
+  ctaNote: "Pay first, then pick your time on the next screen.",
 };
 
 /**
