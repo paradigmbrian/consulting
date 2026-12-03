@@ -102,6 +102,15 @@ test("on a desktop the About text and the work items use the full content width"
   );
   expect(new Set(paragraphs.map((r) => Math.round(r.x))).size).toBe(2);
   expect(Math.abs(Math.max(...paragraphs.map((r) => r.right)) - right)).toBeLessThan(2);
+  // The left column is never the short one.
+  const bottoms = await page.locator("#about .su-about-text p").evaluateAll((els) => {
+    const rects = els.flatMap((el) => Array.from(el.getClientRects()));
+    const leftX = Math.min(...rects.map((r) => r.x));
+    const bottom = (left: boolean) =>
+      Math.max(...rects.filter((r) => (Math.abs(r.x - leftX) < 2) === left).map((r) => r.bottom));
+    return { left: bottom(true), right: bottom(false) };
+  });
+  expect(bottoms.left).toBeGreaterThanOrEqual(bottoms.right - 1);
   // The three cards sit in one row under the text, edge to edge.
   const cards = await page.locator("#about .su-work > li").evaluateAll((els) =>
     els.map((el) => el.getBoundingClientRect()).map((r) => ({ x: r.x, y: r.y, right: r.right })),
