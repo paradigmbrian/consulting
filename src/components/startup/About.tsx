@@ -4,16 +4,17 @@ import { PROFILE_LINKS, SITE_SHORT_NAME, YEARS_AT_STARTUPS } from "../../data/si
 import "./startup.css";
 
 const workItems: { lead: string; rest: string }[] = [
-  { lead: "You talk to the engineer.", rest: "Every call, review and message." },
+  { lead: "You talk to me.", rest: "Every call, review and message." },
   { lead: "Fixed scope and price.", rest: "You know the cost before we start." },
-  { lead: "A plan you keep.", rest: "The roadmap is yours, whether or not we stay on." },
+  { lead: "A plan you keep.", rest: "The roadmap is yours, whether or not I stay on." },
 ];
 
 const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
 
 /**
- * The company speaks here ("we"), on purpose (Brian, 3 Dec 2026): no name, no
- * photo, no "I" and no personal career path. The mark is the header's logo.
+ * First person ("I") like the other startup sections, but with no name, no
+ * photo and no career path, on purpose (Brian, 3 Dec 2026). The mark is the
+ * header's logo.
  */
 const About = () => (
   <section id="about" className="su-section su-section-alt su-anchor">
@@ -29,21 +30,19 @@ const About = () => (
             {YEARS_AT_STARTUPS} years at startups. Shipping AI in production today.
           </p>
           <p>
-            At {SITE_SHORT_NAME} you work directly with the engineer who does
-            the work, not with an account manager or a junior team. The practice
-            is built on {YEARS_AT_STARTUPS} years at startups, from pre-seed
-            through Series B and into enterprise, and on AI systems that run in
-            production today.
+            {SITE_SHORT_NAME} is a one-person AI practice. You work with me
+            directly, not with an account manager or a junior team. I&apos;ve
+            spent {YEARS_AT_STARTUPS} years at startups, from pre-seed through
+            Series B and into enterprise.
           </p>
           <p>
-            We know the parts founders skip: observability, cost tracking and
-            alerting. Our last build cut AI cost per question by 76%, with every
+            I know the parts founders skip: observability, cost tracking and
+            alerting. My last build cut AI cost per question by 76%, with every
             call tracked to the cent.
           </p>
           <p>
-            Consulting is capped at about 10 hours a week, which is why the
-            client list stays short: at most{" "}
-            {plural(CAPACITY.retainers, "retainer client")} and{" "}
+            I consult about 10 hours a week, which is why the client list stays
+            short: at most {plural(CAPACITY.retainers, "retainer client")} and{" "}
             {plural(CAPACITY.sprints, "Sprint")} at a time.
           </p>
           <ul className="su-profiles" aria-label={`${SITE_SHORT_NAME} profiles`}>

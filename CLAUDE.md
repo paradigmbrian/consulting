@@ -1,7 +1,7 @@
 # Paradigm Shift Software Development — Consulting Website
 
 ## Overview
-Consulting website for Paradigm Shift Software Development (PDS). It targets **startups first**: non-technical founders and stretched-thin CTOs at pre-seed to Series B startups who need their AI strategy in line. The site sells one path: a free 20-minute AI strategy call → the **14-Day AI Strategy Sprint** → the **Fractional AI Lead** retainer, with AI Build Projects for retainer clients and a 90-minute session as the small option. Startup pages are written in first person ("I"); the site names Brian.
+Consulting website for Paradigm Shift Software Development (PDS). It targets **startups first**: non-technical founders and stretched-thin CTOs at pre-seed to Series B startups who need their AI strategy in line. The site sells one path: a free 20-minute AI strategy call → the **14-Day AI Strategy Sprint** → the **Fractional AI Lead** retainer, with AI Build Projects for retainer clients and a 90-minute session as the small option. Startup pages are written in first person ("I"); no visible page names Brian.
 
 **Small-business automations** (trades owners — HVAC, plumbing, cleaning) are kept whole at `/small-business`, off the home page and the header, linked from the footer and the free ebook kit. Each of the nine workflows has its own page with an interactive demo nested inside it. Those pages keep the firm voice ("we") and their own "automation consult" button.
 
@@ -113,12 +113,15 @@ any statistic.
   Never add a `<link>` to a font host: `e2e/restyle.spec.ts` fails if the home page asks
   any other host for anything.
 - **No job title, no employer** anywhere on the site (Brian, 3 Dec 2026).
-- **The About section is the company's voice** (Brian, 3 Dec 2026): "we", no name, no
-  photo, no "I", no personal career path, and never a link to a personal LinkedIn profile.
-  The mark is the header's logo. The only profile links are the company LinkedIn page and
-  X (`PROFILE_LINKS` in `data/site.ts`), under the About text and in the footer.
-  `e2e/about.spec.ts` pins the copy and these rules. The other startup sections still
-  speak in first person ("I").
+- **The About section names no person** (Brian, 3 Dec 2026): first person ("I") like the
+  other startup sections, but no name, no photo, no personal career path, and never a link
+  to a personal LinkedIn profile. The mark is the header's logo. The only profile links are
+  the company LinkedIn page and X (`PROFILE_LINKS` in `data/site.ts`), under the About text
+  and in the footer. `e2e/about.spec.ts` pins the copy and these rules. Brian's name is on
+  no visible page; it stays only in the home page's JSON-LD (founder).
+- **Voice** (Brian, 3 Dec 2026): "I" where the site speaks personally, because a founder
+  hires one person's judgment and "we" reads like an agency. Company voice ("Paradigm
+  Shift …") is fine for headlines, services and pricing.
 - **The case study (`startup/CaseStudy.tsx`) is anonymous and its numbers are Brian's.**
   They come from his own project report. Add or change a figure only when he gives it;
   never name the company, product, customers, cloud vendor or model. `e2e/case-study.spec.ts`
