@@ -1,8 +1,6 @@
-/**
- * TODO(brian): replace with the 20-minute Calendly event when it exists. Every
- * CTA says "20-minute" and this event is still the 30-minute one.
- */
-export const CALENDLY_URL = "https://calendly.com/brian-paradigmshiftdev/30min";
+/** The 20-minute call. Every "Book a call" button and link reads this one constant. */
+export const CALENDLY_URL =
+  "https://calendly.com/brian-paradigmshiftdev/ai-strategy-call-20-min";
 
 /** The one CTA label on every startup page and in the header. */
 export const CTA_LABEL = "Book a 20-minute AI strategy call";

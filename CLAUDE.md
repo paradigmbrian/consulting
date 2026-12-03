@@ -128,7 +128,7 @@ any statistic.
   the hero so it is in the first screen (a test enforces that on desktop and phone);
   Tally draws dark text on a transparent ground, so it must stay on a light surface. The home hero, the Sprint page and
   the footer link to it.
-- `TODO(brian)` marks the open items: the 20-minute Calendly event, the photo,
+- `TODO(brian)` marks the open items: the photo,
   founding-client testimonials, and `FOUNDING_SLOTS_OPEN` (lower it as founding clients
   sign; at 0 the founding copy leaves the site).
 - **Terms of Service (`/terms`, `components/Terms.tsx`) is a draft pending lawyer review.**
@@ -152,10 +152,8 @@ any statistic.
 - **OG cards render Inter** from `src/app/og/fonts/` (SIL OFL, Latin subset) because
   `next/og` bundles one regular weight; the hex colours in the route mirror `index.css`.
 - **No CMS** — all content is hardcoded in components or `data/`.
-- **Calendly integration** — CTAs link to https://calendly.com/brian-paradigmshiftdev/30min
-  (still the 30-minute event; the label says 20 minutes). The planned replacement,
-  `…/ai-strategy-call`, returned 404 on 3 Dec 2026: change `CALENDLY_URL` in `data/site.ts`
-  only when that URL loads. Every call link reads that one constant.
+- **Calendly integration** — every call link reads `CALENDLY_URL` in `data/site.ts`:
+  https://calendly.com/brian-paradigmshiftdev/ai-strategy-call-20-min (the 20-minute event).
 - **Responsive** — mobile-first CSS with breakpoints at 768px and 968px
 - `src/demos/commercialCleaning/` is retained but has no route.
 
