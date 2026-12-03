@@ -35,10 +35,11 @@ const About = () => (
             directly, not with an account manager or a junior team.
           </p>
           <p>
-            I&apos;ve spent {YEARS_AT_STARTUPS} years as an early engineer at
-            venture-backed startups, from pre-seed through Series B and into
-            enterprise. I build SaaS products end to end: the interface, the
-            APIs, the data model and the cloud infrastructure under them.
+            I&apos;ve spent {YEARS_AT_STARTUPS} years building at
+            venture-backed startups, from pre-seed through Series B, with a
+            stretch inside an enterprise along the way. I build SaaS products
+            end to end: the interface, the APIs, the data model and the cloud
+            infrastructure under them.
           </p>
           <p>
             Today I do the job I sell. I&apos;m the fractional technical lead

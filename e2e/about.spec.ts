@@ -25,7 +25,7 @@ test("about speaks in first person and names no person", async ({ page }) => {
     "Paradigm Shift is a one-person AI practice. You work with me directly, not with an account manager or a junior team.",
   );
   await expect(about).toContainText(
-    "I've spent 10 years as an early engineer at venture-backed startups, from pre-seed through Series B and into enterprise.",
+    "I've spent 10 years building at venture-backed startups, from pre-seed through Series B, with a stretch inside an enterprise along the way.",
   );
   await expect(about).toContainText(
     "Today I do the job I sell. I'm the fractional technical lead for a B2B software company, where I own the architecture and the roadmap.",
