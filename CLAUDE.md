@@ -114,6 +114,10 @@ any statistic.
   any other host for anything.
 - **No job title, no employer** anywhere on the site (Brian, 3 Dec 2026). The About role
   line ends with "AI in production".
+- **The case study (`startup/CaseStudy.tsx`) is anonymous and its numbers are Brian's.**
+  They come from his own project report. Add or change a figure only when he gives it;
+  never name the company, product, customers, cloud vendor or model. `e2e/case-study.spec.ts`
+  pins the wording.
 - **Founding spots are drawn from data.** `foundingSlotStates()` in `offers.ts` gives one
   entry for each spot; the ticket draws a dashed circle for an open one, a solid one for a
   taken one.
