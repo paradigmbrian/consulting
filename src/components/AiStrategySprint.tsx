@@ -10,6 +10,7 @@ import {
   FaShieldAlt,
 } from "react-icons/fa";
 import { CAPACITY, retainer, session, sprint, sprintCredit, usd } from "../data/offers";
+import { SCORECARD_PATH } from "../data/scorecard";
 import { servicePath } from "../data/services";
 import CaseStudy from "./startup/CaseStudy";
 import FinalCta from "./startup/FinalCta";
@@ -141,6 +142,16 @@ const AiStrategySprint = () => (
     </section>
 
     <CaseStudy tone="light" />
+
+    <section className="su-section su-section-slim">
+      <div className="container">
+        <div className="su-inner">
+          <Link href={SCORECARD_PATH} className="su-step-link">
+            Not sure you need a Sprint? Take the free scorecard first →
+          </Link>
+        </div>
+      </div>
+    </section>
 
     <FinalCta
       title="Find out if the Sprint fits"

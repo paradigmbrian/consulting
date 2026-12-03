@@ -1,6 +1,7 @@
 import { publishedServices, servicePath } from "../data/services";
 import { SMALL_BUSINESS_PATH } from "../data/smallBusiness";
 import { PRIVACY_PATH } from "../data/privacy";
+import { SCORECARD_PATH } from "../data/scorecard";
 import { TERMS_PATH } from "../data/terms";
 import { workflows, type PublishedWorkflow } from "../data/workflows";
 import { workflowDemoPath, workflowPath } from "../data/workflowPaths";
@@ -15,6 +16,7 @@ export const demoWorkflows = (): PublishedWorkflow[] =>
 export const pageRoutes = (): string[] => [
   "/",
   ...publishedServices.map((s) => servicePath(s.slug)),
+  SCORECARD_PATH,
   SMALL_BUSINESS_PATH,
   ...publishedWorkflows().map((w) => workflowPath(w.slug)),
   TERMS_PATH,

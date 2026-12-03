@@ -3,6 +3,9 @@ import { pageRoutes, demoRoutes, snapshotName } from "./routes";
 
 for (const route of pageRoutes) {
   test(`visual: ${route}`, async ({ page }) => {
+    // The /scorecard page embeds a Tally form. A baseline must not depend on
+    // another site, so the frame stays empty here.
+    await page.route("https://tally.so/**", (r) => r.abort());
     await page.goto(route);
     await page.waitForLoadState("networkidle");
     await expect(page).toHaveScreenshot(`${snapshotName(route)}.png`, { fullPage: true });

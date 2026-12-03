@@ -29,6 +29,7 @@ src/
       small-business/…  # the automations index + [slug] workflow pages
       terms/            # /terms — public Terms of Service (Stripe checkout links to it)
       privacy/          # /privacy — public Privacy Policy (MailerLite, the scorecard form)
+      scorecard/        # /scorecard — the free Startup AI Scorecard (an embedded Tally form)
     small-business/[slug]/demo/page.tsx
                       # OUTSIDE (site) on purpose — demos are full-bleed
     og/[name]/route.tsx   # build-time Open Graph PNGs (out/og/<name>.png)
@@ -55,8 +56,8 @@ src/
     faq.ts          # The automations-index FAQ
     terms.ts        # /terms path, title, last-updated date, legal name, contact email
     privacy.ts      # /privacy path, title, last-updated date, hosting provider
-    site.ts         # SITE_URL, names, home title/description, CALENDLY_URL,
-                    # CTA_LABEL, SCORECARD_SIGNUP_ENABLED
+    scorecard.ts    # /scorecard path, title, description, the Tally form id and URLs
+    site.ts         # SITE_URL, names, home title/description, CALENDLY_URL, CTA_LABEL
   lib/
     routes.ts       # Every URL the build emits — one list for sitemap, OG, tests
     seo.ts          # pageMetadata() + JSON-LD builders, all derived from data/
@@ -80,8 +81,8 @@ survive vetting; the section omits itself. See `docs/superpowers/research/` befo
 any statistic.
 
 ## Key Details
-- **Server components by default.** Only the nine demo entry components carry
-  `"use client"`. A marketing component that needs a hook or an event handler is a design
+- **Server components by default.** Only the nine demo entry components and
+  `startup/TallyEmbed.tsx` (the scorecard form) carry `"use client"`. A marketing component that needs a hook or an event handler is a design
   smell — prefer an anchor link or CSS.
 - **Every page needs metadata.** A new route exports `metadata` (or `generateMetadata`)
   built with `pageMetadata()` from `lib/seo.ts`, and must be added to `lib/routes.ts`.
@@ -116,10 +117,18 @@ any statistic.
 - **Founding spots are drawn from data.** `foundingSlotStates()` in `offers.ts` gives one
   entry for each spot; the ticket draws a dashed circle for an open one, a solid one for a
   taken one.
-- **Scorecard signup is hidden** until `SCORECARD_SIGNUP_ENABLED` is true (no form provider
-  yet). `TODO(brian)` marks the open items: the 20-minute Calendly event, the photo, the
-  form provider, founding-client testimonials, and `FOUNDING_SLOTS_OPEN` (lower it as
-  founding clients sign; at 0 the founding copy leaves the site).
+- **The Startup AI Scorecard (`/scorecard`, `components/Scorecard.tsx`)** embeds the Tally
+  form `Z96Ggy` (`data/scorecard.ts`). Tally scores the answers, shows the result and feeds
+  the email list; the site only embeds it. `startup/TallyEmbed.tsx` is the ONE marketing
+  client component: `next/script` needs `onReady` so the form also loads after a
+  client-side navigation. It is the only third-party script on the site, and only on that
+  page; the Privacy Policy already names Tally and its cookies. Tests abort requests to
+  `tally.so` (`e2e/scorecard.spec.ts`, `e2e/visual.spec.ts`): never submit the form in a
+  test, because a submission starts a real email flow. The home hero, the Sprint page and
+  the footer link to it.
+- `TODO(brian)` marks the open items: the 20-minute Calendly event, the photo,
+  founding-client testimonials, and `FOUNDING_SLOTS_OPEN` (lower it as founding clients
+  sign; at 0 the founding copy leaves the site).
 - **Terms of Service (`/terms`, `components/Terms.tsx`) is a draft pending lawyer review.**
   It summarizes the two agreement templates in the vault (`Consulting/contracts/`), which
   are the source of truth: never add a term that is not in them or given by Brian. Change `TERMS_LAST_UPDATED` whenever the text changes.
@@ -142,7 +151,9 @@ any statistic.
   `next/og` bundles one regular weight; the hex colours in the route mirror `index.css`.
 - **No CMS** — all content is hardcoded in components or `data/`.
 - **Calendly integration** — CTAs link to https://calendly.com/brian-paradigmshiftdev/30min
-  (still the 30-minute event; the label says 20 minutes)
+  (still the 30-minute event; the label says 20 minutes). The planned replacement,
+  `…/ai-strategy-call`, returned 404 on 3 Dec 2026: change `CALENDLY_URL` in `data/site.ts`
+  only when that URL loads. Every call link reads that one constant.
 - **Responsive** — mobile-first CSS with breakpoints at 768px and 968px
 - `src/demos/commercialCleaning/` is retained but has no route.
 

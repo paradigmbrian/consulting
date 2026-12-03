@@ -21,12 +21,3 @@ export const YEARS_AT_STARTUPS = 10;
 export const HOME_TITLE = "AI Strategy for Startups | Paradigm Shift Software Development";
 export const HOME_DESCRIPTION =
   "AI strategy for pre-seed to Series B startups: a 14-day fixed-fee sprint and a fractional AI lead, from an engineer who ships AI in production.";
-
-/**
- * The Startup AI Scorecard signup block. It stays hidden until a form provider
- * is chosen, so the live site never shows a form that goes nowhere.
- * TODO(brian): choose the provider, set SCORECARD_FORM_ACTION to its endpoint,
- * then set SCORECARD_SIGNUP_ENABLED to true.
- */
-export const SCORECARD_SIGNUP_ENABLED: boolean = false;
-export const SCORECARD_FORM_ACTION = "";

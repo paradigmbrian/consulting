@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import BookCallButton from "../BookCallButton";
 import FactStrip from "./FactStrip";
 import Highlight from "./Highlight";
@@ -14,13 +15,24 @@ interface PageHeroProps {
   subtitle: string;
   /** One short line under the button: price, capacity. */
   note: ReactNode;
+  /** A quieter link under the note, for a visitor who is not ready to call. */
+  secondary?: { href: string; label: string };
   /** The card beside the text (a HeroCard). */
   aside: ReactNode;
   /** Show the fact strip under the hero (the home page). */
   facts?: boolean;
 }
 
-const PageHero = ({ eyebrow, title, highlight, subtitle, note, aside, facts }: PageHeroProps) => (
+const PageHero = ({
+  eyebrow,
+  title,
+  highlight,
+  subtitle,
+  note,
+  secondary,
+  aside,
+  facts,
+}: PageHeroProps) => (
   <section className="home-hero su-hero su-band">
     <div className="container">
       <div className="su-hero-inner">
@@ -32,6 +44,11 @@ const PageHero = ({ eyebrow, title, highlight, subtitle, note, aside, facts }: P
           <p className="su-hero-subtitle">{subtitle}</p>
           <BookCallButton size="large" tone="amber" />
           <p className="su-hero-note">{note}</p>
+          {secondary && (
+            <Link href={secondary.href} className="su-hero-link">
+              {secondary.label}
+            </Link>
+          )}
         </div>
         <div className="su-hero-aside">{aside}</div>
       </div>

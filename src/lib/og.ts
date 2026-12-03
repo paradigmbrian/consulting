@@ -1,6 +1,7 @@
 import { publishedServices, servicePath } from "../data/services";
 import { smallBusiness } from "../data/smallBusiness";
 import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
+import { SCORECARD_PATH } from "../data/scorecard";
 import { SITE_SHORT_NAME } from "../data/site";
 import { TERMS_PATH, TERMS_TITLE } from "../data/terms";
 import { workflowDemoPath, workflowPath } from "../data/workflowPaths";
@@ -25,6 +26,7 @@ export function ogCards(): OgCard[] {
   return [
     card("/", SITE_SHORT_NAME, "AI strategy for startups, from an engineer who ships it"),
     ...publishedServices.map((s) => card(servicePath(s.slug), s.eyebrow, s.name)),
+    card(SCORECARD_PATH, "Free · 5 minutes", "Is your startup's AI helping, or just costing money?"),
     card(smallBusiness.path, smallBusiness.eyebrow, smallBusiness.name),
     ...publishedWorkflows().map((w) => card(workflowPath(w.slug), automations, w.label)),
     ...demoWorkflows().map((w) => card(workflowDemoPath(w.slug), "Interactive demo", w.label)),

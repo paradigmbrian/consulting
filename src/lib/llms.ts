@@ -1,5 +1,6 @@
 import { buildProject, retainer, session, sprint, usd } from "../data/offers";
 import { publishedServices, servicePath } from "../data/services";
+import { SCORECARD_DESCRIPTION, SCORECARD_PATH, SCORECARD_TITLE } from "../data/scorecard";
 import { CALENDLY_URL, CTA_LABEL, HOME_DESCRIPTION, SITE_NAME } from "../data/site";
 import { smallBusiness } from "../data/smallBusiness";
 import { workflowDemoPath, workflowPath } from "../data/workflowPaths";
@@ -43,6 +44,11 @@ export function buildLlmsTxt(): string {
           "A working click-through on a made-up business.",
         ),
       ),
+    ].join("\n"),
+    [
+      "## Free scorecard",
+      "",
+      link(SCORECARD_TITLE, SCORECARD_PATH, SCORECARD_DESCRIPTION),
     ].join("\n"),
     ["## Contact", "", `- [${CTA_LABEL}](${CALENDLY_URL})`].join("\n"),
   ];

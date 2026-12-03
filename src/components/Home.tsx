@@ -1,4 +1,5 @@
 import { CAPACITY, sprint, usd } from "../data/offers";
+import { SCORECARD_PATH } from "../data/scorecard";
 import About from "./startup/About";
 import CaseStudy from "./startup/CaseStudy";
 import FinalCta from "./startup/FinalCta";
@@ -8,7 +9,6 @@ import Objections from "./startup/Objections";
 import OfferPath from "./startup/OfferPath";
 import PageHero from "./startup/PageHero";
 import Problems from "./startup/Problems";
-import ScorecardSignup from "./startup/ScorecardSignup";
 import { shortTitle } from "./startup/shortTitle";
 
 const Home = () => (
@@ -20,6 +20,10 @@ const Home = () => (
       subtitle="For founders and CTOs who are spending on AI and can't yet say what it's returning."
       note={`Free. I take at most ${CAPACITY.retainers} retainer clients and ${CAPACITY.sprints} sprint at a time.`}
       facts
+      secondary={{
+        href: SCORECARD_PATH,
+        label: "Not ready for a call? Score your startup's AI in 5 minutes →",
+      }}
       aside={
         <HeroCard
           label={sprint.name}
@@ -36,7 +40,6 @@ const Home = () => (
     <About />
     <CaseStudy />
     <FoundingClients />
-    <ScorecardSignup />
     <Objections />
     <FinalCta
       title="Start with 20 minutes"

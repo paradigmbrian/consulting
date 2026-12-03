@@ -2,6 +2,7 @@ import Link from "next/link";
 import { publishedServices, servicePath } from "../data/services";
 import { CALENDLY_URL, CTA_LABEL, SITE_SHORT_NAME } from "../data/site";
 import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
+import { SCORECARD_NAV_LABEL, SCORECARD_PATH } from "../data/scorecard";
 import { smallBusiness } from "../data/smallBusiness";
 import { LEGAL_NAME, TERMS_PATH, TERMS_TITLE } from "../data/terms";
 import "./Footer.css";
@@ -27,6 +28,7 @@ const Footer = () => {
               </Link>
             ))}
             <Link href="/#about">About</Link>
+            <Link href={SCORECARD_PATH}>{SCORECARD_NAV_LABEL}</Link>
             <Link href={smallBusiness.path}>{smallBusiness.navLabel}</Link>
             <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
               {CTA_LABEL}

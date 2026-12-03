@@ -58,10 +58,6 @@
   margin: 0 auto;
 }
 
-.su-center {
-  text-align: center;
-}
-
 .su-sr {
   position: absolute;
   width: 1px;
@@ -108,10 +104,6 @@
 
 .su-head .su-lede {
   flex: 1 1 380px;
-}
-
-.su-center .su-lede {
-  margin: var(--spacing-sm) auto 0;
 }
 
 .su-body {
@@ -230,6 +222,15 @@
 .su-hero .su-hero-note {
   font-size: 0.95rem;
   color: var(--on-ink-muted);
+}
+
+.su-hero-link {
+  font-weight: 600;
+  color: var(--on-ink-label);
+}
+
+.su-hero-link:hover {
+  color: var(--on-ink-strong);
 }
 
 .su-hero-aside {
@@ -1085,38 +1086,29 @@
   max-width: 40em;
 }
 
-/* ---------- Scorecard signup (hidden until SCORECARD_SIGNUP_ENABLED) ---------- */
+/* ---------- The /scorecard page: the embedded Tally form ---------- */
 
 .su-scorecard-form {
+  max-width: 760px;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--spacing-xs);
-  margin-top: var(--spacing-md);
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.su-scorecard-form label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+/* Tally sets the height. The frame is transparent, so it sits on the section. */
+.su-tally {
+  display: block;
+  width: 100%;
+  border: 0;
 }
 
-.su-scorecard-form input {
-  flex: 1 1 16rem;
-  max-width: 22rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  font: inherit;
-  color: var(--color-text);
-  background: var(--color-bg);
+.su-fine-print {
+  font-size: 0.9rem;
 }
 
-.su-scorecard-form button {
-  border: none;
-  font-size: 1rem;
+/* A short section that only carries one line (a link). */
+.su-section-slim {
+  padding-top: 0;
 }
 
 /* ---------- Final call ---------- */
