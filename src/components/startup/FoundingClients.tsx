@@ -1,4 +1,4 @@
-import { foundingOffer, sprintCredit } from "../../data/offers";
+import { foundingOffer, foundingSlotStates, sprintCredit } from "../../data/offers";
 import "./startup.css";
 
 /**
@@ -8,15 +8,33 @@ import "./startup.css";
  */
 const FoundingClients = () =>
   foundingOffer && (
-    <section className="su-section su-section-alt">
+    <section className="su-section">
       <div className="container">
-        <div className="su-inner-narrow">
-          <h2 className="su-title">Founding clients</h2>
-          <div className="su-founding su-body">
-            <p>
-              <strong>{foundingOffer.label}.</strong>
-            </p>
-            <p>{foundingOffer.terms}</p>
+        <div className="su-inner su-ticket">
+          <div className="su-ticket-side">
+            <h2 className="su-title">Founding clients</h2>
+            <div>
+              {/* One circle for each founding spot: dashed while it is open. */}
+              <ul className="su-slots">
+                {foundingSlotStates().map((state, i) => (
+                  <li
+                    key={i}
+                    className={state === "taken" ? "su-slot su-slot-taken" : "su-slot"}
+                  >
+                    <span aria-hidden="true">{i + 1}</span>
+                    <span className="su-sr">
+                      Spot {i + 1}, {state}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="su-ticket-label">
+                <strong>{foundingOffer.label}.</strong>
+              </p>
+            </div>
+          </div>
+          <div className="su-ticket-main">
+            <p className="su-ticket-terms">{foundingOffer.terms}</p>
             <p>{sprintCredit}</p>
           </div>
         </div>

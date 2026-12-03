@@ -130,3 +130,16 @@ export const session = {
   minutes: 90,
   price: 500,
 };
+
+/**
+ * One entry for each founding spot, taken spots first, so the page can draw a
+ * circle for each. `open` is clamped, so a wrong count can never draw more
+ * spots than exist.
+ */
+export const foundingSlotStates = (
+  open: number = FOUNDING_SLOTS_OPEN,
+  total: number = FOUNDING_SLOTS,
+): ("taken" | "open")[] => {
+  const openCount = Math.min(Math.max(Math.trunc(open), 0), total);
+  return Array.from({ length: total }, (_, i) => (i < total - openCount ? "taken" : "open"));
+};

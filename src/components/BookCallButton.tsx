@@ -4,13 +4,17 @@ import "./startup/startup.css";
 
 interface BookCallButtonProps {
   size?: "default" | "large";
+  /** Blue on light grounds, amber on dark ones. The label never changes. */
+  tone?: "blue" | "amber";
 }
 
 /** The one call to action. The label and the URL come from data/site.ts. */
-const BookCallButton = ({ size = "default" }: BookCallButtonProps) => (
+const BookCallButton = ({ size = "default", tone = "blue" }: BookCallButtonProps) => (
   <a
     href={CALENDLY_URL}
-    className={size === "large" ? "su-btn su-btn-large" : "su-btn"}
+    className={["su-btn", size === "large" && "su-btn-large", tone === "amber" && "su-btn-amber"]
+      .filter(Boolean)
+      .join(" ")}
     target="_blank"
     rel="noopener noreferrer"
   >

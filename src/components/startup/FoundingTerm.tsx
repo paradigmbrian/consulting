@@ -1,11 +1,16 @@
 import { foundingOffer } from "../../data/offers";
+import "./startup.css";
 
-/** The founding deal as one line of a `.su-terms` list. Renders nothing when no spot is open. */
+/**
+ * The founding deal as one amber block, worded the same on every page. Renders
+ * nothing when no spot is open.
+ */
 const FoundingTerm = () =>
   foundingOffer && (
-    <li>
-      <strong>Founding clients ({foundingOffer.label}):</strong> {foundingOffer.terms}
-    </li>
+    <div className="su-note su-founding-block">
+      <p className="su-founding-block-title">Founding clients: {foundingOffer.label}</p>
+      <p>{foundingOffer.terms}</p>
+    </div>
   );
 
 export default FoundingTerm;

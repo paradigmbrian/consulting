@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaCheck, FaShieldAlt } from "react-icons/fa";
 import {
   buildProject,
   retainer,
@@ -9,88 +10,110 @@ import {
 } from "../../data/offers";
 import { servicePath } from "../../data/services";
 import FoundingTerm from "./FoundingTerm";
+import { shortTitle } from "./shortTitle";
 import "./startup.css";
 
-/** "Kickoff call (60 minutes)" → "Kickoff call": the home page keeps it short. */
-const short = (title: string): string => title.replace(/ \(.*\)$/, "");
+const Pills = ({ items }: { items: string[] }) => (
+  <ul className="su-pills">
+    {items.map((item) => (
+      <li key={item} className="su-pill">
+        <FaCheck aria-hidden="true" />
+        {item}
+      </li>
+    ))}
+  </ul>
+);
 
 const OfferPath = () => (
   <section id="path" className="su-section su-anchor">
     <div className="container">
       <div className="su-inner">
-        <h2 className="su-title">One path</h2>
-        <p className="su-lede">
-          Start with a free call. If there is a fit, the Sprint gives you the
-          plan. If you want me to stay on after that, the retainer is the next
-          step.
-        </p>
+        <div className="su-head">
+          <h2 className="su-title">One path</h2>
+          <p className="su-lede">
+            Start with a free call. If there is a fit, the Sprint gives you the
+            plan. If you want me to stay on after that, the retainer is the next
+            step.
+          </p>
+        </div>
 
-        <ol className="su-path su-body">
+        <ol className="su-path">
           <li className="su-step">
-            <span className="su-step-number" aria-hidden="true">1</span>
+            <div className="su-step-rail" aria-hidden="true">
+              <span className="su-step-number">1</span>
+            </div>
             <div className="su-step-body">
-              <div className="su-step-head">
-                <h3>Free 20-minute AI strategy call</h3>
-                <span className="su-price">Free</span>
+              <div className="su-step-card">
+                <div className="su-step-head">
+                  <h3>Free 20-minute AI strategy call</h3>
+                  <span className="su-price">Free</span>
+                </div>
+                <p>Tell me where you are. I&apos;ll tell you what I&apos;d look at first.</p>
               </div>
-              <p>Tell me where you are. I&apos;ll tell you what I&apos;d look at first.</p>
             </div>
           </li>
 
           <li className="su-step">
-            <span className="su-step-number" aria-hidden="true">2</span>
+            <div className="su-step-rail" aria-hidden="true">
+              <span className="su-step-number su-step-number-key">2</span>
+            </div>
             <div className="su-step-body">
-              <div className="su-step-head">
-                <h3>{sprint.name}</h3>
-                <span className="su-price">{usd(sprint.price)} fixed</span>
+              {/* The Sprint is the offer the page sells: the dark feature panel. */}
+              <div className="su-step-card su-step-feature su-band">
+                <div className="su-step-head">
+                  <h3>{sprint.name}</h3>
+                  <span className="su-price">
+                    {usd(sprint.price)} <span className="su-price-unit">fixed</span>
+                  </span>
+                </div>
+                <p>
+                  Two weeks. You finish with a plan you can show your board and
+                  your team can build from.
+                </p>
+                <Pills items={sprint.deliverables.map((item) => shortTitle(item.title))} />
+                <div className="su-notes">
+                  <div className="su-note su-note-guarantee">
+                    <FaShieldAlt aria-hidden="true" />
+                    <p>
+                      <strong>Guarantee:</strong> if the roadmap isn&apos;t worth
+                      more than you paid, you get a full refund. Ask in writing
+                      within {sprint.guaranteeWindowDays} days after the
+                      walkthrough call.
+                    </p>
+                  </div>
+                  <FoundingTerm />
+                </div>
+                <Link href={servicePath("ai-strategy-sprint")} className="su-step-link">
+                  See what the Sprint covers →
+                </Link>
               </div>
-              <p>
-                Two weeks. You finish with a plan you can show your board and
-                your team can build from.
-              </p>
-              <ul className="su-checklist">
-                {sprint.deliverables.map((item) => (
-                  <li key={item.title}>{short(item.title)}</li>
-                ))}
-              </ul>
-              <ul className="su-terms">
-                <li>
-                  <strong>Guarantee:</strong> if the roadmap isn&apos;t worth more
-                  than you paid, you get a full refund. Ask in writing within{" "}
-                  {sprint.guaranteeWindowDays} days after the walkthrough call.
-                </li>
-                <FoundingTerm />
-              </ul>
-              <Link href={servicePath("ai-strategy-sprint")} className="su-step-link">
-                See what the Sprint covers →
-              </Link>
             </div>
           </li>
 
           <li className="su-step">
-            <span className="su-step-number" aria-hidden="true">3</span>
+            <div className="su-step-rail" aria-hidden="true">
+              <span className="su-step-number">3</span>
+            </div>
             <div className="su-step-body">
-              <div className="su-step-head">
-                <h3>{retainer.name}</h3>
-                <span className="su-price">{usd(retainer.monthlyPrice)} / month</span>
-              </div>
-              <p>
-                Hands-on AI help on call for the decisions that are too big to
-                guess on.
-              </p>
-              <ul className="su-checklist">
-                {retainer.includes.map((item) => (
-                  <li key={item.title}>{item.title}</li>
-                ))}
-              </ul>
-              <ul className="su-terms">
-                <li>
+              <div className="su-step-card su-step-outline">
+                <div className="su-step-head">
+                  <h3>{retainer.name}</h3>
+                  <span className="su-price">
+                    {usd(retainer.monthlyPrice)} <span className="su-price-unit">/ month</span>
+                  </span>
+                </div>
+                <p>
+                  Hands-on AI help on call for the decisions that are too big to
+                  guess on.
+                </p>
+                <Pills items={retainer.includes.map((item) => item.title)} />
+                <p className="su-note su-note-credit">
                   <strong>Sprint credit:</strong> {sprintCredit}
-                </li>
-              </ul>
-              <Link href={servicePath("fractional-ai-lead")} className="su-step-link">
-                See how the retainer works →
-              </Link>
+                </p>
+                <Link href={servicePath("fractional-ai-lead")} className="su-step-link">
+                  See how the retainer works →
+                </Link>
+              </div>
             </div>
           </li>
         </ol>

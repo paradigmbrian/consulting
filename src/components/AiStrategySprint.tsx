@@ -1,11 +1,34 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
+import {
+  FaChalkboardTeacher,
+  FaChartPie,
+  FaCheck,
+  FaFileAlt,
+  FaListOl,
+  FaPhoneAlt,
+  FaShieldAlt,
+} from "react-icons/fa";
 import { CAPACITY, retainer, session, sprint, sprintCredit, usd } from "../data/offers";
 import { servicePath } from "../data/services";
 import CaseStudy from "./startup/CaseStudy";
 import FinalCta from "./startup/FinalCta";
 import FoundingTerm from "./startup/FoundingTerm";
+import HeroCard from "./startup/HeroCard";
+import IconCard from "./startup/IconCard";
+import { shortTitle } from "./startup/shortTitle";
 import PageHero from "./startup/PageHero";
 import "./startup/startup.css";
+
+/** One icon for each Sprint deliverable, in the order of offers.ts. */
+const deliverableIcons: ReactNode[] = [
+  <FaPhoneAlt key="kickoff" />,
+  <FaChartPie key="spend" />,
+  <FaListOl key="roadmap" />,
+  <FaShieldAlt key="readiness" />,
+  <FaFileAlt key="one-pager" />,
+  <FaChalkboardTeacher key="walkthrough" />,
+];
 
 const AiStrategySprint = () => (
   <>
@@ -14,11 +37,21 @@ const AiStrategySprint = () => (
       title="Two weeks to an AI plan you can show your board"
       subtitle="A fixed-fee review of what you use, what it costs and what it returns. You finish with a ranked roadmap and a recommended first build."
       note={`${usd(sprint.price)} fixed. I run ${CAPACITY.sprints} sprint at a time.`}
+      aside={
+        <HeroCard
+          label={sprint.name}
+          title="What you finish with"
+          items={sprint.deliverables.map((item) => shortTitle(item.title))}
+          figure={usd(sprint.price)}
+          figureUnit="fixed"
+          note="Full refund guarantee"
+        />
+      }
     />
 
     <section className="su-section">
       <div className="container">
-        <div className="su-inner-narrow su-prose">
+        <div className="su-inner su-prose">
           <h2 className="su-title">Who it&apos;s for</h2>
           <p className="su-body">
             Founders and CTOs at pre-seed to Series B startups who already use
@@ -38,12 +71,16 @@ const AiStrategySprint = () => (
       <div className="container">
         <div className="su-inner">
           <h2 className="su-title">What you get in {sprint.days} days</h2>
-          <ol className="su-deliverables su-body">
-            {sprint.deliverables.map((item) => (
-              <li key={item.title} className="su-deliverable">
-                <h3>{item.title}</h3>
-                <p>{item.detail}</p>
-              </li>
+          <ol className="su-cards su-cards-3 su-body">
+            {sprint.deliverables.map((item, i) => (
+              <IconCard
+                key={item.title}
+                icon={deliverableIcons[i] ?? <FaCheck />}
+                index={i}
+                title={item.title}
+              >
+                {item.detail}
+              </IconCard>
             ))}
           </ol>
         </div>
@@ -52,14 +89,14 @@ const AiStrategySprint = () => (
 
     <section className="su-section">
       <div className="container">
-        <div className="su-inner-narrow">
+        <div className="su-inner">
           <h2 className="su-title">Price</h2>
-          <div className="su-price-card su-body">
+          <div className="su-price-panel su-band su-body">
             <p className="su-price-figure">
               {usd(sprint.price)} <span className="su-price-unit">fixed fee</span>
             </p>
+            <FoundingTerm />
             <ul className="su-terms">
-              <FoundingTerm />
               <li>
                 <strong>Guarantee:</strong> {sprint.guarantee}
               </li>
@@ -103,7 +140,7 @@ const AiStrategySprint = () => (
       </div>
     </section>
 
-    <CaseStudy />
+    <CaseStudy tone="light" />
 
     <FinalCta
       title="Find out if the Sprint fits"

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { publishedServices, servicePath } from "../data/services";
-import { CALENDLY_URL, CTA_LABEL } from "../data/site";
+import { CALENDLY_URL, CTA_LABEL, SITE_SHORT_NAME } from "../data/site";
 import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
 import { smallBusiness } from "../data/smallBusiness";
 import { LEGAL_NAME, TERMS_PATH, TERMS_TITLE } from "../data/terms";
@@ -11,6 +11,15 @@ const Footer = () => {
     <footer className="footer">
       <div className="container">
         <div className="footer-content">
+          <div className="footer-about">
+            <p className="footer-name">{SITE_SHORT_NAME}</p>
+            <p className="footer-tagline">
+              AI strategy for startups, from an engineer who ships it.
+            </p>
+            <p className="footer-text">
+              © {new Date().getFullYear()} {LEGAL_NAME}
+            </p>
+          </div>
           <nav className="footer-links">
             {publishedServices.map((service) => (
               <Link key={service.slug} href={servicePath(service.slug)}>
@@ -25,12 +34,6 @@ const Footer = () => {
             <Link href={TERMS_PATH}>{TERMS_TITLE}</Link>
             <Link href={PRIVACY_PATH}>{PRIVACY_TITLE}</Link>
           </nav>
-          <p className="footer-text">
-            © {new Date().getFullYear()} {LEGAL_NAME}
-          </p>
-          <p className="footer-tagline">
-            AI strategy for startups, from an engineer who ships it.
-          </p>
         </div>
       </div>
     </footer>

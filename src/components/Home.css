@@ -1,6 +1,5 @@
-/* The page hero — shared by the home page, the two offer pages (through
-   startup/PageHero) and the 404 page. Uses the light-theme variables and the
-   wf-eyebrow utility from shared-sections.css. */
+/* The light hero of the 404 page. The startup pages reuse the `.home-hero` class
+   through startup/PageHero, which makes it dark with `.su-hero` (startup.css). */
 
 .home-hero {
   padding: var(--spacing-xl) var(--spacing-sm) var(--spacing-lg);

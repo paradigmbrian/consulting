@@ -7,6 +7,7 @@ import {
   FOUNDING_SLOTS,
   FOUNDING_SLOTS_OPEN,
   foundingOffer,
+  foundingSlotStates,
   retainer,
   sprint,
   sprintCredit,
@@ -138,5 +139,20 @@ describe("workflows", () => {
         expect(stat.sourceUrl, `${w.slug}: ${stat.label}`).toMatch(/^https?:\/\//);
       }
     }
+  });
+});
+
+describe("founding spots", () => {
+  it("draws taken founding spots first and clamps the count", () => {
+    expect(foundingSlotStates(3, 3)).toEqual(["open", "open", "open"]);
+    expect(foundingSlotStates(1, 3)).toEqual(["taken", "taken", "open"]);
+    expect(foundingSlotStates(0, 3)).toEqual(["taken", "taken", "taken"]);
+    expect(foundingSlotStates(5, 3)).toEqual(["open", "open", "open"]);
+    expect(foundingSlotStates(-1, 3)).toEqual(["taken", "taken", "taken"]);
+  });
+
+  it("matches the number of open spots the site prints", () => {
+    expect(foundingSlotStates().filter((s) => s === "open")).toHaveLength(FOUNDING_SLOTS_OPEN);
+    expect(foundingSlotStates()).toHaveLength(FOUNDING_SLOTS);
   });
 });

@@ -81,7 +81,7 @@ Brian picked approach 1 on 3 Dec 2026. He then compared three colour versions of
 - `PageHero` is shared, so both pages get the dark hero. The right-hand card shows that page's own list (Sprint deliverables or retainer inclusions).
 - "What you get" cards get a number and an icon, as on the home page.
 - The price block becomes a dark panel with the large figure, the amber founding block and the guarantee row.
-- The case study and the final call use the home-page components.
+- The case study and the final call use the home-page components. On the service pages the case study uses its light tone, because the dark final call follows it directly and two dark bands must not touch.
 
 ### Other pages
 

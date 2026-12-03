@@ -164,3 +164,25 @@ Electric Azure block to switch.
 - The Electric Azure and Cyber Teal alternates below commit to a full dark
   site; swapping to either reverts the light migration (content sections,
   hero, and panels would all need to go dark together).
+
+## Dark surfaces (2026-12 restyle)
+
+The startup pages add dark "ink" bands to the Clean Light theme. These tokens sit in the
+same `:root` block of `src/index.css`.
+
+| Token | Value | Use |
+|---|---|---|
+| `--ink` | `#0b1220` | dark ground: hero, feature panels, bands, header |
+| `--ink-raised` | `#131c2e` | card on the dark ground |
+| `--ink-line` | `#2b3a5c` | border on the dark ground |
+| `--ink-line-soft` | `#1c2740` | hairline between dark bands |
+| `--ink-grid` | `#141d33` | the faint 56px grid on dark bands |
+| `--ink-deep` | `#060a14` | footer |
+| `--on-ink-strong` | `#ffffff` | headings on dark |
+| `--on-ink` | `#e6ebf5` | body text on dark |
+| `--on-ink-soft` | `#c9d3e6` | lede text on dark |
+| `--on-ink-muted` | `#a3b0c7` | secondary text on dark |
+| `--on-ink-label` | `#8ab4ff` | eyebrows, links and focus rings on dark |
+
+Amber (`--color-warm`) is the highlight. It is a fill on dark grounds and never text on a
+light ground.

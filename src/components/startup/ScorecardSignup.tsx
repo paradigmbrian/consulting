@@ -14,7 +14,7 @@ const ScorecardSignup = () => {
   return (
     <section id="scorecard" className="su-section su-anchor">
       <div className="container">
-        <div className="su-inner-narrow">
+        <div className="su-inner-narrow su-center">
           <h2 className="su-title">Free: the Startup AI Scorecard</h2>
           <p className="su-lede">
             20 yes/no questions on strategy, spend and observability. It takes

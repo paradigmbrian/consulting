@@ -1,12 +1,46 @@
 /* The startup pages — home, the Sprint and the Fractional AI Lead — share these
-   section styles. Small-business pages do not use them (they keep aw-/wf-). */
+   section styles. Small-business pages do not use them (they keep aw-/wf-).
+
+   The look (2026-12 restyle): dark "ink" bands for the hero, the feature
+   panels, the case study and the final call; light sections between them.
+   Amber is the highlight: a fill on dark grounds, never text on a light one.
+   Tokens live in index.css. Source mockup: docs/design/restyle-mockup-home.dc.html */
+
+/* ---------- Sections ---------- */
 
 .su-section {
-  padding: var(--spacing-xl) 0;
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
 }
 
 .su-section-alt {
   background: var(--color-bg-light);
+}
+
+/* A dark band. Text colours inside it come from the --on-ink-* tokens. */
+.su-band {
+  background-color: var(--ink);
+  color: var(--on-ink);
+}
+
+.su-band-grid {
+  background-image:
+    linear-gradient(var(--ink-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink-grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.su-band h2,
+.su-band h3 {
+  color: var(--on-ink-strong);
+}
+
+.su-band p {
+  color: var(--on-ink-soft);
+}
+
+.su-band a:focus-visible {
+  outline: 2px solid var(--on-ink-label);
+  outline-offset: 3px;
 }
 
 /* In-page anchor targets clear the sticky header. */
@@ -15,7 +49,7 @@
 }
 
 .su-inner {
-  max-width: 1000px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
@@ -24,117 +58,446 @@
   margin: 0 auto;
 }
 
-.su-title {
+.su-center {
   text-align: center;
-  text-wrap: balance;
+}
+
+.su-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Type ---------- */
+
+.su-title {
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.su-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.85rem;
+}
+
+.su-band .su-eyebrow {
+  color: var(--on-ink-label);
+}
+
+/* A section heading with its lede beside it. */
+.su-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 3.5rem;
 }
 
 .su-lede {
-  text-align: center;
-  max-width: 680px;
+  max-width: 34em;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+}
+
+.su-head .su-lede {
+  flex: 1 1 380px;
+}
+
+.su-center .su-lede {
   margin: var(--spacing-sm) auto 0;
 }
 
 .su-body {
-  margin-top: var(--spacing-md);
+  margin-top: 2.5rem;
+}
+
+.su-prose p {
+  font-size: 1.1rem;
+  max-width: 40em;
 }
 
 .su-prose p + p {
   margin-top: var(--spacing-sm);
 }
 
-/* The one call-to-action button */
+/* The highlighted words of a heading: amber on a dark band, a marker stroke
+   on a light ground (amber text does not have the contrast there). */
+.su-hl {
+  background: linear-gradient(transparent 62%, #fcd34d 62%);
+}
+
+.su-band .su-hl {
+  background: none;
+  color: var(--color-warm);
+}
+
+/* ---------- The one call-to-action button ---------- */
+
 .su-btn {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-xs);
-  background: var(--gradient-accent);
+  gap: 0.6rem;
+  background: var(--color-primary);
   color: var(--btn-ink);
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  font-weight: 600;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
   text-align: left;
 }
 
 .su-btn:hover {
-  filter: brightness(1.08);
   color: var(--btn-ink);
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.3);
+}
+
+/* On dark grounds the button is amber. */
+.su-btn-amber {
+  background: var(--color-warm);
+  color: var(--warm-ink);
+}
+
+.su-btn-amber:hover {
+  color: var(--warm-ink);
+  box-shadow: 0 14px 32px rgba(245, 158, 11, 0.35);
 }
 
 .su-btn-large {
-  padding: 1.1rem 2rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-  box-shadow: 0 6px 20px -6px var(--color-primary);
+  padding: 1.1rem 1.75rem;
+  font-size: 1.1rem;
 }
 
 .su-btn-icon {
   flex-shrink: 0;
-  font-size: 0.9em;
+  font-size: 0.95em;
 }
 
-.su-hero-note {
-  margin-top: var(--spacing-sm);
-  font-size: 0.95rem;
+/* ---------- Hero ---------- */
+
+/* `.home-hero` (Home.css) is also the light 404 hero, so the dark rules need
+   the extra class to win. */
+.home-hero.su-hero {
+  padding: 0;
+  text-align: left;
+  /* The whole shorthand: Home.css sets a light gradient on `background`. */
+  background:
+    linear-gradient(var(--ink-grid) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--ink-grid) 1px, transparent 1px) 0 0 / 56px 56px,
+    var(--ink);
 }
 
-.su-text-link {
-  font-weight: 600;
+.su-hero-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 9vw, 7rem) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3.5rem;
 }
 
-/* Problems */
-.su-problems {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-sm);
-}
-
-.su-problem {
-  padding: var(--spacing-md);
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  background: var(--color-bg);
-}
-
-.su-problem h3 {
-  font-size: 1.2rem;
-  margin-bottom: var(--spacing-xs);
-}
-
-/* The path: three numbered steps. The order is real, so it is an <ol>. */
-.su-path {
-  list-style: none;
+.su-hero-text {
+  flex: 1 1 520px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  align-items: flex-start;
+  gap: 1.5rem;
 }
 
-.su-step {
-  display: grid;
-  grid-template-columns: 3rem 1fr;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-md);
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+.su-hero-text .su-eyebrow {
+  margin-bottom: 0;
+}
+
+.su-hero-title {
+  font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--on-ink-strong);
+}
+
+.su-hero .su-hero-subtitle {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  max-width: 34em;
+}
+
+.su-hero .su-hero-note {
+  font-size: 0.95rem;
+  color: var(--on-ink-muted);
+}
+
+.su-hero-aside {
+  flex: 1 1 380px;
+  min-width: 0;
+  position: relative;
+}
+
+/* An offset outline behind the card, for depth. */
+.su-hero-aside::before {
+  content: "";
+  position: absolute;
+  inset: 18px -12px -18px 12px;
+  border: 1px solid #24304a;
+  border-radius: 18px;
+}
+
+.su-hero-card {
+  position: relative;
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  border-radius: 18px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.su-hero-card .su-hero-card-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-ink-label);
+}
+
+.su-hero-card .su-hero-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--on-ink-strong);
+}
+
+.su-hero-card ol {
+  list-style: none;
+  border-bottom: 1px solid #24304a;
+}
+
+.su-hero-card li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid #24304a;
+  color: var(--on-ink);
+  font-weight: 500;
+}
+
+.su-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--color-warm);
+}
+
+.su-hero-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.su-hero-card .su-hero-card-figure {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  color: var(--on-ink-strong);
+}
+
+.su-hero-card .su-hero-card-note {
+  font-size: 0.85rem;
+  color: var(--on-ink-muted);
+}
+
+/* The fact strip under the home hero */
+.su-facts-wrap {
+  border-top: 1px solid var(--ink-line-soft);
+}
+
+.su-facts {
+  list-style: none;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 1.75rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+}
+
+.su-facts li {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.9rem;
+  color: var(--on-ink-muted);
+}
+
+.su-facts strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.7rem;
+  color: var(--on-ink-strong);
+}
+
+/* ---------- Numbered icon cards (pains, deliverables) ---------- */
+
+.su-cards {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.su-icon-card {
+  flex: 1 1 230px;
+  min-width: 0;
   background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
 }
 
-.su-step-number {
+.su-cards-3 .su-icon-card {
+  flex-basis: 300px;
+}
+
+/* On a white section the cards take the grey surface, so they still read. */
+.su-section:not(.su-section-alt) .su-icon-card {
+  background: var(--color-bg-light);
+}
+
+.su-icon-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.su-icon-tile {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--color-warm);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3rem;
-  height: 3rem;
+  font-size: 1.35rem;
+}
+
+.su-icon-card-index {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #94a3b8;
+}
+
+.su-icon-card h3 {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.su-icon-card p {
+  font-size: 1rem;
+}
+
+/* ---------- The path: a timeline of three steps ---------- */
+
+.su-path {
+  list-style: none;
+  margin-top: 2.75rem;
+}
+
+.su-step {
+  display: flex;
+  gap: clamp(0.75rem, 2.5vw, 1.75rem);
+}
+
+.su-step-rail {
+  flex: 0 0 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.su-step-number {
+  flex: 0 0 48px;
+  width: 48px;
   border-radius: 50%;
-  background: var(--primary-soft);
-  color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--btn-ink);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.su-step-number-key {
+  background: var(--color-warm);
+  color: var(--warm-ink);
+}
+
+/* The line that joins a step to the next one. */
+.su-step-rail::after {
+  content: "";
+  flex: 1;
+  width: 2px;
+  background: #cbd5e1;
+}
+
+.su-step:last-child .su-step-rail::after {
+  display: none;
 }
 
 .su-step-body {
+  flex: 1;
   min-width: 0;
+  padding-bottom: 1.75rem;
+}
+
+.su-step:last-child .su-step-body {
+  padding-bottom: 0;
+}
+
+.su-step-card {
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* The Sprint: the dark feature panel. */
+.su-step-feature {
+  background: var(--ink);
+  border: 0;
+  border-radius: var(--radius-panel);
+  padding: clamp(1.4rem, 3.5vw, 2.5rem);
+  gap: 1.4rem;
+  box-shadow: 0 24px 48px rgba(11, 18, 32, 0.25);
+}
+
+.su-step-outline {
+  background: var(--color-bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-panel);
+  padding: clamp(1.4rem, 3.5vw, 2.5rem);
+  gap: 1.25rem;
 }
 
 .su-step-head {
@@ -142,210 +505,588 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--spacing-xs) var(--spacing-sm);
-  margin-bottom: var(--spacing-xs);
+  gap: 0.5rem 1.5rem;
 }
 
 .su-step-head h3 {
-  font-size: 1.3rem;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.15;
+}
+
+.su-step-card > p {
+  font-size: 1.08rem;
+  max-width: 40em;
 }
 
 .su-price {
+  font-family: var(--font-display);
   font-weight: 700;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: var(--color-text);
-  font-size: 1.15rem;
-  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.su-checklist {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.4rem var(--spacing-md);
-  margin: var(--spacing-sm) 0;
+.su-band .su-price {
+  color: var(--on-ink-strong);
 }
 
-.su-checklist li {
-  position: relative;
-  padding-left: 1.5rem;
+.su-price-unit {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-text-light);
+}
+
+.su-band .su-price-unit {
+  color: var(--on-ink-muted);
+}
+
+/* Deliverables as pills */
+.su-pills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.su-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  font-size: 0.95rem;
+  font-weight: 500;
   color: var(--color-text);
 }
 
-.su-checklist li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--color-success);
+.su-pill svg {
+  flex-shrink: 0;
+  font-size: 0.8em;
+  color: var(--color-primary);
+}
+
+.su-band .su-pill {
+  background: var(--ink-raised);
+  border-color: var(--ink-line);
+  color: var(--on-ink);
+}
+
+.su-band .su-pill svg {
+  color: var(--color-warm);
+}
+
+/* Guarantee, founding offer, Sprint credit: short notes inside a panel */
+.su-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.su-note {
+  min-width: 0;
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+}
+
+/* Side by side in a row of notes. (Not on .su-note itself: a note can also
+   sit in a column, where a flex-basis would become its height.) */
+.su-notes > .su-note {
+  flex: 1 1 300px;
+}
+
+.su-note,
+.su-note p {
+  font-size: 0.95rem;
+}
+
+.su-note-guarantee {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+}
+
+.su-note-guarantee svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  font-size: 1.4rem;
+  color: var(--on-ink-label);
+}
+
+.su-band .su-note strong {
+  color: var(--on-ink-strong);
+}
+
+.su-note-credit {
+  background: #eef4ff;
+  color: #334155;
+}
+
+.su-note-credit strong {
+  color: var(--color-text);
+}
+
+/* The founding offer: an amber block. Its text is always the amber ink. */
+.su-founding-block {
+  background: var(--color-warm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.su-founding-block p,
+.su-band .su-founding-block p {
+  color: var(--warm-ink);
+}
+
+.su-founding-block .su-founding-block-title {
+  font-family: var(--font-display);
   font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.su-step-link {
+  font-weight: 600;
+}
+
+.su-band .su-step-link,
+.su-band .su-text-link {
+  color: var(--on-ink-label);
+}
+
+.su-band .su-step-link:hover,
+.su-band .su-text-link:hover {
+  color: var(--on-ink-strong);
+}
+
+.su-text-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* The two smaller offers under the path */
+.su-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.su-path + .su-extras {
+  margin-top: 2.5rem;
+}
+
+.su-extra {
+  flex: 1 1 320px;
+  min-width: 0;
+  border: 1px dashed #94a3b8;
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.su-extra-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.su-extra h3 {
+  font-size: 1.25rem;
+}
+
+.su-extra p:not(.su-extra-label) {
+  font-size: 1rem;
+}
+
+/* ---------- Price panel (service pages) ---------- */
+
+.su-price-panel {
+  max-width: 760px;
+  border-radius: var(--radius-panel);
+  padding: clamp(1.4rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  box-shadow: 0 24px 48px rgba(11, 18, 32, 0.25);
+}
+
+.su-price-panel .su-price-figure {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--on-ink-strong);
 }
 
 .su-terms {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-top: var(--spacing-sm);
-  padding-top: var(--spacing-sm);
-  border-top: 1px solid var(--color-border);
+  gap: 0.75rem;
 }
 
 .su-terms li {
-  color: var(--color-text-light);
+  font-size: 0.95rem;
+  color: var(--on-ink-soft);
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
 }
 
 .su-terms strong {
-  color: var(--color-text);
+  color: var(--on-ink-strong);
 }
 
-.su-step-link {
-  display: inline-block;
-  margin-top: var(--spacing-sm);
-  font-weight: 600;
-}
+/* ---------- About ---------- */
 
-.su-extras {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-sm);
-  margin-top: var(--spacing-sm);
-}
-
-.su-extra {
-  padding: var(--spacing-sm) var(--spacing-md);
-  border: 1px dashed var(--color-border);
-  border-radius: 0.75rem;
-}
-
-.su-extra-label {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  color: var(--color-text-light);
-  margin-bottom: 0.25rem;
-}
-
-.su-extra h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.25rem;
-}
-
-/* Deliverables (offer pages) */
-.su-deliverables {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-sm);
-}
-
-.su-deliverable {
-  padding: var(--spacing-sm) var(--spacing-md);
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  background: var(--color-bg);
-}
-
-.su-deliverable h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.25rem;
-}
-
-/* Price block (offer pages) */
-.su-price-card {
-  padding: var(--spacing-md);
-  border: 1px solid var(--color-primary);
-  border-radius: 0.75rem;
-  background: var(--color-bg);
-  box-shadow: var(--shadow-sm);
-}
-
-.su-price-figure {
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  font-weight: 700;
-  color: var(--color-text);
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.su-price-unit {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--color-text-light);
-}
-
-/* About */
 .su-about {
-  display: grid;
-  grid-template-columns: 11rem 1fr;
-  gap: var(--spacing-md);
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: clamp(2rem, 5vw, 4rem);
 }
 
-/* TODO(brian): replace with a real photo. Until then the block shows initials. */
+.su-about-photo-wrap {
+  flex: 0 1 300px;
+  min-width: 0;
+  position: relative;
+  margin: 0 16px 16px 0;
+}
+
+.su-about-photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 16px -16px -16px 16px;
+  background: var(--color-warm);
+  border-radius: var(--radius-panel);
+}
+
 .su-about-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--ink);
+  border-radius: var(--radius-panel);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 11rem;
-  aspect-ratio: 1;
-  border-radius: 0.75rem;
-  background: var(--primary-soft);
-  color: var(--color-primary);
-  font-size: 3rem;
+  font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 5rem;
+  letter-spacing: -0.04em;
+  color: var(--on-ink-strong);
 }
 
-.su-about-name {
-  margin-bottom: 0.25rem;
+.su-about-text {
+  flex: 1 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.su-about-text .su-eyebrow {
+  margin-bottom: 0;
 }
 
 .su-about-role {
   font-weight: 600;
+  font-size: 1.15rem;
   color: var(--color-text);
-  margin-bottom: var(--spacing-sm);
 }
 
-/* Case study */
-.su-case {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-md);
-  padding: var(--spacing-md);
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+.su-about-text p:not(.su-eyebrow):not(.su-about-role) {
+  font-size: 1.08rem;
+  max-width: 38em;
+}
+
+/* Early engineer → Tech lead → AI in production */
+.su-roles {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.su-roles li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.su-roles li + li::before {
+  content: "→";
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.su-roles span {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
   background: var(--color-bg);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.su-roles li:last-child span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink-strong);
+}
+
+/* ---------- Case study ---------- */
+
+.su-case-band .su-title {
+  max-width: 18em;
+}
+
+.su-case {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+.su-case > div {
+  flex: 1 1 280px;
+  min-width: 0;
+  border-radius: var(--radius-card);
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+}
+
+.su-case-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: #cbd5e1;
 }
 
 .su-case h3 {
-  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-primary);
-  margin-bottom: var(--spacing-xs);
+  color: var(--color-primary-dark);
+}
+
+.su-case p {
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+/* The result card stands out. */
+.su-case > div:last-child {
+  border: 2px solid var(--color-primary);
+}
+
+.su-case > div:last-child .su-case-num {
+  color: var(--color-primary-dark);
 }
 
 .su-case-note {
-  margin-top: var(--spacing-sm);
-  font-size: 0.95rem;
-  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.92rem;
 }
 
-/* Founding clients */
-.su-founding {
-  padding: var(--spacing-md);
-  border: 1px dashed var(--color-border);
-  border-radius: 0.75rem;
-  text-align: center;
+.su-case-band .su-case > div {
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
 }
 
-.su-founding p + p {
-  margin-top: var(--spacing-xs);
+.su-case-band .su-case-num {
+  color: var(--ink-line);
 }
 
-/* Scorecard signup */
+.su-case-band .su-case h3 {
+  color: var(--on-ink-label);
+}
+
+.su-case-band .su-case p {
+  color: var(--on-ink);
+}
+
+.su-case-band .su-case > div:last-child {
+  border-color: var(--color-warm);
+}
+
+.su-case-band .su-case > div:last-child .su-case-num {
+  color: var(--color-warm);
+}
+
+.su-case-band .su-case-note {
+  color: var(--on-ink-muted);
+}
+
+/* ---------- Founding clients: a ticket ---------- */
+
+.su-ticket {
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.su-ticket-side {
+  flex: 1 1 320px;
+  min-width: 0;
+  background: var(--color-warm);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.su-ticket-side h2 {
+  color: var(--warm-ink);
+  line-height: 1.05;
+}
+
+.su-slots {
+  list-style: none;
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.su-slot {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px dashed var(--warm-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--warm-ink);
+}
+
+.su-slot-taken {
+  border-style: solid;
+  background: var(--warm-ink);
+  color: var(--color-warm);
+}
+
+.su-ticket-side .su-ticket-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--warm-ink);
+}
+
+.su-ticket-main {
+  flex: 2 1 420px;
+  min-width: 0;
+  background: var(--color-bg);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.su-ticket-main .su-ticket-terms {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* ---------- Objections ---------- */
+
+.su-objections-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem 4rem;
+}
+
+.su-objections-inner > h2 {
+  flex: 1 1 300px;
+}
+
+.su-faq {
+  flex: 2 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.su-faq-item {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+}
+
+.su-faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.su-faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.su-faq-q::after {
+  content: "+";
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--color-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.su-faq-item[open] .su-faq-q::after {
+  transform: rotate(45deg);
+}
+
+.su-faq-a {
+  margin-top: 0.9rem;
+  font-size: 1.05rem;
+  max-width: 40em;
+}
+
+/* ---------- Scorecard signup (hidden until SCORECARD_SIGNUP_ENABLED) ---------- */
+
 .su-scorecard-form {
   display: flex;
   flex-wrap: wrap;
@@ -378,42 +1119,68 @@
   font-size: 1rem;
 }
 
-/* Final CTA */
+/* ---------- Final call ---------- */
+
 .su-cta {
-  text-align: center;
+  padding: clamp(4rem, 10vw, 8rem) 0;
 }
 
-.su-cta .su-btn {
-  margin-top: var(--spacing-md);
+.su-cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
 }
 
-@media (max-width: 768px) {
-  .su-problems,
-  .su-checklist,
-  .su-extras,
-  .su-deliverables,
-  .su-case {
-    grid-template-columns: 1fr;
+.su-cta .su-title {
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Motion ----------
+   Only for visitors who allow motion. The fade-up also needs scroll-driven
+   animation; a browser without it shows the content as it is, because no base
+   rule hides anything. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .su-btn,
+  .su-icon-card {
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
   }
 
-  .su-step {
-    grid-template-columns: 1fr;
-    padding: var(--spacing-sm);
+  .su-btn:hover {
+    transform: translateY(-2px);
   }
 
-  .su-about {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
+  .su-icon-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
   }
 
-  .su-about-photo {
-    width: 8rem;
-    font-size: 2.25rem;
+  .su-faq-q::after {
+    transition: transform 0.2s ease;
   }
 
-  .su-btn-large {
-    padding: 0.9rem 1.25rem;
-    font-size: 1.05rem;
+  @supports (animation-timeline: view()) {
+    .su-section > .container {
+      animation: su-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes su-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

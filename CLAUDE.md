@@ -96,7 +96,26 @@ any statistic.
   old `/services/automated-workflows` index plus one splat for everything under it, and the
   two retired service pages. Every rule points at the final URL (no chains). There is no
   SPA catch-all; unknown URLs get `out/404.html`. `src/lib/netlify.test.ts` enforces this.
-- **One CTA.** Startup pages and the header use `BookCallButton` / `CTA_LABEL` only.
+- **One CTA.** Startup pages and the header use `BookCallButton` / `CTA_LABEL` only. The button is
+  amber on dark grounds (`tone="amber"`) and blue on light ones; the label never changes.
+- **The look of the startup pages (2026-12 restyle).** Dark "ink" bands (hero, the Sprint
+  panel, price panels, the home case study, the final call) alternate with light sections;
+  no two dark bands touch (service pages use `<CaseStudy tone="light" />` for that reason).
+  Amber is the highlight: a fill on dark grounds, never text on a light ground (`.su-hl`
+  becomes a marker stroke there). Dark-surface tokens (`--ink*`, `--on-ink-*`) and radii
+  live in `index.css`; section rules in `startup/startup.css`. Design:
+  `docs/superpowers/specs/2026-12-03-site-restyle-design.md`; mockup source:
+  `docs/design/restyle-mockup-home.dc.html`. Small-business pages, demos and legal pages
+  share only the fonts, the dark header and the footer.
+- **Fonts are self-hosted.** `app/layout.tsx` loads Inter and Space Grotesk through
+  `next/font/google`, which downloads them at build time and serves them from our domain.
+  Never add a `<link>` to a font host: `e2e/restyle.spec.ts` fails if the home page asks
+  any other host for anything.
+- **No job title, no employer** anywhere on the site (Brian, 3 Dec 2026). The About role
+  line ends with "AI in production".
+- **Founding spots are drawn from data.** `foundingSlotStates()` in `offers.ts` gives one
+  entry for each spot; the ticket draws a dashed circle for an open one, a solid one for a
+  taken one.
 - **Scorecard signup is hidden** until `SCORECARD_SIGNUP_ENABLED` is true (no form provider
   yet). `TODO(brian)` marks the open items: the 20-minute Calendly event, the photo, the
   form provider, founding-client testimonials, and `FOUNDING_SLOTS_OPEN` (lower it as

@@ -15,6 +15,8 @@ export const COMPANY_LINKEDIN_URL =
   "https://www.linkedin.com/company/paradigm-shift-tech-consulting/";
 
 export const OWNER_NAME = "Brian Flannery";
+/** Shown in the fact strip under the home hero. The About copy says the same. */
+export const YEARS_AT_STARTUPS = 10;
 
 export const HOME_TITLE = "AI Strategy for Startups | Paradigm Shift Software Development";
 export const HOME_DESCRIPTION =
