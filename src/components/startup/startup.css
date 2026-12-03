@@ -817,9 +817,11 @@
   color: var(--color-text);
 }
 
-/* "How we'd work together": a full-width row under the mark and the text. */
+/* "How we'd work together": a column to the right of the text on a wide
+   screen, so the section uses its full width. It wraps under the text when
+   there is no room, and its cards then sit side by side. */
 .su-work-wrap {
-  flex: 1 1 100%;
+  flex: 1 1 300px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -834,7 +836,7 @@
 .su-work {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
 }
 

@@ -88,3 +88,18 @@ test("the home page has no sideways scroll at 375px", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test("on a desktop the work items sit beside the About text and fill the width", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const text = await page.locator("#about .su-about-text").boundingBox();
+  const work = await page.locator("#about .su-work-wrap").boundingBox();
+  const inner = await page.locator("#about .su-about").boundingBox();
+  // Beside the text, not under it.
+  expect(work!.x).toBeGreaterThan(text!.x + text!.width - 1);
+  expect(work!.y).toBeLessThan(text!.y + 40);
+  // The row reaches the right edge of the content width.
+  expect(Math.abs(work!.x + work!.width - (inner!.x + inner!.width))).toBeLessThan(2);
+});
