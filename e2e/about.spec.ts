@@ -89,17 +89,24 @@ test("the home page has no sideways scroll at 375px", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
-test("on a desktop the work items sit beside the About text and fill the width", async ({
+test("on a desktop the About text and the work items use the full content width", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
-  const text = await page.locator("#about .su-about-text").boundingBox();
-  const work = await page.locator("#about .su-work-wrap").boundingBox();
-  const inner = await page.locator("#about .su-about").boundingBox();
-  // Beside the text, not under it.
-  expect(work!.x).toBeGreaterThan(text!.x + text!.width - 1);
-  expect(work!.y).toBeLessThan(text!.y + 40);
-  // The row reaches the right edge of the content width.
-  expect(Math.abs(work!.x + work!.width - (inner!.x + inner!.width))).toBeLessThan(2);
+  const inner = (await page.locator("#about .su-about").boundingBox())!;
+  const right = inner.x + inner.width;
+  // The paragraphs run in two columns that reach the right edge.
+  const paragraphs = await page.locator("#about .su-about-text p").evaluateAll((els) =>
+    els.map((el) => el.getBoundingClientRect()).map((r) => ({ x: r.x, right: r.right })),
+  );
+  expect(new Set(paragraphs.map((r) => Math.round(r.x))).size).toBe(2);
+  expect(Math.abs(Math.max(...paragraphs.map((r) => r.right)) - right)).toBeLessThan(2);
+  // The three cards sit in one row under the text, edge to edge.
+  const cards = await page.locator("#about .su-work > li").evaluateAll((els) =>
+    els.map((el) => el.getBoundingClientRect()).map((r) => ({ x: r.x, y: r.y, right: r.right })),
+  );
+  expect(new Set(cards.map((r) => Math.round(r.y))).size).toBe(1);
+  expect(Math.abs(cards[0].x - inner.x)).toBeLessThan(2);
+  expect(Math.abs(cards[2].right - right)).toBeLessThan(2);
 });

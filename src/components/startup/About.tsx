@@ -21,15 +21,19 @@ const About = () => (
   <section id="about" className="su-section su-section-alt su-anchor">
     <div className="container">
       <div className="su-inner su-about">
-        <div className="su-about-mark" role="img" aria-label={SITE_SHORT_NAME}>
-          <HiLightBulb aria-hidden="true" />
+        <div className="su-about-head">
+          <div className="su-about-mark" role="img" aria-label={SITE_SHORT_NAME}>
+            <HiLightBulb aria-hidden="true" />
+          </div>
+          <div className="su-about-heading">
+            <p className="su-eyebrow">About</p>
+            <h2 className="su-title su-about-name">A one-engineer AI practice</h2>
+            <p className="su-about-role">
+              {YEARS_AT_STARTUPS} years at startups. Shipping AI in production today.
+            </p>
+          </div>
         </div>
         <div className="su-about-text">
-          <p className="su-eyebrow">About</p>
-          <h2 className="su-title su-about-name">A one-engineer AI practice</h2>
-          <p className="su-about-role">
-            {YEARS_AT_STARTUPS} years at startups. Shipping AI in production today.
-          </p>
           <p>
             {SITE_SHORT_NAME} is a one-person AI practice. You work with me
             directly, not with an account manager or a junior team.
@@ -57,6 +61,8 @@ const About = () => (
             short: at most {plural(CAPACITY.retainers, "retainer client")} and{" "}
             {plural(CAPACITY.sprints, "Sprint")} at a time.
           </p>
+        </div>
+        <div className="su-about-links">
           <ul className="su-profiles" aria-label={`${SITE_SHORT_NAME} profiles`}>
             {PROFILE_LINKS.map((link) => (
               <li key={link.href}>
