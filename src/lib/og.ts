@@ -23,7 +23,7 @@ const card = (path: string, eyebrow: string, title: string): OgCard => ({
 export function ogCards(): OgCard[] {
   const automations = smallBusiness.name;
   return [
-    card("/", SITE_SHORT_NAME, "AI strategy for startups, from a staff AI engineer who ships it"),
+    card("/", SITE_SHORT_NAME, "AI strategy for startups, from an engineer who ships it"),
     ...publishedServices.map((s) => card(servicePath(s.slug), s.eyebrow, s.name)),
     card(smallBusiness.path, smallBusiness.eyebrow, smallBusiness.name),
     ...publishedWorkflows().map((w) => card(workflowPath(w.slug), automations, w.label)),

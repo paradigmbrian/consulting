@@ -15,11 +15,10 @@ export const COMPANY_LINKEDIN_URL =
   "https://www.linkedin.com/company/paradigm-shift-tech-consulting/";
 
 export const OWNER_NAME = "Brian Flannery";
-export const OWNER_ROLE = "Staff AI Engineer";
 
 export const HOME_TITLE = "AI Strategy for Startups | Paradigm Shift Software Development";
 export const HOME_DESCRIPTION =
-  "AI strategy for pre-seed to Series B startups: a 14-day fixed-fee sprint and a fractional AI lead, from a staff AI engineer who ships AI in production.";
+  "AI strategy for pre-seed to Series B startups: a 14-day fixed-fee sprint and a fractional AI lead, from an engineer who ships AI in production.";
 
 /**
  * The Startup AI Scorecard signup block. It stays hidden until a form provider

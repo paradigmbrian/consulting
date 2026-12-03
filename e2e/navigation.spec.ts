@@ -68,7 +68,7 @@ test("the home page says who Brian is and hides the scorecard form until it work
 }) => {
   await page.goto("/");
   await expect(page.locator("#about")).toContainText("Brian Flannery");
-  await expect(page.locator("#about")).toContainText("Staff AI engineer");
+  await expect(page.locator("#about")).toContainText("10 years at startups");
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.getByRole("banner").getByRole("link", { name: "About" })).toHaveAttribute(
     "href",

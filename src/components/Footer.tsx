@@ -29,7 +29,7 @@ const Footer = () => {
             © {new Date().getFullYear()} {LEGAL_NAME}
           </p>
           <p className="footer-tagline">
-            AI strategy for startups, from a staff AI engineer who ships it.
+            AI strategy for startups, from an engineer who ships it.
           </p>
         </div>
       </div>

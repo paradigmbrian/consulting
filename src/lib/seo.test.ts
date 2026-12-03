@@ -144,7 +144,6 @@ describe("JSON-LD", () => {
       "@type": "Person",
       "@id": "https://paradigmshiftdev.io/#founder",
       name: "Brian Flannery",
-      jobTitle: "Staff AI Engineer",
       url: "https://paradigmshiftdev.io",
       worksFor: { "@id": "https://paradigmshiftdev.io/#organization" },
     });
