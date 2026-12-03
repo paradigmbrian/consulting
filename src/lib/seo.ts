@@ -5,7 +5,6 @@ import {
   COMPANY_LINKEDIN_URL,
   HOME_DESCRIPTION,
   OWNER_NAME,
-  OWNER_ROLE,
   SITE_NAME,
   SITE_SHORT_NAME,
   SITE_URL,
@@ -100,7 +99,6 @@ export const personJsonLd = (): JsonLd => ({
   "@type": "Person",
   "@id": PERSON_ID,
   name: OWNER_NAME,
-  jobTitle: OWNER_ROLE,
   url: SITE_URL,
   worksFor: { "@id": ORGANIZATION_ID },
 });

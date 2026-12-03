@@ -37,10 +37,10 @@ export const services: Service[] = [
     label: "Fractional AI Lead",
     name: retainer.name,
     eyebrow: "For startups without an AI lead",
-    line: "A staff AI engineer on retainer: a monthly strategy call, async Slack access, and reviews of your roadmap, spend and architecture.",
+    line: "Hands-on AI leadership on retainer: a monthly strategy call, async Slack access, and reviews of your roadmap, spend and architecture.",
     metaTitle: "Fractional AI Lead for Startups",
     metaDescription:
-      "A staff AI engineer on retainer for your startup: a monthly strategy call, async Slack access, roadmap and spend reviews, and architecture reviews.",
+      "Hands-on AI leadership on retainer for your startup: a monthly strategy call, async Slack access, roadmap and spend reviews, and architecture reviews.",
     price: retainer.monthlyPrice,
     billing: "month",
     published: true,

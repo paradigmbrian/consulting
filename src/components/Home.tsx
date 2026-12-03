@@ -13,7 +13,7 @@ const Home = () => (
   <>
     <PageHero
       eyebrow="AI strategy for pre-seed to Series B startups"
-      title="Get your startup's AI strategy in line, from a staff AI engineer who ships it."
+      title="Get your startup's AI strategy in line, from an engineer who ships it."
       subtitle="For founders and CTOs who are spending on AI and can't yet say what it's returning."
       note={`Free. I take at most ${CAPACITY.retainers} retainer clients and ${CAPACITY.sprints} sprint at a time.`}
     />

@@ -11,7 +11,7 @@ const FractionalAiLead = () => (
   <>
     <PageHero
       eyebrow={retainer.name}
-      title="A staff AI engineer on your side, without the full-time hire"
+      title="An AI lead on your side, without the full-time hire"
       subtitle="For startups that need someone to think through AI with every month, and can't justify a $200K+ hire yet."
       note={`${usd(retainer.monthlyPrice)} a month. I take at most ${CAPACITY.retainers} retainer clients at a time.`}
     />

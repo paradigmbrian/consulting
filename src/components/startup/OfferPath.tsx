@@ -75,8 +75,8 @@ const OfferPath = () => (
                 <span className="su-price">{usd(retainer.monthlyPrice)} / month</span>
               </div>
               <p>
-                A staff AI engineer on call for the decisions that are too big
-                to guess on.
+                Hands-on AI help on call for the decisions that are too big to
+                guess on.
               </p>
               <ul className="su-checklist">
                 {retainer.includes.map((item) => (
