@@ -1,6 +1,7 @@
 /**
  * The startup offer ladder — SOURCE OF TRUTH for every price, capacity figure
- * and Stripe payment link on the site. Prices and links: Brian, 5 Dec 2026.
+ * and Stripe payment link on the site. Prices and links: Brian, 5 Dec 2026
+ * (vault doc Consulting/marketing/offers-and-pricing.md).
  * Change a number here and every page, the JSON-LD and llms.txt follow.
  *
  * Scarcity must stay true: the capacity below is a real limit.

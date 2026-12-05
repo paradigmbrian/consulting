@@ -5,7 +5,7 @@ Consulting website for Paradigm Shift Software Development (PDS). It targets **s
 
 **Small-business automations** (trades owners — HVAC, plumbing, cleaning) are kept whole at `/small-business`, off the home page and the header, linked from the footer and the free ebook kit. Each of the nine workflows has its own page with an interactive demo nested inside it. Those pages keep the firm voice ("we") and their own "automation consult" button.
 
-Audience, offers and prices are approved in the vault doc `Consulting/marketing/ideal-customer-and-offers.md`. Never invent a testimonial, a client name, a metric or a scarcity claim.
+The audience is approved in the vault doc `Consulting/marketing/ideal-customer-and-offers.md`; offers and prices in `Consulting/marketing/offers-and-pricing.md` (5 Dec 2026), which replaces the older doc's price ladder. Never invent a testimonial, a client name, a metric or a scarcity claim.
 
 **Live site:** https://paradigmshiftdev.io/
 **Hosting:** Netlify (auto-deploys from build)
