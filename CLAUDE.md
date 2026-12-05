@@ -1,7 +1,7 @@
 # Paradigm Shift Software Development — Consulting Website
 
 ## Overview
-Consulting website for Paradigm Shift Software Development (PDS). It targets **startups first**: non-technical founders and stretched-thin CTOs at pre-seed to Series B startups who need their AI strategy in line. The site sells one path: a free 20-minute AI strategy call → the **14-Day AI Strategy Sprint** → the **Fractional AI Lead** retainer, with AI Build Projects for retainer clients and a 90-minute session as the small option. Startup pages are written in first person ("I"); no visible page names Brian.
+Consulting website for Paradigm Shift Software Development (PDS). It targets **startups first**: non-technical founders and stretched-thin CTOs at pre-seed to Series B startups who need their AI strategy in line. The site sells one path: a free 20-minute AI strategy call → the **AI Cost and Observability Check** ($2,000) → the **14-Day AI Strategy Sprint** ($4,500) → the **Fractional AI Lead** retainer in two tiers (Lead $3,000/month, Lead Plus $5,000/month), with AI Build Projects (from $10,000) for Sprint and retainer clients and a 90-minute session ($750) as the small option. There is no founding offer (removed 5 Dec 2026). Startup pages are written in first person ("I"); no visible page names Brian.
 
 **Small-business automations** (trades owners — HVAC, plumbing, cleaning) are kept whole at `/small-business`, off the home page and the header, linked from the footer and the free ebook kit. Each of the nine workflows has its own page with an interactive demo nested inside it. Those pages keep the firm voice ("we") and their own "automation consult" button.
 
@@ -45,8 +45,9 @@ src/
                     # `title` prop so it cannot collide with a page's own
                     # "How it works" section.
   data/
-    offers.ts       # Prices, founding prices, capacity, deliverables — SOURCE OF
-                    # TRUTH for every figure on the startup pages and in llms.txt
+    offers.ts       # Prices, Stripe payment links, capacity, deliverables, the
+                    # retainer tier table, `leadPlusAvailable` — SOURCE OF TRUTH
+                    # for every figure on the startup pages and in llms.txt
     services.ts     # The two startup offer pages (header, metadata, JSON-LD)
     smallBusiness.ts  # Path, name and metadata of the small-business index
     objections.ts   # The home-page objections; also FAQPage JSON-LD
@@ -99,10 +100,22 @@ any statistic.
   SPA catch-all; unknown URLs get `out/404.html`. `src/lib/netlify.test.ts` enforces this.
 - **One CTA for the free call.** Startup pages and the header use `BookCallButton` /
   `CTA_LABEL` only. The button is amber on dark grounds (`tone="amber"`) and blue on light ones.
-- **The paid 90-minute session is pay-first** (Brian, 3 Dec 2026). `startup/SessionButton.tsx`
-  links to the Stripe payment link in `session.checkoutUrl` (`data/offers.ts`), in the same
-  tab, with the note "Pay first, then pick your time on the next screen." It is never a
-  Calendly link. It is the only Stripe link on the site.
+  Two exceptions carry their own label on the same Calendly link (Brian, 5 Dec 2026): the
+  Build Project's "Talk to me first" and a booked Lead Plus's "Join the waitlist".
+- **Buy buttons are Stripe payment links** (Brian, 5 Dec 2026). `startup/PayButton.tsx`
+  opens the link in the same tab; every URL and label lives in `data/offers.ts` and every
+  label states its price. Five offers have one: the Check, the Sprint, the Session, Lead and
+  Lead Plus. The Build Project has none (it starts with the free call). The 90-minute session
+  is pay-first (Brian, 3 Dec 2026): `startup/SessionButton.tsx` keeps the note "Pay first,
+  then pick your time on the next screen." and is never a Calendly link. `e2e/offers.spec.ts`
+  pins which buttons each page has.
+- **Lead Plus takes one client at a time.** `leadPlusAvailable` in `data/offers.ts` is the
+  one switch: at `false` the Lead Plus card shows "Currently booked" and its button becomes
+  "Join the waitlist" (the free call). `tierCta()` holds the logic and is unit-tested for
+  both states.
+- **The retainer tier table** (`startup/RetainerTiers.tsx`, rows in `retainer.rows`) is on
+  the home path and the Fractional AI Lead page. Its wording is Brian's (5 Dec 2026); change
+  a cell only when he gives it, and keep `/terms` in step.
 - **The look of the startup pages (2026-12 restyle).** Dark "ink" bands (hero, the Sprint
   panel, price panels, the home case study, the final call) alternate with light sections;
   no two dark bands touch (service pages use `<CaseStudy tone="light" />` for that reason).
@@ -130,9 +143,6 @@ any statistic.
   They come from his own project report. Add or change a figure only when he gives it;
   never name the company, product, customers, cloud vendor or model. `e2e/case-study.spec.ts`
   pins the wording.
-- **Founding spots are one line.** The ticket says "3 founding spots open." from
-  `FOUNDING_SLOTS_OPEN`; the numbered circles were removed (Brian, 3 Dec 2026).
-  `foundingSlotStates()` in `offers.ts` is kept but no page uses it.
 - **The Startup AI Scorecard (`/scorecard`, `components/Scorecard.tsx`)** embeds the Tally
   form `Z96Ggy` (`data/scorecard.ts`). Tally scores the answers, shows the result and feeds
   the email list; the site only embeds it. `startup/TallyEmbed.tsx` is the ONE marketing
@@ -144,9 +154,7 @@ any statistic.
   the hero so it is in the first screen (a test enforces that on desktop and phone);
   Tally draws dark text on a transparent ground, so it must stay on a light surface. The home hero, the Sprint page and
   the footer link to it.
-- `TODO(brian)` marks the open items:
-  founding-client testimonials, and `FOUNDING_SLOTS_OPEN` (lower it as founding clients
-  sign; at 0 the founding copy leaves the site).
+- **No testimonials yet.** Never add a quote, a name or a result that a client did not give.
 - **Terms of Service (`/terms`, `components/Terms.tsx`) is a draft pending lawyer review.**
   It summarizes the two agreement templates in the vault (`Consulting/contracts/`), which
   are the source of truth: never add a term that is not in them or given by Brian. Change `TERMS_LAST_UPDATED` whenever the text changes.

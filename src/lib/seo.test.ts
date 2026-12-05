@@ -156,7 +156,7 @@ describe("JSON-LD", () => {
       url: "https://paradigmshiftdev.io/services/ai-strategy-sprint",
       provider: { "@id": "https://paradigmshiftdev.io/#organization" },
       audience: { audienceType: "founders and CTOs" },
-      offers: { "@type": "Offer", price: 3000, priceCurrency: "USD" },
+      offers: { "@type": "Offer", price: 4500, priceCurrency: "USD" },
     });
   });
 

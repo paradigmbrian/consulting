@@ -8,7 +8,7 @@ export interface Service {
   line: string; // one-line pitch
   metaTitle: string; // <title>, before the site suffix
   metaDescription: string; // 70–160 characters
-  /** Price in USD, emitted in the Service JSON-LD. */
+  /** Price in USD, emitted in the Service JSON-LD. The retainer gives its lower tier. */
   price: number;
   /** Set when the price recurs. */
   billing?: "month";
@@ -37,10 +37,10 @@ export const services: Service[] = [
     label: "Fractional AI Lead",
     name: retainer.name,
     eyebrow: "For startups without an AI lead",
-    line: "Hands-on AI leadership on retainer: a monthly strategy call, async Slack access, and reviews of your roadmap, spend and architecture.",
+    line: "Hands-on AI leadership on retainer, in two tiers: strategy calls, async answers on Slack or email, a monthly AI cost and quality summary, and design reviews.",
     metaTitle: "Fractional AI Lead for Startups",
     metaDescription:
-      "Hands-on AI leadership on retainer for your startup: a monthly strategy call, async Slack access, roadmap and spend reviews, and architecture reviews.",
+      "AI leadership on retainer for your startup, in two tiers: strategy calls, async answers, a monthly AI cost and quality summary, and architecture reviews.",
     price: retainer.monthlyPrice,
     billing: "month",
     published: true,

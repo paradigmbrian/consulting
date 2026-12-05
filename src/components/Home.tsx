@@ -3,7 +3,6 @@ import { SCORECARD_PATH } from "../data/scorecard";
 import About from "./startup/About";
 import CaseStudy from "./startup/CaseStudy";
 import FinalCta from "./startup/FinalCta";
-import FoundingClients from "./startup/FoundingClients";
 import HeroCard from "./startup/HeroCard";
 import Objections from "./startup/Objections";
 import OfferPath from "./startup/OfferPath";
@@ -39,7 +38,6 @@ const Home = () => (
     <OfferPath />
     <About />
     <CaseStudy />
-    <FoundingClients />
     <Objections />
     <FinalCta
       title="Start with 20 minutes"

@@ -3,19 +3,21 @@ import { demoRegistry } from "../demos/registry";
 import { showcaseRegistry } from "../showcases/registry";
 import { objections } from "./objections";
 import {
+  buildProject,
   CAPACITY,
-  FOUNDING_SLOTS,
-  FOUNDING_SLOTS_OPEN,
-  foundingOffer,
-  foundingSlotStates,
+  check,
+  checkCredit,
+  leadPlusAvailable,
   retainer,
+  session,
   sprint,
   sprintCredit,
+  tierCta,
   usd,
 } from "./offers";
 import { getService, publishedServices, servicePath, services } from "./services";
 import { smallBusiness } from "./smallBusiness";
-import { SITE_SHORT_NAME } from "./site";
+import { CALENDLY_URL, SITE_SHORT_NAME } from "./site";
 import { workflows } from "./workflows";
 
 describe("services", () => {
@@ -64,29 +66,74 @@ describe("offers", () => {
     expect(getService("fractional-ai-lead")?.price).toBe(retainer.monthlyPrice);
   });
 
-  it("keeps founding prices below full prices", () => {
-    expect(sprint.foundingPrice).toBeLessThan(sprint.price);
-    expect(retainer.foundingMonthlyPrice).toBeLessThan(retainer.monthlyPrice);
+  it("states the prices Brian set on 5 Dec 2026", () => {
+    expect(sprint.price).toBe(4500);
+    expect(check.price).toBe(2000);
+    expect(session.price).toBe(750);
+    expect(retainer.tiers.map((t) => [t.name, t.monthlyPrice])).toEqual([
+      ["Lead", 3000],
+      ["Lead Plus", 5000],
+    ]);
+    expect(buildProject.fromPrice).toBe(10000);
   });
 
-  it("states capacity and founding slots as real, small limits", () => {
+  it("gives each paid offer its own Stripe payment link", () => {
+    expect(sprint.checkoutUrl).toBe("https://buy.stripe.com/9B6cN41VB4BI3db3Xrbsc05");
+    expect(session.checkoutUrl).toBe("https://buy.stripe.com/fZu3cugQv6JQ4hf9hLbsc06");
+    expect(check.checkoutUrl).toBe("https://buy.stripe.com/7sY4gyas70ls9Bz9hLbsc08");
+    expect(retainer.tiers.map((t) => t.checkoutUrl)).toEqual([
+      "https://buy.stripe.com/00wbJ02ZFfgm153dy1bsc02",
+      "https://buy.stripe.com/cNi5kCas7c4a3db79Dbsc07",
+    ]);
+  });
+
+  it("states the price on every buy button", () => {
+    expect(sprint.ctaLabel).toBe("Pay & start the Sprint ($4,500)");
+    expect(check.ctaLabel).toBe("Pay & start the Check ($2,000)");
+    expect(session.ctaLabel).toBe("Pay & book a session ($750)");
+    for (const offer of [sprint, check, session]) {
+      expect(offer.ctaLabel).toContain(usd(offer.price));
+    }
+    for (const tier of retainer.tiers) {
+      expect(tier.ctaLabel).toContain(`${usd(tier.monthlyPrice)}/month`);
+    }
+  });
+
+  it("credits the Check toward the Sprint, with the Check's own price", () => {
+    expect(checkCredit).toContain(usd(check.price));
+    expect(checkCredit).toContain(`${check.creditWindowDays} days`);
+    expect(check.creditNote).toContain(`${check.creditWindowDays} days`);
+  });
+
+  it("lists the seven tier rows, and only Lead Plus has hiring help and board prep", () => {
+    expect(retainer.rows).toHaveLength(7);
+    const plusOnly = retainer.rows.filter((r) => r.lead === false).map((r) => r.label);
+    expect(plusOnly).toEqual(["Hiring help", "Board and investor AI prep"]);
+    for (const row of retainer.rows) expect(row.plus).not.toBe(false);
+  });
+
+  it("turns the Lead Plus button into a waitlist while Lead Plus is booked", () => {
+    const [lead, plus] = retainer.tiers;
+    expect(typeof leadPlusAvailable).toBe("boolean");
+    expect(tierCta(plus, true)).toEqual({
+      label: "Pay & start Lead Plus ($5,000/month)",
+      href: plus.checkoutUrl,
+      kind: "pay",
+      flag: null,
+    });
+    expect(tierCta(plus, false)).toEqual({
+      label: "Join the waitlist",
+      href: CALENDLY_URL,
+      kind: "call",
+      flag: "Currently booked",
+    });
+    // The switch never touches Lead.
+    expect(tierCta(lead, false)).toEqual(tierCta(lead, true));
+    expect(tierCta(lead, false).kind).toBe("pay");
+  });
+
+  it("states capacity as a real, small limit", () => {
     expect(CAPACITY).toEqual({ retainers: 3, sprints: 1 });
-    expect(FOUNDING_SLOTS).toBe(3);
-  });
-
-  it("never claims more open founding spots than exist", () => {
-    expect(Number.isInteger(FOUNDING_SLOTS_OPEN)).toBe(true);
-    expect(FOUNDING_SLOTS_OPEN).toBeGreaterThanOrEqual(0);
-    expect(FOUNDING_SLOTS_OPEN).toBeLessThanOrEqual(FOUNDING_SLOTS);
-  });
-
-  it("states the founding deal as one package only while a spot is open", () => {
-    expect(foundingOffer === null).toBe(FOUNDING_SLOTS_OPEN === 0);
-    if (!foundingOffer) return;
-    expect(foundingOffer.label).toContain(String(FOUNDING_SLOTS_OPEN));
-    expect(foundingOffer.terms).toContain(usd(sprint.foundingPrice));
-    expect(foundingOffer.terms).toContain(usd(retainer.foundingMonthlyPrice));
-    expect(foundingOffer.terms).toContain("testimonial");
   });
 
   it("credits the fee the client paid, inside the credit window", () => {
@@ -95,8 +142,8 @@ describe("offers", () => {
   });
 
   it("formats dollars with a thousands separator", () => {
-    expect(usd(3000)).toBe("$3,000");
-    expect(usd(500)).toBe("$500");
+    expect(usd(4500)).toBe("$4,500");
+    expect(usd(750)).toBe("$750");
   });
 
   it("lists the six Sprint deliverables", () => {
@@ -108,7 +155,10 @@ describe("objections", () => {
   it("answers the four objections, each with a unique question", () => {
     expect(objections).toHaveLength(4);
     expect(new Set(objections.map((o) => o.q)).size).toBe(4);
-    for (const o of objections) expect(o.a.length).toBeGreaterThan(40);
+    for (const o of objections) {
+      expect(o.a.length).toBeGreaterThan(40);
+      expect(o.a).not.toMatch(/founding|testimonial/i);
+    }
   });
 });
 
@@ -139,20 +189,5 @@ describe("workflows", () => {
         expect(stat.sourceUrl, `${w.slug}: ${stat.label}`).toMatch(/^https?:\/\//);
       }
     }
-  });
-});
-
-describe("founding spots", () => {
-  it("draws taken founding spots first and clamps the count", () => {
-    expect(foundingSlotStates(3, 3)).toEqual(["open", "open", "open"]);
-    expect(foundingSlotStates(1, 3)).toEqual(["taken", "taken", "open"]);
-    expect(foundingSlotStates(0, 3)).toEqual(["taken", "taken", "taken"]);
-    expect(foundingSlotStates(5, 3)).toEqual(["open", "open", "open"]);
-    expect(foundingSlotStates(-1, 3)).toEqual(["taken", "taken", "taken"]);
-  });
-
-  it("matches the number of open spots the site prints", () => {
-    expect(foundingSlotStates().filter((s) => s === "open")).toHaveLength(FOUNDING_SLOTS_OPEN);
-    expect(foundingSlotStates()).toHaveLength(FOUNDING_SLOTS);
   });
 });

@@ -413,7 +413,7 @@
   font-size: 1rem;
 }
 
-/* ---------- The path: a timeline of three steps ---------- */
+/* ---------- The path: a timeline of four steps ---------- */
 
 .su-path {
   list-style: none;
@@ -582,7 +582,7 @@
   color: var(--color-warm);
 }
 
-/* Guarantee, founding offer, Sprint credit: short notes inside a panel */
+/* Guarantee, Check credit, Sprint credit: short notes inside a panel */
 .su-notes {
   display: flex;
   flex-wrap: wrap;
@@ -634,25 +634,6 @@
   color: var(--color-text);
 }
 
-/* The founding offer: an amber block. Its text is always the amber ink. */
-.su-founding-block {
-  background: var(--color-warm);
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.su-founding-block p,
-.su-band .su-founding-block p {
-  color: var(--warm-ink);
-}
-
-.su-founding-block .su-founding-block-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-
 .su-step-link {
   font-weight: 600;
 }
@@ -680,7 +661,8 @@
   gap: 1.25rem;
 }
 
-.su-path + .su-extras {
+.su-path + .su-extras,
+.su-extras-after {
   margin-top: 2.5rem;
 }
 
@@ -693,18 +675,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-}
-
-/* The "Book a session" button under the session text. */
-.su-extra .su-btn {
-  align-self: flex-start;
-  margin-top: 0.85rem;
-}
-
-.su-extra p.su-btn-note {
-  font-size: 0.85rem;
-  color: var(--color-text-light);
-  margin-top: 0.35rem;
 }
 
 .su-extra-label {
@@ -720,6 +690,195 @@
 
 .su-extra p:not(.su-extra-label) {
   font-size: 1rem;
+}
+
+/* ---------- Buy buttons, the Check and the retainer tiers ---------- */
+
+/* A button with an optional note under it. It never stretches to the card. */
+.su-pay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.su-pay .su-btn-icon {
+  display: inline-flex;
+}
+
+p.su-btn-note {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+}
+
+.su-band p.su-btn-note {
+  color: var(--on-ink-muted);
+}
+
+/* The proof line under the Sprint headline. */
+.su-step-card > p.su-proof {
+  font-size: 0.98rem;
+}
+
+.su-lede.su-proof {
+  margin-top: 0.9rem;
+  max-width: 44em;
+}
+
+.su-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.su-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.su-checklist svg {
+  flex-shrink: 0;
+  margin-top: 0.3rem;
+  font-size: 0.8em;
+  color: var(--color-primary);
+}
+
+.su-check .su-note-credit {
+  align-self: flex-start;
+  font-weight: 600;
+}
+
+/* On the Sprint page the Check card stands alone, on the alt ground. */
+.su-section-alt .su-check {
+  background: var(--color-bg);
+  max-width: 760px;
+  margin-top: 1rem;
+}
+
+.su-check h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.su-tiers-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.su-head + .su-tiers-wrap {
+  margin-top: 2.25rem;
+}
+
+.su-prose .su-pay {
+  margin-top: 1.25rem;
+}
+
+/* Side by side; two stacked cards when there is no room. */
+.su-tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.su-tier {
+  flex: 1 1 300px;
+  min-width: 0;
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.su-section .su-tier {
+  box-shadow: var(--shadow-sm);
+}
+
+.su-tier-plus {
+  border-color: var(--ink);
+}
+
+.su-tier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.su-tier-name {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.su-tier-price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+/* "Currently booked": an amber fill, dark text. */
+.su-tier-flag {
+  align-self: flex-start;
+  background: var(--color-warm);
+  color: var(--warm-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+}
+
+.su-tier-rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.su-tier-rows > div {
+  border-top: 1px solid var(--color-border);
+  padding: 0.6rem 0;
+}
+
+.su-tier-rows dt {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+}
+
+.su-tier-rows dd {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  min-height: 1.6em;
+}
+
+.su-tier-check {
+  font-size: 0.9em;
+  color: var(--color-success);
+}
+
+.su-tier-none {
+  color: var(--color-text-light);
+}
+
+.su-tier .su-pay {
+  margin-top: 0.25rem;
+}
+
+p.su-tier-note {
+  font-size: 0.92rem;
+  color: var(--color-text-light);
 }
 
 /* ---------- Price panel (service pages) ---------- */
@@ -978,57 +1137,6 @@
 
 .su-case-band .su-case-note {
   color: var(--on-ink-muted);
-}
-
-/* ---------- Founding clients: a ticket ---------- */
-
-.su-ticket {
-  border: 2px solid var(--ink);
-  border-radius: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  overflow: hidden;
-}
-
-.su-ticket-side {
-  flex: 1 1 320px;
-  min-width: 0;
-  background: var(--color-warm);
-  padding: clamp(1.5rem, 4vw, 2.75rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.su-ticket-side h2 {
-  color: var(--warm-ink);
-  line-height: 1.05;
-}
-
-.su-ticket-side .su-ticket-label {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.4rem;
-  color: var(--warm-ink);
-}
-
-.su-ticket-main {
-  flex: 2 1 420px;
-  min-width: 0;
-  background: var(--color-bg);
-  padding: clamp(1.5rem, 4vw, 2.75rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.su-ticket-main .su-ticket-terms {
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
-  line-height: 1.45;
-  font-weight: 500;
-  color: var(--color-text);
 }
 
 /* ---------- Objections ---------- */

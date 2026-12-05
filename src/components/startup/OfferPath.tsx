@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { FaCheck, FaShieldAlt } from "react-icons/fa";
+import { FaCheck, FaReceipt, FaShieldAlt } from "react-icons/fa";
 import {
   buildProject,
+  checkCredit,
   retainer,
   session,
   sprint,
@@ -9,7 +10,10 @@ import {
   usd,
 } from "../../data/offers";
 import { servicePath } from "../../data/services";
-import FoundingTerm from "./FoundingTerm";
+import BookCallButton from "../BookCallButton";
+import { CASE_STUDY_ID } from "./CaseStudy";
+import CheckOffer from "./CheckOffer";
+import RetainerTiers from "./RetainerTiers";
 import SessionButton from "./SessionButton";
 import { shortTitle } from "./shortTitle";
 import "./startup.css";
@@ -32,9 +36,9 @@ const OfferPath = () => (
         <div className="su-head">
           <h2 className="su-title">One path</h2>
           <p className="su-lede">
-            Start with a free call. If there is a fit, the Sprint gives you the
-            plan. If you want me to stay on after that, the retainer is the next
-            step.
+            Start with a free call. The Check shows what your AI costs. The
+            Sprint gives you the plan. If you want me to stay on after that, the
+            retainer is the next step.
           </p>
         </div>
 
@@ -56,7 +60,16 @@ const OfferPath = () => (
 
           <li className="su-step">
             <div className="su-step-rail" aria-hidden="true">
-              <span className="su-step-number su-step-number-key">2</span>
+              <span className="su-step-number">2</span>
+            </div>
+            <div className="su-step-body">
+              <CheckOffer />
+            </div>
+          </li>
+
+          <li className="su-step">
+            <div className="su-step-rail" aria-hidden="true">
+              <span className="su-step-number su-step-number-key">3</span>
             </div>
             <div className="su-step-body">
               {/* The Sprint is the offer the page sells: the dark feature panel. */}
@@ -67,9 +80,12 @@ const OfferPath = () => (
                     {usd(sprint.price)} <span className="su-price-unit">fixed</span>
                   </span>
                 </div>
-                <p>
-                  Two weeks. You finish with a plan you can show your board and
-                  your team can build from.
+                <p>{sprint.headline}</p>
+                <p className="su-proof">
+                  {sprint.proof}{" "}
+                  <a href={`#${CASE_STUDY_ID}`} className="su-text-link">
+                    Read the case study
+                  </a>
                 </p>
                 <Pills items={sprint.deliverables.map((item) => shortTitle(item.title))} />
                 <div className="su-notes">
@@ -82,7 +98,10 @@ const OfferPath = () => (
                       walkthrough call.
                     </p>
                   </div>
-                  <FoundingTerm />
+                  <div className="su-note su-note-guarantee">
+                    <FaReceipt aria-hidden="true" />
+                    <p>{checkCredit}</p>
+                  </div>
                 </div>
                 <Link href={servicePath("ai-strategy-sprint")} className="su-step-link">
                   See what the Sprint covers →
@@ -93,21 +112,22 @@ const OfferPath = () => (
 
           <li className="su-step">
             <div className="su-step-rail" aria-hidden="true">
-              <span className="su-step-number">3</span>
+              <span className="su-step-number">4</span>
             </div>
             <div className="su-step-body">
               <div className="su-step-card su-step-outline">
                 <div className="su-step-head">
                   <h3>{retainer.name}</h3>
                   <span className="su-price">
-                    {usd(retainer.monthlyPrice)} <span className="su-price-unit">/ month</span>
+                    <span className="su-price-unit">from</span> {usd(retainer.monthlyPrice)}{" "}
+                    <span className="su-price-unit">/ month</span>
                   </span>
                 </div>
                 <p>
                   Hands-on AI help on call for the decisions that are too big to
-                  guess on.
+                  guess on. Two tiers.
                 </p>
-                <Pills items={retainer.includes.map((item) => item.title)} />
+                <RetainerTiers heading="h4" />
                 <p className="su-note su-note-credit">
                   <strong>Sprint credit:</strong> {sprintCredit}
                 </p>
@@ -121,7 +141,7 @@ const OfferPath = () => (
 
         <div className="su-extras">
           <div className="su-extra">
-            <p className="su-extra-label">For retainer clients</p>
+            <p className="su-extra-label">{buildProject.audience}</p>
             <h3>
               {buildProject.name}, from {usd(buildProject.fromPrice)}
             </h3>
@@ -129,6 +149,9 @@ const OfferPath = () => (
               I ship one AI feature or your observability setup. One build at a
               time.
             </p>
+            <div className="su-pay">
+              <BookCallButton label={buildProject.ctaLabel} />
+            </div>
           </div>
           <div className="su-extra">
             <p className="su-extra-label">Not ready yet?</p>

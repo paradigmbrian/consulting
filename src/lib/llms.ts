@@ -1,4 +1,4 @@
-import { buildProject, retainer, session, sprint, usd } from "../data/offers";
+import { buildProject, check, retainer, session, sprint, usd } from "../data/offers";
 import { publishedServices, servicePath } from "../data/services";
 import { SCORECARD_DESCRIPTION, SCORECARD_PATH, SCORECARD_TITLE } from "../data/scorecard";
 import { CALENDLY_URL, CTA_LABEL, HOME_DESCRIPTION, SITE_NAME } from "../data/site";
@@ -23,9 +23,12 @@ export function buildLlmsTxt(): string {
     [
       "## Pricing",
       "",
+      `- ${check.name}: ${usd(check.price)} fixed fee, one week. ${check.creditNote}`,
       `- ${sprint.name}: ${usd(sprint.price)} fixed fee. ${sprint.guarantee}`,
-      `- ${retainer.name}: ${usd(retainer.monthlyPrice)} per month.`,
-      `- ${buildProject.name}: from ${usd(buildProject.fromPrice)}, for retainer clients, one at a time.`,
+      ...retainer.tiers.map(
+        (t) => `- ${retainer.name}, ${t.name}: ${usd(t.monthlyPrice)} per month.`,
+      ),
+      `- ${buildProject.name}: from ${usd(buildProject.fromPrice)}. ${buildProject.audience}`,
       `- ${session.name}: ${usd(session.price)}, with a written summary.`,
     ].join("\n"),
     [

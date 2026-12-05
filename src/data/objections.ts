@@ -1,10 +1,3 @@
-import { FOUNDING_SLOTS_OPEN, sprint, usd } from "./offers";
-
-const foundingLine =
-  FOUNDING_SLOTS_OPEN > 0
-    ? ` Founding clients pay ${usd(sprint.foundingPrice)} in exchange for a testimonial.`
-    : "";
-
 /**
  * The four objections a founder raises before the Sprint. Rendered on the home
  * page and emitted as FAQPage JSON-LD, so the answers are plain text.
@@ -12,7 +5,7 @@ const foundingLine =
 export const objections: { q: string; a: string }[] = [
   {
     q: "We don't have budget for this.",
-    a: `The Sprint is a fixed fee, well under one month of an engineer's salary.${foundingLine} If the roadmap isn't worth more than you paid, you get a full refund.`,
+    a: "The Sprint is a fixed fee, well under one month of an engineer's salary. If the roadmap isn't worth more than you paid, you get a full refund.",
   },
   {
     q: "We'll hire someone full-time.",

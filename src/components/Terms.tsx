@@ -4,10 +4,11 @@
  * (vault: Consulting/contracts/sprint-agreement.md and
  * fractional-ai-lead-agreement.md). It is not a new contract. Every term here
  * comes from those documents or from Brian directly (the Session refund and
- * the Travis County venue, 2 Dec 2026).
+ * the Travis County venue, 2 Dec 2026; the prices, the Check and the two
+ * retainer tiers, 5 Dec 2026).
  */
 import Link from "next/link";
-import { buildProject, retainer, session, sprint, usd } from "../data/offers";
+import { buildProject, check, retainer, session, sprint, usd } from "../data/offers";
 import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
 import {
   CONTACT_EMAIL,
@@ -19,6 +20,8 @@ import {
 } from "../data/terms";
 import "./shared-sections.css";
 import "./Terms.css";
+
+const [lead, leadPlus] = retainer.tiers;
 
 const Terms = () => (
   <>
@@ -57,26 +60,37 @@ const Terms = () => (
           one-pager, and a walkthrough call. The {sprint.days} days start at the
           kickoff call.
         </p>
+        <h3>
+          {check.name}: {usd(check.price)} fixed
+        </h3>
         <p>
-          The founding price is {usd(sprint.foundingPrice)} for early clients
-          who give a testimonial. A founding client gives a short written
-          testimonial and a 15-minute call for an anonymized case study. You
-          approve the final wording and can stay anonymous.
+          One week. A read-only look at your AI bills and logs: your cost per
+          feature and per customer, the gaps in production visibility, a
+          one-page summary with the 3 fixes that matter most, and a 45-minute
+          walkthrough. If you start the Sprint within{" "}
+          {check.creditWindowDays} days, the {usd(check.price)} is credited
+          toward the Sprint.
         </p>
 
         <h3>
-          {retainer.name}: {usd(retainer.monthlyPrice)} a month
+          {retainer.name}, {lead.name}: {usd(lead.monthlyPrice)} a month
         </h3>
         <p>
-          A monthly strategy call, async access with replies within 2 business
-          days, a monthly roadmap and spend review, and architecture reviews.
-          The retainer covers up to a set number of hours each month, stated in
-          your agreement. Unused hours do not roll over.
+          Two 60-minute strategy calls a month, async access on Slack or email
+          with replies within 1 business day, a monthly AI cost and quality
+          summary, and 1 architecture, vendor or design review a month. It
+          covers up to 6 hours a month. Unused hours do not roll over.
         </p>
+
+        <h3>
+          {retainer.name}, {leadPlus.name}: {usd(leadPlus.monthlyPrice)} a month
+        </h3>
         <p>
-          The founding rate is {usd(retainer.foundingMonthlyPrice)} a month for
-          the first {retainer.foundingMonths} months, then{" "}
-          {usd(retainer.monthlyPrice)}.
+          Weekly strategy calls of 45 to 60 minutes, async replies the same
+          business day, a monthly AI cost and quality summary, up to 3
+          architecture, vendor or design reviews a month, hiring help, and
+          board and investor AI prep. It covers up to 12 hours a month. Unused
+          hours do not roll over. {leadPlus.name} takes one client at a time.
         </p>
 
         <h3>
@@ -84,19 +98,27 @@ const Terms = () => (
         </h3>
         <p>One session, with written follow-up notes.</p>
 
+        <h3>
+          {buildProject.name}: from {usd(buildProject.fromPrice)}
+        </h3>
+        <p>
+          {buildProject.audience} Each build is quoted separately, with a
+          fixed price.
+        </p>
+
         <h3>Out of scope</h3>
         <p>
           Unless we both agree in writing, the services do not include
-          production code, on-call or incident response, managing your team, or
-          hiring. Hands-on builds are quoted separately as an{" "}
-          {buildProject.name}.
+          production code, on-call or incident response, or managing your
+          team. Hiring help is part of {leadPlus.name} only. Hands-on builds
+          are quoted separately as an {buildProject.name}.
         </p>
       </section>
 
       <section className="tm-section" id="payment">
         <h2>Payment</h2>
         <ul>
-          <li>You pay for the Sprint and the Session in full, up front.</li>
+          <li>You pay for the Sprint, the Check and the Session in full, up front.</li>
           <li>
             The retainer is billed monthly in advance by an automatic Stripe
             subscription.
@@ -140,6 +162,12 @@ const Terms = () => (
             fee is credited toward your first retainer month.
           </li>
         </ul>
+
+        <h3>Check</h3>
+        <p>
+          If you start the Sprint within {check.creditWindowDays} days, the{" "}
+          {usd(check.price)} Check fee is credited toward the Sprint.
+        </p>
 
         <h3>Retainer</h3>
         <p>

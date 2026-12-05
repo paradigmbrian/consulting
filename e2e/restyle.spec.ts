@@ -73,23 +73,15 @@ test("the four pains are numbered icon cards", async ({ page }) => {
   await expect(cards.nth(3)).toContainText("04");
 });
 
-test("the path is a three-step timeline with the Sprint as the dark feature panel", async ({
+test("the path is a four-step timeline with the Sprint as the dark feature panel", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".su-path > li")).toHaveCount(3);
+  await expect(page.locator(".su-path > li")).toHaveCount(4);
   const sprintPanel = page.locator(".su-step-feature");
   await expect(sprintPanel).toHaveCSS("background-color", INK);
-  await expect(sprintPanel.locator(".su-price")).toContainText("$3,000");
+  await expect(sprintPanel.locator(".su-price")).toContainText("$4,500");
   await expect(sprintPanel.locator(".su-pill")).toHaveCount(6);
-});
-
-test("founding spots: no circles, and the amber block names the open count", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await expect(page.locator(".su-slots, .su-slot")).toHaveCount(0);
-  await expect(page.locator(".su-founding-block").first()).toContainText("spots open");
 });
 
 test("dark bands: the case study and the final call", async ({ page }) => {

@@ -9,17 +9,26 @@ import {
   FaPhoneAlt,
   FaShieldAlt,
 } from "react-icons/fa";
-import { CAPACITY, retainer, session, sprint, sprintCredit, usd } from "../data/offers";
+import {
+  CAPACITY,
+  checkCredit,
+  retainer,
+  session,
+  sprint,
+  sprintCredit,
+  usd,
+} from "../data/offers";
 import { SCORECARD_PATH } from "../data/scorecard";
 import { servicePath } from "../data/services";
 import SessionButton from "./startup/SessionButton";
-import CaseStudy from "./startup/CaseStudy";
+import CaseStudy, { CASE_STUDY_ID } from "./startup/CaseStudy";
+import CheckOffer from "./startup/CheckOffer";
 import FinalCta from "./startup/FinalCta";
-import FoundingTerm from "./startup/FoundingTerm";
 import HeroCard from "./startup/HeroCard";
 import IconCard from "./startup/IconCard";
 import { shortTitle } from "./startup/shortTitle";
 import PageHero from "./startup/PageHero";
+import PayButton from "./startup/PayButton";
 import "./startup/startup.css";
 
 /** One icon for each Sprint deliverable, in the order of offers.ts. */
@@ -36,8 +45,8 @@ const AiStrategySprint = () => (
   <>
     <PageHero
       eyebrow={sprint.name}
-      title="Two weeks to an AI plan you can show your board"
-      subtitle="A fixed-fee review of what you use, what it costs and what it returns. You finish with a ranked roadmap and a recommended first build."
+      title={sprint.headline}
+      subtitle="Two weeks, one fixed fee. A review of what you use, what it costs and what it returns. You finish with a ranked roadmap and a recommended first build."
       note={`${usd(sprint.price)} fixed. I run ${CAPACITY.sprints} sprint at a time.`}
       aside={
         <HeroCard
@@ -73,6 +82,12 @@ const AiStrategySprint = () => (
       <div className="container">
         <div className="su-inner">
           <h2 className="su-title">What you get in {sprint.days} days</h2>
+          <p className="su-lede su-proof">
+            {sprint.proof}{" "}
+            <a href={`#${CASE_STUDY_ID}`} className="su-text-link">
+              Read the case study
+            </a>
+          </p>
           <ol className="su-cards su-cards-3 su-body">
             {sprint.deliverables.map((item, i) => (
               <IconCard
@@ -97,15 +112,16 @@ const AiStrategySprint = () => (
             <p className="su-price-figure">
               {usd(sprint.price)} <span className="su-price-unit">fixed fee</span>
             </p>
-            <FoundingTerm />
             <ul className="su-terms">
               <li>
                 <strong>Guarantee:</strong> {sprint.guarantee}
               </li>
+              <li>{checkCredit}</li>
               <li>
                 <strong>Sprint credit:</strong> {sprintCredit}
               </li>
             </ul>
+            <PayButton href={sprint.checkoutUrl} label={sprint.ctaLabel} tone="amber" />
           </div>
         </div>
       </div>
@@ -114,7 +130,9 @@ const AiStrategySprint = () => (
     <section className="su-section su-section-alt">
       <div className="container">
         <div className="su-inner">
-          <div className="su-extras">
+          <p className="su-eyebrow">A smaller first step</p>
+          <CheckOffer heading="h2" />
+          <div className="su-extras su-extras-after">
             <div className="su-extra">
               <p className="su-extra-label">After the Sprint</p>
               <h3>Build it yourself, or keep me on</h3>

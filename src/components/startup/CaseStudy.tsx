@@ -21,6 +21,9 @@ const steps: { title: string; body: string }[] = [
   },
 ];
 
+/** The Sprint's proof line links here. */
+export const CASE_STUDY_ID = "case-study";
+
 /**
  * The one piece of proof on the site. It is anonymous. Every number here comes
  * from Brian's own report on the project (his case-study draft of 3 Dec 2026):
@@ -28,7 +31,12 @@ const steps: { title: string; body: string }[] = [
  * product, its customers, the cloud vendor or the model.
  */
 const CaseStudy = ({ tone = "dark" }: CaseStudyProps) => (
-  <section className={tone === "dark" ? "su-section su-band su-case-band" : "su-section"}>
+  <section
+    id={CASE_STUDY_ID}
+    className={
+      tone === "dark" ? "su-section su-anchor su-band su-case-band" : "su-section su-anchor"
+    }
+  >
     <div className="container">
       <div className="su-inner">
         <p className="su-eyebrow">Case study</p>

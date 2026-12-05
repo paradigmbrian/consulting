@@ -1,29 +1,13 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
-import {
-  FaCalendarCheck,
-  FaChartLine,
-  FaCheck,
-  FaComments,
-  FaProjectDiagram,
-} from "react-icons/fa";
 import { buildProject, CAPACITY, retainer, sprint, sprintCredit, usd } from "../data/offers";
 import { servicePath } from "../data/services";
+import BookCallButton from "./BookCallButton";
 import CaseStudy from "./startup/CaseStudy";
 import FinalCta from "./startup/FinalCta";
-import FoundingTerm from "./startup/FoundingTerm";
 import HeroCard from "./startup/HeroCard";
-import IconCard from "./startup/IconCard";
 import PageHero from "./startup/PageHero";
+import RetainerTiers from "./startup/RetainerTiers";
 import "./startup/startup.css";
-
-/** One icon for each thing the retainer includes, in the order of offers.ts. */
-const includeIcons: ReactNode[] = [
-  <FaCalendarCheck key="call" />,
-  <FaComments key="slack" />,
-  <FaChartLine key="reviews" />,
-  <FaProjectDiagram key="architecture" />,
-];
 
 const FractionalAiLead = () => (
   <>
@@ -31,13 +15,13 @@ const FractionalAiLead = () => (
       eyebrow={retainer.name}
       title="An AI lead on your side, without the full-time hire"
       subtitle="For startups that need someone to think through AI with every month, and can't justify a $200K+ hire yet."
-      note={`${usd(retainer.monthlyPrice)} a month. I take at most ${CAPACITY.retainers} retainer clients at a time.`}
+      note={`From ${usd(retainer.monthlyPrice)} a month. I take at most ${CAPACITY.retainers} retainer clients at a time.`}
       aside={
         <HeroCard
           label={retainer.name}
           title="What you get each month"
-          items={retainer.includes.map((item) => item.title)}
-          figure={usd(retainer.monthlyPrice)}
+          items={retainer.rows.filter((row) => row.lead !== false).map((row) => row.label)}
+          figure={`From ${usd(retainer.monthlyPrice)}`}
           figureUnit="/ month"
         />
       }
@@ -46,19 +30,14 @@ const FractionalAiLead = () => (
     <section className="su-section">
       <div className="container">
         <div className="su-inner">
-          <h2 className="su-title">What&apos;s included</h2>
-          <ul className="su-cards su-body">
-            {retainer.includes.map((item, i) => (
-              <IconCard
-                key={item.title}
-                icon={includeIcons[i] ?? <FaCheck />}
-                index={i}
-                title={item.title}
-              >
-                {item.detail}
-              </IconCard>
-            ))}
-          </ul>
+          <div className="su-head">
+            <h2 className="su-title">Two tiers</h2>
+            <p className="su-lede">
+              Lead is the standing retainer. Lead Plus adds weekly calls, hiring
+              help and board prep, for one client at a time.
+            </p>
+          </div>
+          <RetainerTiers heading="h3" />
         </div>
       </div>
     </section>
@@ -91,12 +70,8 @@ const FractionalAiLead = () => (
     <section className="su-section">
       <div className="container">
         <div className="su-inner">
-          <h2 className="su-title">Price</h2>
+          <h2 className="su-title">How it starts</h2>
           <div className="su-price-panel su-band su-body">
-            <p className="su-price-figure">
-              {usd(retainer.monthlyPrice)} <span className="su-price-unit">per month</span>
-            </p>
-            <FoundingTerm />
             <ul className="su-terms">
               <li>
                 <strong>Start with the Sprint:</strong> the{" "}
@@ -117,7 +92,7 @@ const FractionalAiLead = () => (
     <section className="su-section su-section-alt">
       <div className="container">
         <div className="su-inner su-prose">
-          <p className="su-eyebrow">For retainer clients</p>
+          <p className="su-eyebrow">{buildProject.audience}</p>
           <h2 className="su-title">
             {buildProject.name}, from {usd(buildProject.fromPrice)}
           </h2>
@@ -130,6 +105,9 @@ const FractionalAiLead = () => (
             Each build is scoped to fit my hours and has a fixed price. I take
             one build at a time.
           </p>
+          <div className="su-pay">
+            <BookCallButton label={buildProject.ctaLabel} />
+          </div>
         </div>
       </div>
     </section>

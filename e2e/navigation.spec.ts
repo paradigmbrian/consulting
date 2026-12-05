@@ -25,7 +25,9 @@ test("next/link navigates in the browser, without reloading the document", async
 
   await page.getByRole("banner").getByRole("link", { name: "Sprint", exact: true }).click();
   await expect(page).toHaveURL("/services/ai-strategy-sprint");
-  await expect(page.locator("h1")).toHaveText("Two weeks to an AI plan you can show your board");
+  await expect(page.locator("h1")).toHaveText(
+    "Know what your AI costs per customer, whether it's working, and what to build next.",
+  );
   expect(
     await page.evaluate(() => (window as unknown as { __clientNavMarker?: string }).__clientNavMarker),
   ).toBe("alive");
