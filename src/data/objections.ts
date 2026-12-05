@@ -9,7 +9,7 @@ export const objections: { q: string; a: string }[] = [
   },
   {
     q: "We'll hire someone full-time.",
-    a: "A senior AI hire costs $200K+ and takes months to find. Get the plan now. If you do hire, I'll write the job description.",
+    a: "A senior AI hire costs $200K+ and takes months to find. Get the plan now. If you do hire, Lead Plus includes help writing the role and running interviews.",
   },
   {
     q: "My team can figure it out.",

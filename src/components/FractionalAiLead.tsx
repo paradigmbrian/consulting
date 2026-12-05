@@ -59,7 +59,8 @@ const FractionalAiLead = () => (
               <h3>Get the plan now</h3>
               <p>
                 A senior AI hire costs $200K+ and takes months to find. If you
-                do hire, I&apos;ll write the job description.
+                do hire, Lead Plus includes help writing the role and running
+                interviews.
               </p>
             </div>
           </div>

@@ -157,9 +157,9 @@ const Terms = () => (
             delivered.
           </li>
           <li>
-            <strong>Credit.</strong> If you start the retainer within{" "}
-            {sprint.creditWindowDays} days of the walkthrough call, the Sprint
-            fee is credited toward your first retainer month.
+            <strong>Credit.</strong> Your Sprint fee takes{" "}
+            {usd(sprint.retainerCredit)} off your first retainer month if you
+            start within {sprint.creditWindowDays} days.
           </li>
         </ul>
 
@@ -167,6 +167,10 @@ const Terms = () => (
         <p>
           If you start the Sprint within {check.creditWindowDays} days, the{" "}
           {usd(check.price)} Check fee is credited toward the Sprint.
+        </p>
+        <p>
+          Full refund if you ask in writing within 7 days after the
+          walkthrough.
         </p>
 
         <h3>Retainer</h3>

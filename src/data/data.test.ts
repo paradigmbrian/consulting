@@ -137,7 +137,9 @@ describe("offers", () => {
   });
 
   it("credits the fee the client paid, inside the credit window", () => {
-    expect(sprintCredit).toContain("fee you paid");
+    expect(sprintCredit).toBe(
+      "Your Sprint fee takes $3,000 off your first retainer month if you start within 30 days.",
+    );
     expect(sprintCredit).toContain(`${sprint.creditWindowDays} days`);
   });
 

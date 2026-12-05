@@ -214,5 +214,16 @@ test("the terms state the new prices and tiers", async ({ page }) => {
   await expect(page.locator("#refunds")).toContainText(
     "the $2,000 Check fee is credited toward the Sprint",
   );
+  await expect(page.locator("#refunds")).toContainText(
+    "Full refund if you ask in writing within 7 days after the walkthrough.",
+  );
+  for (const path of ["/terms", "/", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"]) {
+    await page.goto(path);
+    await expect(page.locator("main")).toContainText(
+      "Your Sprint fee takes $3,000 off your first retainer month if you start within 30 days.",
+    );
+    await expect(page.locator("body")).not.toContainText(/job description|Ask for it on the free call/);
+  }
+  await page.goto("/terms");
   await expect(page.locator(".tm-updated")).toHaveText("Last updated: December 5, 2026");
 });

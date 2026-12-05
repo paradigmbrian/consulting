@@ -152,7 +152,7 @@ const AiStrategySprint = () => (
               </h3>
               <p>
                 One working session on your biggest AI question, with a written
-                summary. Ask for it on the free call.
+                summary.
               </p>
               <SessionButton />
             </div>
