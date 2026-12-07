@@ -73,7 +73,7 @@ export const sprint = {
     "If you don't think the roadmap is worth more than you paid, you get a full refund. Ask in writing within 7 days after the walkthrough call.",
   /** Days after the Sprint in which the fee still counts toward the retainer. */
   creditWindowDays: 30,
-  /** What the Sprint fee takes off the first retainer month (Brian, 5 Dec 2026). */
+  /** What the Sprint fee takes off the first retainer month (Brian, 7 Dec 2026). */
   retainerCredit: 3000,
   checkoutUrl: "https://buy.stripe.com/9B6cN41VB4BI3db3Xrbsc05",
   ctaLabel: "Pay & start the Sprint ($4,500)",
@@ -183,7 +183,7 @@ export const buildProject = {
   ctaLabel: "Talk to me first",
 };
 
-/** Wording: Brian, 5 Dec 2026. */
+/** Wording: Brian, 7 Dec 2026. */
 export const sprintCredit = `Your Sprint fee takes ${usd(sprint.retainerCredit)} off your first retainer month if you start within ${sprint.creditWindowDays} days.`;
 
 export const session = {

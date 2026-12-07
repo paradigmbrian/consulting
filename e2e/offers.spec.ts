@@ -225,5 +225,5 @@ test("the terms state the new prices and tiers", async ({ page }) => {
     await expect(page.locator("body")).not.toContainText(/job description|Ask for it on the free call/);
   }
   await page.goto("/terms");
-  await expect(page.locator(".tm-updated")).toHaveText("Last updated: December 5, 2026");
+  await expect(page.locator(".tm-updated")).toHaveText("Last updated: December 7, 2026");
 });

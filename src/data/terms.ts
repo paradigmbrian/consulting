@@ -9,7 +9,7 @@ export const TERMS_DESCRIPTION =
   "The terms for Paradigm Shift's AI strategy consulting: services, payment, refunds, confidentiality, ownership and liability, in plain English.";
 
 /** Change this date every time the page text changes. */
-export const TERMS_LAST_UPDATED = "December 5, 2026";
+export const TERMS_LAST_UPDATED = "December 7, 2026";
 
 export const LEGAL_NAME = "Paradigm Shift Software Development LLC";
 export const LEGAL_STATE = "Texas";
