@@ -10,7 +10,6 @@ import {
   FaShieldAlt,
 } from "react-icons/fa";
 import {
-  CAPACITY,
   checkCredit,
   retainer,
   session,
@@ -47,7 +46,6 @@ const AiStrategySprint = () => (
       eyebrow={sprint.name}
       title={sprint.headline}
       subtitle="Two weeks, one fixed fee. A review of what you use, what it costs and what it returns. You finish with a ranked roadmap and a recommended first build."
-      note={`${usd(sprint.price)} fixed. I run ${CAPACITY.sprints} sprint at a time.`}
       aside={
         <HeroCard
           label={sprint.name}

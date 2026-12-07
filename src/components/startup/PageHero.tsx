@@ -14,7 +14,7 @@ interface PageHeroProps {
   highlight?: string;
   subtitle: string;
   /** One short line under the button: price, capacity. */
-  note: ReactNode;
+  note?: ReactNode;
   /** A quieter link under the note, for a visitor who is not ready to call. */
   secondary?: { href: string; label: string };
   /** The card beside the text (a HeroCard). */
@@ -43,7 +43,7 @@ const PageHero = ({
           </h1>
           <p className="su-hero-subtitle">{subtitle}</p>
           <BookCallButton size="large" tone="amber" />
-          <p className="su-hero-note">{note}</p>
+          {note && <p className="su-hero-note">{note}</p>}
           {secondary && (
             <Link href={secondary.href} className="su-hero-link">
               {secondary.label}

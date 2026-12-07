@@ -90,6 +90,9 @@ test("the Sprint page leads with cost against value", async ({ page }) => {
     "Know what your AI costs per customer, whether it's working, and what to build next.",
   );
   await expect(page.locator(".su-price-figure")).toContainText("$4,500");
+  // The hero has no price-and-capacity line under the button (Brian, 7 Dec 2026).
+  await expect(page.locator(".su-hero-note")).toHaveCount(0);
+  await expect(page.locator(".home-hero")).not.toContainText("sprint at a time");
   const proof = page.locator("p.su-proof");
   await expect(proof).toContainText(
     "On a recent build, tracking every AI call found a caching change that cut cost per question by 76%.",
