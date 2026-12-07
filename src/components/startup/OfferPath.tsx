@@ -13,6 +13,7 @@ import { servicePath } from "../../data/services";
 import BookCallButton from "../BookCallButton";
 import { CASE_STUDY_ID } from "./CaseStudy";
 import CheckOffer from "./CheckOffer";
+import PayButton from "./PayButton";
 import RetainerTiers from "./RetainerTiers";
 import SessionButton from "./SessionButton";
 import { shortTitle } from "./shortTitle";
@@ -103,6 +104,7 @@ const OfferPath = () => (
                     <p>{checkCredit}</p>
                   </div>
                 </div>
+                <PayButton href={sprint.checkoutUrl} label={sprint.ctaLabel} tone="amber" />
                 <Link href={servicePath("ai-strategy-sprint")} className="su-step-link">
                   See what the Sprint covers →
                 </Link>

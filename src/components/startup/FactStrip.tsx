@@ -1,16 +1,16 @@
-import { CAPACITY, sprint } from "../../data/offers";
-import { YEARS_AT_STARTUPS } from "../../data/site";
+import { sprint } from "../../data/offers";
 import "./startup.css";
 
-const plural = (count: number, word: string): string =>
-  `${count} ${word}${count === 1 ? "" : "s"}`;
-
-/** Four figures under the home hero. Each one comes from data/. */
+/**
+ * Four figures under the home hero (Brian, 7 Dec 2026). The 76% is the case
+ * study's own number (startup/CaseStudy.tsx): never name the company or product.
+ * "1 business day" is the slower of the two retainer tiers (data/offers.ts).
+ */
 const facts: { value: string; label: string }[] = [
-  { value: `${YEARS_AT_STARTUPS} years`, label: "at startups, pre-seed through Series B" },
+  { value: "76%", label: "lower AI cost per question on a shipped agent" },
   { value: `${sprint.days} days`, label: "from kickoff call to a board-ready plan" },
-  { value: plural(CAPACITY.retainers, "client"), label: "on retainer at most" },
-  { value: plural(CAPACITY.sprints, "sprint"), label: "at a time" },
+  { value: "100% refund", label: "if the roadmap isn't worth what you paid" },
+  { value: "1 business day", label: "reply time on every retainer" },
 ];
 
 const FactStrip = () => (

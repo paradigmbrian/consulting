@@ -33,7 +33,7 @@ const stripeLinks = (page: Page) =>
 
 test("each page has its buy buttons, and each one names its own price", async ({ page }) => {
   const expected: Record<string, string[]> = {
-    "/": [BUY.check, BUY.lead, BUY.leadPlus, BUY.session],
+    "/": [BUY.check, BUY.sprint, BUY.lead, BUY.leadPlus, BUY.session],
     "/services/ai-strategy-sprint": [BUY.sprint, BUY.check, BUY.session],
     "/services/fractional-ai-lead": [BUY.lead, BUY.leadPlus],
   };
@@ -82,6 +82,36 @@ test("the home path has the Check between the free call and the Sprint", async (
   await expect(check).toContainText("Credited toward the Sprint if you start within 30 days.");
   await expect(steps.nth(2).locator("h3")).toHaveText("14-Day AI Strategy Sprint");
   await expect(steps.nth(3).locator("h3")).toHaveText("Fractional AI Lead");
+});
+
+test("the home stats row has the four figures of 7 Dec 2026", async ({ page }) => {
+  await page.goto("/");
+  const facts = page.locator(".su-facts > li");
+  await expect(facts).toHaveText([
+    "76%lower AI cost per question on a shipped agent",
+    "14 daysfrom kickoff call to a board-ready plan",
+    "100% refundif the roadmap isn't worth what you paid",
+    "1 business dayreply time on every retainer",
+  ]);
+  await expect(facts.locator("strong")).toHaveText([
+    "76%",
+    "14 days",
+    "100% refund",
+    "1 business day",
+  ]);
+});
+
+test("the home Sprint step has its buy button above the link to the Sprint page", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const panel = page.locator(".su-step-feature");
+  const button = panel.getByRole("link", { name: "Pay & start the Sprint ($4,500)" });
+  await expect(button).toHaveAttribute("href", BUY.sprint);
+  await expect(button).not.toHaveAttribute("target", /.*/);
+  const link = panel.getByRole("link", { name: "See what the Sprint covers →" });
+  const [b, l] = [await button.boundingBox(), await link.boundingBox()];
+  expect(l!.y).toBeGreaterThan(b!.y + b!.height);
 });
 
 test("the Sprint page leads with cost against value", async ({ page }) => {
