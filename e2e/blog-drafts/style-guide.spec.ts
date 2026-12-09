@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
 
 test("the list page shows the post with its DRAFT label", async ({ page }) => {
   await page.goto("/blog");
-  const card = page.locator(".blog-card");
+  const card = page.locator(".blog-card").filter({ hasText: "Style guide" });
   await expect(card).toHaveCount(1);
   await expect(card.locator(".post-status")).toHaveText("Draft");
   await expect(card.locator("h2 a")).toHaveAttribute("href", POST);

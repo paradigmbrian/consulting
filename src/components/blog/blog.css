@@ -514,6 +514,25 @@
   min-width: 640px;
 }
 
+/* `stack`: the left-to-right drawing from 640px up, the top-to-bottom one below. */
+.post-diagram-stacked {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .post-diagram.has-stacked .post-diagram-across {
+    display: none;
+  }
+
+  .post-diagram.has-stacked .post-diagram-stacked {
+    display: block;
+  }
+
+  .post-diagram.has-stacked svg {
+    min-width: 0;
+  }
+}
+
 .post-diagram-missing {
   padding: 1rem;
   border: 1px dashed var(--color-warm-dark);

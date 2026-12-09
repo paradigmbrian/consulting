@@ -1,0 +1,94 @@
+---
+title: "The 2027 AI checklist for founders: 12 things to get clear before you spend more on AI"
+description: "Picking a model isn't the hard part anymore. Seeing what your AI costs, and whether it's working, is. Here are 12 things to get clear in January."
+date: 2027-01-05
+draft: true
+tags: ["ai strategy", "ai costs", "observability"]
+hero: "./checklist.png"
+heroAlt: "The 2027 AI checklist for founders: 12 items in four groups, strategy, cost vs value, running AI in production, and keeping up. Start with items 1, 6 and 9."
+image: "./checklist-wide.png"
+toc: true
+---
+
+Picking a model isn't your AI problem anymore. Not being able to see inside it is.
+
+New models show up almost every week now, and most of them are good enough for whatever a startup is trying to build. What I keep noticing is that the blocker moved. The hard questions in 2027 won't be "can AI do this?" They'll be "what is this costing us, is it working, and how fast can we change it if it isn't?" Most teams can't answer any of those yet, and that's not a failure. Most of 2026 went into getting AI features out the door, not measuring them.
+
+So here's the checklist I'd run in January if I were a founder setting up the year. It's 12 items in four groups: strategy, cost, running AI in production, and keeping up. None of it needs a big team. Most of it is an afternoon of decisions and a couple of weeks of engineering work, and it makes every AI conversation for the rest of the year easier, including the ones with your board.
+
+## Strategy: decide what AI is for
+
+### 1. Write down the one to three numbers AI is supposed to move.
+
+Revenue, retention, support cost, time to close, hours saved. Pick one to three, and write them down where your team and investors can see them. This sounds too simple to matter, but it's the thing that turns "we should do something with AI" into a decision you can actually make. If you can't name the number, you can't tell whether anything you build is working.
+
+### 2. Put every AI feature next to one of those numbers.
+
+List everything AI-related you've shipped or are planning, and put each one next to the number it's supposed to move. Anything that doesn't fit goes on a "maybe later" list. You'll probably find one or two features that nobody can connect to a business outcome. That's the most useful thing on the page, because those are the ones quietly eating budget and attention.
+
+### 3. Make one person own AI decisions.
+
+Not a committee, and not "the engineers." One person who decides what gets built, what gets turned off, and what counts as good enough. At a small startup that might be 10% of a CTO's week, or a founder who cares about it. What matters is that when a model changes or a bill jumps, someone already knows it's their call.
+
+### 4. Write a one-page AI plan, including what data is allowed in.
+
+One page is enough: the numbers from item 1, the features from item 2, who owns it, and a plain rule for what company and customer data can go into AI tools. That last part is the one most teams skip, and it's the one an enterprise customer or investor will ask about first. A plan you can explain in two minutes beats a strategy deck nobody reads.
+
+## Cost vs value: know what you're paying for
+
+### 5. Know last month's AI spend, all in.
+
+Add up the API bills, the AI tools and seats your team pays for, and a rough estimate of the engineering hours that went into AI work. Within 20% is fine. A lot of founders know their AWS bill to the dollar and their AI spend only as "a few thousand, probably." It's hard to argue about value when nobody agrees on the cost side.
+
+### 6. Tag every AI call with the feature it belongs to.
+
+This is the single change that makes everything else on the cost side possible. When each request to a model carries a label saying which feature, and ideally which customer, it came from, your spend stops being one big number and becomes a breakdown you can act on. It's usually a small code change. Without it, the answer to "which feature is costing us the most?" is a guess.
+
+### 7. Do the napkin math on your biggest AI feature.
+
+Take the feature that costs the most and work out roughly what one use of it costs and what one use is worth. As a made-up example: say a support-reply drafter costs two cents a call and runs 30,000 times a month. That's $600 a month. If it saves each support agent an hour a week, it pays for itself easily. If nobody uses the drafts, it's $600 a month for nothing. The math is rarely hard. Doing it at all is what most teams skip.
+
+<Figure src="./napkin-math.png" alt="Example napkin math: 2 cents a call times 30,000 calls is $600 a month, worth it only if people use the output." caption="Made-up numbers. The math is easy. Doing it is the part most teams skip." />
+
+### 8. Set a spend alert.
+
+Pick a monthly number that would surprise you and set an alert on it, at the provider and in your own tracking. AI costs grow with usage, not with price changes, so a feature that costs pennies in testing can cost real money once customers find it. A loop that retries too often or a prompt that quietly doubled in size can do the same thing. You want to hear about that from an alert, not from your card statement.
+
+## Running AI in production: see inside it
+
+### 9. Log every AI call.
+
+For every request: what went in, what came out, which model, how long it took, what it cost, and which user and feature it was for. This is the foundation for everything else. When a customer says "the AI told me something weird," you can find the exact call instead of guessing. When someone asks if the new model is cheaper, you can check. Most of the observability tools for this are cheap or free to start, and a basic version is often a day or two of work.
+
+```mermaid stack title="Every call, logged once, feeds the cost breakdown, the quality checks and the alerts."
+flowchart LR
+  A["Your app"] --> B["AI call"]
+  B --> C["Log it: input, output, model, cost, latency, user, feature"]
+  C --> D["Spend by feature"]
+  C --> E["Quality checks"]
+  C --> F["Alerts"]
+```
+
+### 10. Build a test set of 20 to 50 real examples per feature.
+
+Pull real inputs from your own data, write down the answer you'd want for each, and score the AI against them. Rerun it every time the prompt, the model or the data changes. It takes an afternoon to build, and it replaces "I tried a few and it looked better" with a number you can compare week to week. If there's one thing on this list I'd want every AI feature to have, it's this.
+
+### 11. Get alerted when an AI feature breaks, and have a fallback.
+
+Providers go down, responses slow down, and answers sometimes get worse without anything in your code changing. Set alerts for errors and slow responses, and decide ahead of time what happens when the AI isn't available: a second provider, a simpler version of the feature, or a clear "try again" message. The goal is to find problems before a customer emails you about them.
+
+## Keeping up: make switching cheap
+
+### 12. Make it easy to try a new model, and check monthly.
+
+The models will keep changing all year, and some months the best option for your feature will be cheaper or better than what you're using now. The teams that benefit are the ones that can switch in days: the model is chosen in one place in the code, and the test set from item 10 tells you within an hour whether the new one is better. Put a one-hour review on the calendar once a month, run your test set against whatever came out, and decide. Every new release becomes a free upgrade instead of a migration project.
+
+<Callout type="tip" title="Where to start">
+
+Twelve items is a lot to look at in the first week of January. If I had to pick three, it would be items 1, 6 and 9: write down what AI is for, tag every call by feature, and log every call. Those three give you the numbers to make every other decision on this list, and the rest gets easier once they're in place.
+
+</Callout>
+
+If you want a quick read on where your startup stands, the Startup AI Scorecard covers the same four areas in 20 yes or no questions and takes about five minutes. Your lowest section is the place to start: [take the scorecard](/scorecard).
+
+Curious which of the 12 would be hardest for your team. I'd guess number 6 for most, but I'd like to be wrong.

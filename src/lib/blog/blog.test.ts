@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { articleJsonLd, postMetadata } from "../seo";
-import { diagramHash, mermaidBlocks, readDiagram } from "./diagrams";
+import { diagramHash, mermaidBlocks, readDiagram, stackedSource } from "./diagrams";
 import { allPosts, parsePost, type Post } from "./posts";
 import { buildRss } from "./rss";
 
@@ -16,6 +16,15 @@ describe("mermaid diagrams", () => {
 
   it("finds every mermaid block and nothing else", () => {
     expect(mermaidBlocks(body)).toEqual(["flowchart LR\n  A --> B", "sequenceDiagram\n  A->>B: hi"]);
+  });
+
+  it("adds a top-to-bottom drawing for a `stack` flowchart, and only for a left-to-right one", () => {
+    const stacked = "```mermaid stack title=\"T\"\nflowchart LR\n  A --> B\n```\n";
+    expect(mermaidBlocks(stacked)).toEqual(["flowchart LR\n  A --> B", "flowchart TB\n  A --> B"]);
+    expect(stackedSource("sequenceDiagram\n  A->>B: hi")).toBeNull();
+    expect(stackedSource("flowchart TB\n  A --> B")).toBeNull();
+    // "stack" inside the title is not the option.
+    expect(mermaidBlocks("```mermaid title=\"A stack of calls\"\nflowchart LR\n  A --> B\n```\n")).toHaveLength(1);
   });
 
   it("names a diagram by its text, ignoring space around it", () => {

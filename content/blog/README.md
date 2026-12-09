@@ -93,6 +93,12 @@ With a caption, or wider than the text (up to about 960px):
 
 A static chart is an SVG or PNG in a `<Figure>`.
 
+Use PNG for a graphic with text in the site's fonts: an SVG shown as an image cannot
+load them. Keep the source of a made graphic in a `_source/` folder inside the post
+folder. Anything in a folder whose name starts with `_` is committed but never published.
+`2027-ai-checklist/_source/render.ts` is a working example: HTML templates drawn to PNG
+with Playwright (`npx tsx content/blog/2027-ai-checklist/_source/render.ts`).
+
 ## Diagrams (mermaid)
 
 Write a mermaid code block. Give it a `title`: it is the caption and the text a screen
@@ -104,6 +110,16 @@ flowchart LR
   A[User request] --> B{In the cache?}
   B -- Yes --> C[Return saved answer]
   B -- No --> D[Call the model]
+```
+````
+
+Add `stack` to a left-to-right flowchart (`flowchart LR`) and a phone gets a second,
+top-to-bottom drawing instead of a sideways scroll:
+
+````md
+```mermaid stack title="A request goes through the cache before the model"
+flowchart LR
+  A --> B
 ```
 ````
 

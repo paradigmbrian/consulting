@@ -2,7 +2,7 @@ import type { Element, ElementContent, Root } from "hast";
 import { fromHtml } from "hast-util-from-html";
 import { visit } from "unist-util-visit";
 import { resolveImage } from "./assets";
-import { readDiagram } from "./diagrams";
+import { readDiagram, stackedSource, wantsStack } from "./diagrams";
 import type { Post } from "./posts";
 
 export interface Heading {
@@ -46,9 +46,13 @@ export function rehypeMermaid(post: Post) {
 
       const meta = String((code.data as { meta?: string } | undefined)?.meta ?? "");
       const title = /title="([^"]+)"/.exec(meta)?.[1];
-      const svg = readDiagram(post.dir, textOf(code));
+      const source = textOf(code);
+      const svg = readDiagram(post.dir, source);
+      // `stack`: a top-to-bottom drawing for narrow screens (see diagrams.ts).
+      const stackedText = wantsStack(meta) ? stackedSource(source) : null;
+      const stackedSvg = stackedText ? readDiagram(post.dir, stackedText) : null;
 
-      if (svg === null) {
+      if (svg === null || (stackedText !== null && stackedSvg === null)) {
         if (process.env.NODE_ENV !== "development") {
           throw new Error(
             `blog/${post.slug}: a mermaid diagram has no SVG file. Run \`npm run blog:prepare\` and commit content/blog/${post.slug}/.diagrams/.`,
@@ -63,7 +67,13 @@ export function rehypeMermaid(post: Post) {
       const naturalWidth = Number(/max-width:\s*([\d.]+)px/.exec(svg)?.[1] ?? 0);
       const figure = el(
         "figure",
-        { className: ["post-diagram", ...(naturalWidth > WIDE_DIAGRAM_PX ? ["is-wide"] : [])] },
+        {
+          className: [
+            "post-diagram",
+            ...(naturalWidth > WIDE_DIAGRAM_PX ? ["is-wide"] : []),
+            ...(stackedSvg ? ["has-stacked"] : []),
+          ],
+        },
         [
           el(
             "div",
@@ -73,7 +83,12 @@ export function rehypeMermaid(post: Post) {
               ariaLabel: title ?? "Diagram",
               tabIndex: 0,
             },
-            fromHtml(svg, { fragment: true }).children as ElementContent[],
+            stackedSvg
+              ? [
+                  el("div", { className: ["post-diagram-across"] }, fromHtml(svg, { fragment: true }).children as ElementContent[]),
+                  el("div", { className: ["post-diagram-stacked"] }, fromHtml(stackedSvg, { fragment: true }).children as ElementContent[]),
+                ]
+              : (fromHtml(svg, { fragment: true }).children as ElementContent[]),
           ),
           ...(title ? [el("figcaption", {}, [{ type: "text", value: title }])] : []),
         ],

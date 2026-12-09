@@ -80,9 +80,28 @@ export function readDiagram(postDir: string, source: string): string | null {
   return existsSync(file) ? readFileSync(file, "utf8") : null;
 }
 
-/** Every ```mermaid block in a post body, in order. */
+/**
+ * ```mermaid stack title="…"
+ * `stack` on a left-to-right flowchart adds a second drawing, top to bottom,
+ * that the page shows on a narrow screen instead of a sideways scroll.
+ */
+export const wantsStack = (meta: string): boolean =>
+  // Quoted text is dropped first, so the word "stack" in a title is not the option.
+  /(^|\s)stack(\s|$)/.test(meta.replace(/"[^"]*"/g, ""));
+
+/** The top-to-bottom version of a left-to-right flowchart, or null for any other diagram. */
+export function stackedSource(source: string): string | null {
+  const stacked = source.trim().replace(/^(flowchart|graph)[ \t]+(LR|RL)\b/, "$1 TB");
+  return stacked === source.trim() ? null : stacked;
+}
+
+/** Every drawing a post needs: each ```mermaid block, plus its stacked version when asked for. */
 export function mermaidBlocks(body: string): string[] {
-  return [...body.matchAll(/^```mermaid[^\n]*\n([\s\S]*?)^```[ \t]*$/gm)].map((m) => m[1].trim());
+  return [...body.matchAll(/^```mermaid([^\n]*)\n([\s\S]*?)^```[ \t]*$/gm)].flatMap((m) => {
+    const source = m[2].trim();
+    const stacked = wantsStack(m[1]) ? stackedSource(source) : null;
+    return stacked ? [source, stacked] : [source];
+  });
 }
 
 export const postDiagrams = (post: Post): string[] => mermaidBlocks(post.body);

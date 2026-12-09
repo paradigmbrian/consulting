@@ -53,10 +53,14 @@ export function resolveImage(slug: string, src: string): ImageAsset {
   return { ...asset, width, height };
 }
 
-/** Everything in a post folder except the post itself and hidden folders (.diagrams). */
+/**
+ * Everything in a post folder except the post itself and anything whose name
+ * starts with "." or "_": .diagrams (inlined into the page) and _source (the
+ * templates the post's graphics are made from). Those are never published.
+ */
 const assetFiles = (dir: string, prefix = ""): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.name.startsWith(".")) return [];
+    if (entry.name.startsWith(".") || entry.name.startsWith("_")) return [];
     const relative = join(prefix, entry.name);
     if (entry.isDirectory()) return assetFiles(join(dir, entry.name), relative);
     return /\.mdx?$/.test(entry.name) ? [] : [relative];

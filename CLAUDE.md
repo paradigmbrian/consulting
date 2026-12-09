@@ -159,6 +159,11 @@ any statistic.
     the page build inlines them and never runs a browser, so Netlify needs none. A unit
     test fails when a diagram has no file. Mermaid 13 (beta on 9 Dec 2026) draws without a
     browser; when it is stable the script can drop Playwright.
+  - *Graphics with text* are PNGs drawn from an HTML template by a script in the post's
+    `_source/` folder (never published; see `2027-ai-checklist/_source/render.ts`). Their
+    wording is Brian's: change it only when he gives it.
+  - *`2027-ai-checklist`* is the first real post, a draft until Brian publishes it
+    (he sets `draft: false` and merges on the day). Its text is his, word for word.
   - *Images:* `next/image` through `lib/imageLoader.ts`; `NEXT_PUBLIC_IMAGE_CDN=netlify`
     in `netlify.toml` sends raster images to `/.netlify/images`. Alt text is required
     (build error). Post files are copied to `public/blog/` (gitignored) before each build.
