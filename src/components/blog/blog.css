@@ -315,11 +315,12 @@
   margin-top: 0.45rem;
 }
 
+/* A plain typographic quote: a hairline rule and indented, larger text. */
 .post-body blockquote {
-  border-left: 4px solid var(--color-primary);
-  background: var(--primary-soft-2);
-  padding: 1rem 1.25rem;
-  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+  border-left: 1px solid var(--color-text);
+  padding: 0.15rem 0 0.15rem 1.25rem;
+  font-size: 1.15em;
+  line-height: 1.6;
 }
 
 .post-body blockquote > * + * {
@@ -640,10 +641,10 @@
 
 /* ---------- Callouts ---------- */
 
+/* The type shows in the label and the tint, not in a coloured edge. */
 .post-callout {
   border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-primary);
-  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+  border-radius: var(--radius-btn);
   background: var(--primary-soft-2);
   padding: 1.1rem 1.25rem;
 }
@@ -673,7 +674,6 @@
 }
 
 .post-callout-tip {
-  border-left-color: var(--color-success);
   background: var(--color-bg-light);
 }
 
@@ -682,7 +682,7 @@
 }
 
 .post-callout-warning {
-  border-left-color: var(--color-warm);
+  border-color: var(--color-warm);
   background: var(--warm-soft);
 }
 
@@ -692,9 +692,7 @@
 
 /* "Example": made-up numbers. The label is a filled tag so it cannot be missed. */
 .post-callout-example {
-  border-left-color: var(--color-text);
-  border-style: dashed;
-  border-left-style: solid;
+  border: 1px dashed var(--color-text-light);
   background: var(--color-bg-light);
 }
 
