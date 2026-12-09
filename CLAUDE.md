@@ -1,7 +1,7 @@
 # Paradigm Shift Software Development — Consulting Website
 
 ## Overview
-Consulting website for Paradigm Shift Software Development (PDS). It targets **startups first**: non-technical founders and stretched-thin CTOs at pre-seed to Series B startups who need their AI strategy in line. The site sells one path: a free 20-minute AI strategy call → the **AI Cost and Observability Check** ($2,000) → the **14-Day AI Strategy Sprint** ($4,500) → the **Fractional AI Lead** retainer in two tiers (Lead $3,000/month, Lead Plus $5,000/month), with AI Build Projects (from $10,000) for Sprint and retainer clients and a 90-minute session ($750) as the small option. There is no founding offer (removed 5 Dec 2026). Startup pages are written in first person ("I"); no visible page names Brian.
+Consulting website for Paradigm Shift Software Development (PDS). It targets **startups first**: non-technical founders and stretched-thin CTOs at pre-seed to Series B startups who need their AI strategy in line. The site sells one path: a free 20-minute AI strategy call → the **AI Cost and Observability Check** ($2,000) → the **14-Day AI Strategy Sprint** ($4,500) → the **Fractional AI Lead** retainer in two tiers (Lead $3,000/month, Lead Plus $5,000/month), with AI Build Projects (from $10,000) for Sprint and retainer clients and a 90-minute session ($750) as the small option. There is no founding offer (removed 5 Dec 2026). Startup pages are written in first person ("I"); no visible page names Brian except the blog byline.
 
 **Small-business automations** (trades owners — HVAC, plumbing, cleaning) are kept whole at `/small-business`, off the home page and the header, linked from the footer and the free ebook kit. Each of the nine workflows has its own page with an interactive demo nested inside it. Those pages keep the firm voice ("we") and their own "automation consult" button.
 
@@ -14,6 +14,7 @@ The audience is approved in the vault doc `Consulting/marketing/ideal-customer-a
 - **Framework:** Next.js 16 (App Router), static export (`output: 'export'`) — React 19 + TypeScript
 - **CSS:** Vanilla CSS with custom properties (no Tailwind, no CSS-in-JS)
 - **Icons:** react-icons
+- **Blog:** MDX posts in `content/blog/`, compiled at build time with `next-mdx-remote/rsc`
 - **Tests:** Vitest (unit), Playwright (e2e + visual), a post-build SEO gate
 - **Deployment:** Netlify serves `out/` as static files — no server runtime, no functions
 
@@ -30,6 +31,7 @@ src/
       terms/            # /terms — public Terms of Service (Stripe checkout links to it)
       privacy/          # /privacy — public Privacy Policy (MailerLite, the scorecard form)
       scorecard/        # /scorecard — the free Startup AI Scorecard (an embedded Tally form)
+      blog/             # /blog (list), /blog/[slug] (post), /blog/rss.xml
     small-business/[slug]/demo/page.tsx
                       # OUTSIDE (site) on purpose — demos are full-bleed
     og/[name]/route.tsx   # build-time Open Graph PNGs (out/og/<name>.png)
@@ -59,14 +61,21 @@ src/
     privacy.ts      # /privacy path, title, last-updated date, hosting provider
     scorecard.ts    # /scorecard path, title, description, the Tally form id and URLs
     site.ts         # SITE_URL, names, home title/description, CALENDLY_URL, CTA_LABEL
+    blog.ts         # /blog path, intro, the byline, the scorecard-box wording
   lib/
     routes.ts       # Every URL the build emits — one list for sitemap, OG, tests
     seo.ts          # pageMetadata() + JSON-LD builders, all derived from data/
     og.ts, llms.ts  # OG card list; llms.txt body
+    imageLoader.ts  # next/image loader: Netlify Image CDN on Netlify, the plain file elsewhere
+    blog/           # posts.ts (load + validate + draft rules), render.tsx (MDX pipeline),
+                    # rehype.ts, assets.ts, diagrams.ts, rss.ts
   demos/            # One directory per automation demo (shared engine in demos/shared/)
     registry.ts     # slug → next/dynamic demo; each demo is its own client chunk
   showcases/        # Static product-shot snippets (server components, zero JS)
+content/blog/       # One folder per post: index.mdx + its images. README.md = how to add a post
 scripts/verify-seo/ # Post-build gate: runs after every `next build`
+scripts/blog-prepare.ts  # Pre-build: copies post files to public/blog/, draws mermaid diagrams
+scripts/blog-clean.ts    # Post-build: removes the no-posts placeholder page
 e2e/                # Playwright: visual baselines, demo smoke, prerender, head metadata
 public/
   favicon/
@@ -82,8 +91,9 @@ survive vetting; the section omits itself. See `docs/superpowers/research/` befo
 any statistic.
 
 ## Key Details
-- **Server components by default.** Only the nine demo entry components and
-  `startup/TallyEmbed.tsx` (the scorecard form) carry `"use client"`. A marketing component that needs a hook or an event handler is a design
+- **Server components by default.** Only the nine demo entry components,
+  `startup/TallyEmbed.tsx` (the scorecard form) and four small blog pieces
+  (`blog/CopyButton`, `YouTube`, `ChartLazy`, `ChartPlot`) carry `"use client"`. A marketing component that needs a hook or an event handler is a design
   smell — prefer an anchor link or CSS.
 - **Every page needs metadata.** A new route exports `metadata` (or `generateMetadata`)
   built with `pageMetadata()` from `lib/seo.ts`, and must be added to `lib/routes.ts`.
@@ -129,13 +139,43 @@ any statistic.
   `next/font/google`, which downloads them at build time and serves them from our domain.
   Never add a `<link>` to a font host: `e2e/restyle.spec.ts` fails if the home page asks
   any other host for anything.
-- **No job title, no employer** anywhere on the site (Brian, 3 Dec 2026).
+- **No job title, no employer** anywhere on the site (Brian, 3 Dec 2026). The SEO gate
+  fails a build whose HTML contains "staff engineer".
+- **The blog (`/blog`, built 9 Dec 2026 from `docs/superpowers/specs/2026-12-09-blog-handoff.md`).**
+  `content/blog/README.md` is the author's guide; read it before touching a post.
+  - *Byline:* "Brian, Paradigm Shift" with the header's logo mark. The blog is the ONE
+    place that names him (Brian, 9 Dec 2026: fine as the blog writer, not as the identity
+    of the company on the main site). First name only; no title, employer, photo or
+    personal profile link, in text, alt text, meta tags or JSON-LD.
+  - *Drafts:* a post is a draft unless `draft: false`. Drafts and future-dated posts build
+    only under `next dev`, Netlify `CONTEXT=deploy-preview|branch-deploy`, or
+    `BLOG_DRAFTS=1`; a plain `npm run build` is production-like. "Blog" enters the header,
+    footer and `llms.txt` only when a post is live. `content/blog/style-guide` is a
+    permanent draft that uses every element.
+  - *No posts:* a static export refuses a dynamic route with zero pages, so
+    `blog/[slug]` builds one `_no-posts` placeholder and `scripts/blog-clean.ts` deletes it.
+  - *Diagrams:* ```` ```mermaid ```` blocks are drawn by `npm run blog:prepare` (Playwright
+    Chromium, mermaid 12) into `content/blog/<slug>/.diagrams/<hash>.svg` and COMMITTED;
+    the page build inlines them and never runs a browser, so Netlify needs none. A unit
+    test fails when a diagram has no file. Mermaid 13 (beta on 9 Dec 2026) draws without a
+    browser; when it is stable the script can drop Playwright.
+  - *Images:* `next/image` through `lib/imageLoader.ts`; `NEXT_PUBLIC_IMAGE_CDN=netlify`
+    in `netlify.toml` sends raster images to `/.netlify/images`. Alt text is required
+    (build error). Post files are copied to `public/blog/` (gitignored) before each build.
+  - *Charts:* `<Chart>` renders title, caption and a data table on the server; Recharts
+    loads in its own chunk only on a post that has a chart (an e2e test checks this).
+  - *Video:* `<YouTube>` asks YouTube for nothing until the click, then loads
+    `youtube-nocookie.com`. The Privacy Policy does not name YouTube yet: add it before
+    the first LIVE post with a video.
+  - *Every post page must pass the SEO gate:* `description` 70–160 characters, card-safe
+    title. `posts.ts` checks both early with a clear message.
 - **The About section names no person** (Brian, 3 Dec 2026): first person ("I") like the
   other startup sections, but no name, no photo, no personal career path, and never a link
   to a personal LinkedIn profile. The mark is the header's logo. The only profile links are
   the company LinkedIn page, X and YouTube (`PROFILE_LINKS` in `data/site.ts`), under the About text
   and in the footer. `e2e/about.spec.ts` pins the copy and these rules. Brian's name is on
-  no visible page; it stays only in the home page's JSON-LD (founder).
+  no visible page except the blog byline (first name; see the blog entry above); otherwise
+  it stays only in the home page's JSON-LD (founder).
 - **Voice** (Brian, 3 Dec 2026): "I" where the site speaks personally, because a founder
   hires one person's judgment and "we" reads like an agency. Company voice ("Paradigm
   Shift …") is fine for headlines, services and pricing.
@@ -164,8 +204,8 @@ any statistic.
   and no tracking cookies**, which is true today. Before adding analytics, a tracking
   script, a web font from a third party or an embed, update the policy first (the "Visit
   the site" row, the provider list, the Cookies section) and `PRIVACY_LAST_UPDATED`.
-- **Static export limits.** No middleware, no ISR, no server actions, no `next/image`
-  optimizer. Route handlers must be `force-static`.
+- **Static export limits.** No middleware, no ISR, no server actions, no built-in
+  `next/image` optimizer (the custom loader above stands in). Route handlers must be `force-static`.
 - **`e2e/package.json` is `{ "type": "commonjs" }` on purpose.** The root package is
   `"type": "module"`, so without it Playwright's loader treats `e2e/*.ts` as native ESM,
   whose resolver rejects the `react-icons/fa` directory import reached via
@@ -175,7 +215,7 @@ any statistic.
   `git lfs pull`) before `npm run e2e` can compare against real images.
 - **OG cards render Inter** from `src/app/og/fonts/` (SIL OFL, Latin subset) because
   `next/og` bundles one regular weight; the hex colours in the route mirror `index.css`.
-- **No CMS** — all content is hardcoded in components or `data/`.
+- **No CMS** — content is hardcoded in components or `data/`; blog posts are MDX files.
 - **Calendly integration** — every call link reads `CALENDLY_URL` in `data/site.ts`:
   https://calendly.com/brian-paradigmshiftdev/ai-strategy-call-20-min (the 20-minute event).
 - **Responsive** — mobile-first CSS with breakpoints at 768px and 968px
@@ -187,7 +227,11 @@ any statistic.
 - `npm run lint` — ESLint, zero warnings · `npm run typecheck` — `tsc --noEmit`
 - `npm run build` — `next build` → `out/`, then the SEO gate (`postbuild`)
 - `npm run preview` — serve `out/` on :4173 the way Netlify does
-- `npm run e2e` — Playwright (builds first). `npm run e2e:update` rewrites only the
+- `npm run blog:prepare` — copy post files and draw new mermaid diagrams (also runs
+  before `dev` and `build`)
+- `npm run e2e` — Playwright (builds first). It runs twice: the draft-post tests
+  (`playwright.blog.config.ts`, a `BLOG_DRAFTS=1` build, `e2e/blog-drafts/`), then the
+  main suite on a production build, so `out/` ends as the production build. `npm run e2e:update` rewrites only the
   snapshots that fail comparison (Playwright's `--update-snapshots=changed` default); a
   full regeneration needs `npx playwright test e2e/visual.spec.ts --update-snapshots=all`.
   Only after an intentional visual change, and look at the diff first.

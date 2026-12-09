@@ -34,3 +34,6 @@ next-env.d.ts
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# Blog post files, copied from content/blog by scripts/blog-prepare.ts
+public/blog

@@ -1,0 +1,249 @@
+---
+title: "Style guide: every blog element on one page"
+description: "A test post that shows each element a blog post can use, with placeholder text and sample data. It is a draft and never goes live."
+date: 2026-12-09
+updated: 2026-12-09
+draft: true
+tags: [test]
+hero: ./hero.svg
+heroAlt: "Placeholder hero image: a dark rectangle with a label"
+toc: true
+---
+
+This is a sample paragraph. It is placeholder text for testing, not a real article. The intro of a real post is two or three paragraphs like this one, in plain words, at a comfortable reading width.
+
+This is a second sample paragraph with **bold text**, *italic text*, `inline code`, an [internal link to the scorecard](/scorecard) and an [external link that opens in a new tab](https://example.com). It also has a footnote for a source.[^source]
+
+<KeyTakeaways>
+
+- This is a sample takeaway. Keep each one to a single line.
+- This is a second sample takeaway.
+- This is a third sample takeaway.
+
+</KeyTakeaways>
+
+## Text elements
+
+This is a sample paragraph under a `##` heading. Hover over the heading to see the `#` link that copies its address.
+
+### 1. A numbered item heading
+
+This is a sample paragraph under a `###` heading, the kind a checklist post uses for each item.
+
+### 2. Lists
+
+A bulleted list, nested one level:
+
+- This is a sample list item.
+- This is a sample list item with children.
+  - This is a nested item.
+  - This is a second nested item.
+- This is the last sample item.
+
+A numbered list, nested one level:
+
+1. This is the first sample step.
+2. This is the second sample step.
+   1. This is a nested step.
+   2. This is a second nested step.
+3. This is the third sample step.
+
+### 3. Block quote
+
+> This is a sample block quote. It is placeholder text that reads as a quotation.
+>
+> It can hold more than one paragraph.
+
+### 4. Code
+
+A fenced code block with syntax highlighting and a copy button:
+
+```ts
+// Sample code. Tag every AI call with the feature it belongs to.
+interface AiCall {
+  feature: string;
+  model: string;
+  costUsd: number;
+}
+
+export function totalByFeature(calls: AiCall[]): Map<string, number> {
+  const totals = new Map<string, number>();
+  for (const call of calls) {
+    totals.set(call.feature, (totals.get(call.feature) ?? 0) + call.costUsd);
+  }
+  return totals; // this long comment is here to test that a wide line scrolls inside the code block on a phone
+}
+```
+
+### 5. Table
+
+A wide table scrolls inside its own box on a phone:
+
+| Sample feature | Sample model | Calls per day | Cost per day | Sample owner | Sample note |
+| --- | --- | ---: | ---: | --- | --- |
+| Search summary | Small model | 12,000 | $18.40 | Team A | This is sample data. |
+| Support reply draft | Large model | 3,100 | $96.10 | Team B | This is sample data. |
+| Invoice reader | Small model | 800 | $2.75 | Team C | This is sample data. |
+
+---
+
+The line above is a horizontal rule, used as a section break.
+
+## Images and figures
+
+A normal markdown image, at text width. Tap it to open the full-size file:
+
+![Placeholder image: a blue rectangle with a label](./sample-image.svg)
+
+A wide figure with a caption. It breaks out to about 960px on a desktop:
+
+<Figure
+  src="./wide-figure.svg"
+  alt="Placeholder wide figure: an amber rectangle with a label"
+  caption="This is a sample caption under a wide figure."
+  wide
+/>
+
+A static SVG chart in a figure:
+
+<Figure
+  src="./static-chart.svg"
+  alt="Sample static bar chart with five made-up monthly values from 120 to 240"
+  caption="A static SVG chart. Sample data."
+/>
+
+## Diagrams
+
+A mermaid flowchart. It is drawn to SVG before the build, so the page loads no diagram script:
+
+```mermaid title="Sample flowchart: a request goes through a cache before the model"
+flowchart LR
+  A[User request] --> B{In the cache?}
+  B -- Yes --> C[Return saved answer]
+  B -- No --> D[Call the model]
+  D --> E[Save the answer]
+  E --> C
+```
+
+A mermaid sequence diagram. It is wide on purpose, to test that it scrolls inside its own box on a phone:
+
+```mermaid title="Sample sequence diagram: one request across five services"
+sequenceDiagram
+  participant U as User
+  participant W as Web app
+  participant G as AI gateway
+  participant M as Model provider
+  participant L as Cost and trace log
+  U->>W: Ask a question
+  W->>G: Request with feature tag
+  G->>M: Prompt
+  M-->>G: Answer and token count
+  G->>L: Record feature, tokens and cost
+  G-->>W: Answer
+  W-->>U: Show the answer
+  Note over G,L: Every call is tagged, so cost can be grouped by feature
+```
+
+## Charts
+
+An interactive bar chart:
+
+<Chart
+  type="bar"
+  title="Sample data: AI cost per month by feature (USD)"
+  caption="Sample data. These numbers are made up to test the bar chart."
+  xKey="month"
+  yKeys={["Search", "Support", "Invoices"]}
+  data={[
+    { month: "Jan", Search: 420, Support: 1300, Invoices: 90 },
+    { month: "Feb", Search: 510, Support: 1650, Invoices: 110 },
+    { month: "Mar", Search: 480, Support: 2100, Invoices: 100 },
+    { month: "Apr", Search: 620, Support: 2600, Invoices: 140 },
+    { month: "May", Search: 700, Support: 2450, Invoices: 150 },
+    { month: "Jun", Search: 760, Support: 1900, Invoices: 160 },
+  ]}
+/>
+
+An interactive line chart:
+
+<Chart
+  type="line"
+  title="Sample data: response time per week (ms)"
+  caption="Sample data. These numbers are made up to test the line chart."
+  xKey="week"
+  yKeys={["Median", "Slowest 5%"]}
+  data={[
+    { week: "W1", Median: 820, "Slowest 5%": 2400 },
+    { week: "W2", Median: 790, "Slowest 5%": 2650 },
+    { week: "W3", Median: 860, "Slowest 5%": 3100 },
+    { week: "W4", Median: 700, "Slowest 5%": 2200 },
+    { week: "W5", Median: 640, "Slowest 5%": 1800 },
+    { week: "W6", Median: 610, "Slowest 5%": 1750 },
+  ]}
+/>
+
+## Video
+
+The player loads only after a click. This uses a placeholder video id, so the player shows "video unavailable":
+
+<YouTube id="PLACEHOLDER0" title="Sample video title (placeholder id)" />
+
+## Callouts
+
+<Callout type="note" title="Sample note">
+
+This is a sample note. Use it for a side point the reader should know.
+
+</Callout>
+
+<Callout type="tip" title="Where to start">
+
+This is a sample tip. Use it for a practical first step.
+
+</Callout>
+
+<Callout type="warning" title="Sample warning">
+
+This is a sample warning. Use it for a mistake that costs money or time.
+
+</Callout>
+
+<Callout type="example" title="Example numbers">
+
+This is a sample example. A made-up startup spends $4,000 a month on AI, and 60% of it goes to one feature. These numbers are not real.
+
+</Callout>
+
+<ScorecardCTA />
+
+## Checklists and downloads
+
+A numbered checklist:
+
+<Checklist title="Sample numbered checklist">
+
+1. This is the first sample check.
+2. This is the second sample check.
+3. This is the third sample check.
+
+</Checklist>
+
+A check-box checklist:
+
+<Checklist title="Sample check-box checklist">
+
+- This is a sample check.
+- This is a second sample check.
+- This is a third sample check.
+
+</Checklist>
+
+A download button for a file in the post folder:
+
+<Download href="./placeholder.pdf" label="Download the placeholder PDF" />
+
+## Closing
+
+This is a sample closing paragraph. A real post ends with one short paragraph, and the scorecard box follows it on every post.
+
+[^source]: This is a sample footnote. A real one names the source and links to it, like [example.com](https://example.com).

@@ -1,3 +1,4 @@
+import { BLOG_PATH, BLOG_TITLE, blogPostPath } from "../data/blog";
 import { publishedServices, servicePath } from "../data/services";
 import { smallBusiness } from "../data/smallBusiness";
 import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
@@ -5,6 +6,7 @@ import { SCORECARD_PATH } from "../data/scorecard";
 import { SITE_SHORT_NAME } from "../data/site";
 import { TERMS_PATH, TERMS_TITLE } from "../data/terms";
 import { workflowDemoPath, workflowPath } from "../data/workflowPaths";
+import { visiblePosts } from "./blog/posts";
 import { demoWorkflows, publishedWorkflows } from "./routes";
 import { ogName } from "./seo";
 
@@ -12,6 +14,8 @@ export interface OgCard {
   name: string; // file name, including ".png"
   eyebrow: string;
   title: string;
+  /** Draw the logo mark beside the site name (blog cards). */
+  mark?: boolean;
 }
 
 const card = (path: string, eyebrow: string, title: string): OgCard => ({
@@ -32,5 +36,7 @@ export function ogCards(): OgCard[] {
     ...demoWorkflows().map((w) => card(workflowDemoPath(w.slug), "Interactive demo", w.label)),
     card(TERMS_PATH, SITE_SHORT_NAME, TERMS_TITLE),
     card(PRIVACY_PATH, SITE_SHORT_NAME, PRIVACY_TITLE),
+    { ...card(BLOG_PATH, SITE_SHORT_NAME, "Notes on AI strategy, AI costs and seeing inside your AI"), mark: true },
+    ...visiblePosts().map((p) => ({ ...card(blogPostPath(p.slug), BLOG_TITLE, p.title), mark: true })),
   ];
 }

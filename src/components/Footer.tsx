@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { BLOG_PATH, BLOG_TITLE } from "../data/blog";
 import { publishedServices, servicePath } from "../data/services";
+import { publishedPosts } from "../lib/blog/posts";
 import { CALENDLY_URL, CTA_LABEL, PROFILE_LINKS, SITE_SHORT_NAME } from "../data/site";
 import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
 import { SCORECARD_NAV_LABEL, SCORECARD_PATH } from "../data/scorecard";
@@ -37,6 +39,7 @@ const Footer = () => {
               </Link>
             ))}
             <Link href="/#about">About</Link>
+            {publishedPosts().length > 0 && <Link href={BLOG_PATH}>{BLOG_TITLE}</Link>}
             <Link href={SCORECARD_PATH}>{SCORECARD_NAV_LABEL}</Link>
             <Link href={smallBusiness.path}>{smallBusiness.navLabel}</Link>
             <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">

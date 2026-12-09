@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="800" viewBox="0 0 1920 800" role="img" aria-label="Placeholder wide figure">
+  <rect width="1920" height="800" fill="#f59e0b"/>
+  <text x="960" y="394" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="88" font-weight="700" fill="#241a02">Placeholder wide figure</text>
+  <text x="960" y="488" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="44" fill="#241a02" opacity="0.75">1920 × 800 · breaks out to 960px</text>
+</svg>

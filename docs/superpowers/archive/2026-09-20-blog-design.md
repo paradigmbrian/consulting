@@ -1,3 +1,6 @@
+> **Archived 9 Dec 2026. Never built.** Replaced by `docs/superpowers/specs/2026-12-09-blog-handoff.md`,
+> which the blog was built from. This design said no MDX and a personal-profile author link; both are wrong now.
+
 # Blog — Design
 
 **Date:** 2026-09-20

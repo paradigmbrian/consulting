@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { HiLightBulb } from "react-icons/hi";
 import { FaCalendarAlt } from "react-icons/fa";
+import { BLOG_PATH, BLOG_TITLE } from "../data/blog";
 import { publishedServices, servicePath } from "../data/services";
+import { publishedPosts } from "../lib/blog/posts";
 import { CALENDLY_URL, CTA_LABEL } from "../data/site";
 import "./Header.css";
 
@@ -26,6 +28,12 @@ const Header = () => {
           <Link href="/#about" className="site-header-link">
             About
           </Link>
+          {/* Only once a post is live: a draft never puts "Blog" in the nav. */}
+          {publishedPosts().length > 0 && (
+            <Link href={BLOG_PATH} className="site-header-link">
+              {BLOG_TITLE}
+            </Link>
+          )}
           {/* One CTA. Narrow screens show the short label; the accessible name
               is always the full one. */}
           <a

@@ -1,6 +1,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { blogPostPath } from "../../src/data/blog";
 import { SITE_URL } from "../../src/data/site";
+import { visiblePosts } from "../../src/lib/blog/posts";
 import { verify, type BuiltPage } from "./checks";
 
 const OUT = "out";
@@ -42,6 +44,9 @@ const problems = verify({
   siteUrl: SITE_URL,
   fileExists: (publicPath) => existsSync(join(OUT, publicPath)),
   readFile: readIfPresent,
+  canonicalOverrides: Object.fromEntries(
+    visiblePosts().flatMap((p) => (p.canonical ? [[blogPostPath(p.slug), p.canonical]] : [])),
+  ),
 });
 
 if (problems.length > 0) {

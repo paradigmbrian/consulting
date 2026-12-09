@@ -8,7 +8,7 @@ export const CTA_LABEL = "Book a 20-minute AI strategy call";
 export const SITE_URL = "https://paradigmshiftdev.io";
 export const SITE_NAME = "Paradigm Shift Software Development";
 export const SITE_SHORT_NAME = "Paradigm Shift";
-/** The company page. Brian's personal profile belongs to the blog author (spec 2), not here. */
+/** The company page. No personal profile is linked anywhere on the site, the blog included. */
 export const COMPANY_LINKEDIN_URL =
   "https://www.linkedin.com/company/paradigm-shift-tech-consulting/";
 

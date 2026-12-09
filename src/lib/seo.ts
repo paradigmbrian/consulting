@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BLOG_AUTHOR_NAME, BLOG_RSS_PATH, BLOG_TITLE, blogPostPath } from "../data/blog";
 import { servicePath, type Service } from "../data/services";
 import { smallBusiness } from "../data/smallBusiness";
 import {
@@ -9,8 +10,10 @@ import {
   SITE_SHORT_NAME,
   SITE_URL,
 } from "../data/site";
+import { LEGAL_NAME } from "../data/terms";
 import { workflowDemoPath, workflowPath } from "../data/workflowPaths";
 import type { PublishedWorkflow } from "../data/workflows";
+import { isPublished, type Post } from "./blog/posts";
 
 type JsonLd = Record<string, unknown>;
 
@@ -201,3 +204,58 @@ export const demoBreadcrumb = (w: PublishedWorkflow): JsonLd =>
     { name: w.label, path: workflowPath(w.slug) },
     { name: "Demo", path: workflowDemoPath(w.slug) },
   ]);
+
+/** The RSS feed, linked from the head of every blog page. */
+const feedAlternate = { "application/rss+xml": [{ url: BLOG_RSS_PATH, title: `${SITE_SHORT_NAME} ${BLOG_TITLE}` }] };
+
+export function blogIndexMetadata(meta: PageMeta): Metadata {
+  const base = pageMetadata(meta);
+  return { ...base, alternates: { ...base.alternates, types: feedAlternate } };
+}
+
+/**
+ * A post's head. The social image is the post's own `image` when it has one,
+ * otherwise the generated card. A draft or future-dated post only exists in
+ * dev and deploy previews; it is marked noindex all the same.
+ */
+export function postMetadata(post: Post): Metadata {
+  const path = blogPostPath(post.slug);
+  const base = pageMetadata({ title: post.title, description: post.description, path });
+  const imageUrl = post.image ? `${path}/${post.image.replace(/^\.\//, "")}` : ogImagePath(path);
+  const image = { url: imageUrl, width: 1200, height: 630, alt: post.title };
+  return {
+    ...base,
+    alternates: { canonical: post.canonical ?? path, types: feedAlternate },
+    openGraph: {
+      ...base.openGraph,
+      type: "article",
+      publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
+      images: [image],
+    },
+    twitter: { ...base.twitter, images: [image.url] },
+    ...(isPublished(post) ? {} : { robots: { index: false, follow: false } }),
+  };
+}
+
+/** No job title, no employer, no profile link: first name only (Brian, 9 Dec 2026). */
+export const articleJsonLd = (post: Post): JsonLd => {
+  const path = blogPostPath(post.slug);
+  return {
+    "@context": CONTEXT,
+    "@type": "Article",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    url: absoluteUrl(path),
+    mainEntityOfPage: absoluteUrl(path),
+    image: absoluteUrl(post.image ? `${path}/${post.image.replace(/^\.\//, "")}` : ogImagePath(path)),
+    author: { "@type": "Person", name: BLOG_AUTHOR_NAME },
+    publisher: {
+      "@type": "Organization",
+      name: LEGAL_NAME,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon/ps-favicon-512.png` },
+    },
+  };
+};

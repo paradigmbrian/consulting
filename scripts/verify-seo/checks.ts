@@ -13,6 +13,11 @@ export interface VerifyInput {
   fileExists: (publicPath: string) => boolean;
   /** The built file's text, or null when it does not exist. */
   readFile: (publicPath: string) => string | null;
+  /**
+   * Pages whose canonical is deliberately another URL: a blog post with a
+   * `canonical` in its frontmatter (first published elsewhere). Path → URL.
+   */
+  canonicalOverrides?: Record<string, string>;
 }
 
 /** Route handlers and static assets nothing else in this gate would notice missing. */
@@ -30,6 +35,7 @@ export function verify({
   siteUrl,
   fileExists,
   readFile,
+  canonicalOverrides = {},
 }: VerifyInput): string[] {
   const problems: string[] = [];
   const titles = new Map<string, string[]>();
@@ -55,8 +61,10 @@ export function verify({
 
     const canonical = root.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? "";
     if (!canonical) problems.push(`${path}: missing canonical`);
-    else if (canonical !== urlOf(path)) {
-      problems.push(`${path}: canonical is ${canonical}, expected ${urlOf(path)}`);
+    else if (canonical !== (canonicalOverrides[path] ?? urlOf(path))) {
+      problems.push(
+        `${path}: canonical is ${canonical}, expected ${canonicalOverrides[path] ?? urlOf(path)}`,
+      );
     }
 
     const ogImage = root.querySelector('meta[property="og:image"]')?.getAttribute("content") ?? "";
@@ -65,6 +73,9 @@ export function verify({
       const publicPath = new URL(ogImage).pathname;
       if (!fileExists(publicPath)) problems.push(`${path}: og:image ${publicPath} was not built`);
     }
+
+    // No job title anywhere on the site (Brian, 3 Dec 2026).
+    if (/staff engineer/i.test(html)) problems.push(`${path}: contains the job title "staff engineer"`);
 
     const h1Count = root.querySelectorAll("h1").length;
     if (h1Count !== 1) problems.push(`${path}: expected exactly one <h1>, found ${h1Count}`);

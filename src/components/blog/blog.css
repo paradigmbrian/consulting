@@ -1,0 +1,968 @@
+/* The blog: the list page, the post template and every block a post can use.
+   Colours, fonts and radii are the tokens in index.css; nothing here adds one.
+   Dark bands reuse .su-band and the amber button is .su-btn-amber (startup.css). */
+
+/* ---------- The dark head of the list page and of a post ---------- */
+
+.blog-head-inner,
+.post-head-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(2.75rem, 7vw, 5rem) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.blog-head-title {
+  font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--on-ink-strong);
+}
+
+.post-title {
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--on-ink-strong);
+}
+
+.blog-head .blog-head-intro,
+.post-head .post-description {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  max-width: 38em;
+}
+
+.post-head .su-eyebrow {
+  margin-bottom: 0;
+}
+
+.post-head-back {
+  color: var(--on-ink-label);
+}
+
+.post-head-back:hover {
+  color: var(--on-ink-strong);
+}
+
+.post-head .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  font-size: 0.95rem;
+  color: var(--on-ink-muted);
+}
+
+.post-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: var(--on-ink);
+}
+
+/* The logo mark stands where an author photo would. */
+.post-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  color: var(--color-warm);
+  font-size: 1.15rem;
+}
+
+/* DRAFT / SCHEDULED. Never in a production build. */
+.post-banner {
+  background: var(--color-warm);
+  color: var(--warm-ink);
+  text-align: center;
+  font-size: 0.9rem;
+  padding: 0.55rem 1rem;
+}
+
+.post-banner strong {
+  letter-spacing: 0.1em;
+}
+
+.post-status {
+  background: var(--color-warm);
+  color: var(--warm-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+}
+
+/* ---------- The list page ---------- */
+
+.blog-list-section {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3.5rem, 8vw, 6rem);
+}
+
+.blog-list {
+  list-style: none;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.blog-card-image {
+  display: block;
+  background: var(--color-bg-light);
+}
+
+.blog-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.blog-card-text {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.blog-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+}
+
+.blog-card-title {
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  line-height: 1.2;
+}
+
+.blog-card-title a {
+  color: var(--color-text);
+}
+
+.blog-card-title a:hover {
+  color: var(--color-primary-dark);
+}
+
+.blog-card-description {
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .blog-card {
+    flex-direction: row;
+  }
+
+  .blog-card-image {
+    flex: 0 0 320px;
+  }
+
+  .blog-card-text {
+    padding: 1.75rem 2rem;
+    justify-content: center;
+  }
+}
+
+.blog-empty {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.blog-empty-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- The post layout ---------- */
+
+.post-layout {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3.5rem, 8vw, 6rem);
+}
+
+.post-main {
+  min-width: 0;
+}
+
+/* From 1200px a post with `toc: true` gets a sticky sidebar. */
+@media (min-width: 1200px) {
+  .post-layout.has-toc {
+    max-width: 1232px;
+    display: grid;
+    grid-template-columns: minmax(0, 960px) 224px;
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+/* Text sits in a reading column; a block marked .is-wide may use the full 960px. */
+.post-body > *,
+.post-foot > * {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-body > .is-wide,
+.post-foot > .is-wide {
+  max-width: 960px;
+}
+
+/* ---------- Text ---------- */
+
+.post-body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-text);
+  overflow-wrap: break-word;
+}
+
+.post-body > * + * {
+  margin-top: 1.4rem;
+}
+
+.post-body p,
+.post-body li {
+  font-size: inherit;
+  color: var(--color-text);
+}
+
+.post-body h2,
+.post-body h3 {
+  position: relative;
+  scroll-margin-top: 5.5rem;
+}
+
+.post-body > h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+  margin-top: 3rem;
+}
+
+.post-body > h3 {
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  margin-top: 2.25rem;
+}
+
+/* The "#" link to a heading: shown on hover and on keyboard focus. */
+.post-anchor {
+  margin-left: 0.4em;
+  font-weight: 500;
+  color: var(--color-text-light);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.post-body h2:hover .post-anchor,
+.post-body h3:hover .post-anchor,
+.post-anchor:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .post-anchor {
+    opacity: 0.55;
+  }
+}
+
+.post-body a:not(.su-btn):not(.post-anchor):not(.post-image-link):not(.post-cta-link) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 1.5rem;
+}
+
+.post-body li + li,
+.post-body li > ul,
+.post-body li > ol {
+  margin-top: 0.45rem;
+}
+
+.post-body blockquote {
+  border-left: 4px solid var(--color-primary);
+  background: var(--primary-soft-2);
+  padding: 1rem 1.25rem;
+  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+}
+
+.post-body blockquote > * + * {
+  margin-top: 0.9rem;
+}
+
+.post-body hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin-top: 2.75rem;
+  margin-bottom: 2.75rem;
+}
+
+/* Inline code. */
+.post-body :not(pre) > code {
+  font-size: 0.9em;
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+}
+
+/* ---------- Code blocks ---------- */
+
+.post-code {
+  position: relative;
+}
+
+/* shiki sets its own background inline; the block uses the site's ink instead. */
+.post-code pre {
+  background: var(--ink) !important;
+  border-radius: var(--radius-card);
+  padding: 1.25rem 1.25rem;
+  padding-right: 4.75rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.post-code pre:focus-visible,
+.post-table:focus-visible,
+.post-diagram-scroll:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.post-code-copy {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: var(--ink-raised);
+  color: var(--on-ink);
+  border: 1px solid var(--ink-line);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+}
+
+.post-code-copy:hover {
+  color: var(--on-ink-strong);
+  border-color: var(--on-ink-label);
+}
+
+.post-code-copy:focus-visible {
+  outline: 2px solid var(--on-ink-label);
+  outline-offset: 2px;
+}
+
+/* ---------- Tables ---------- */
+
+.post-table {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+}
+
+.post-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.post-table th,
+.post-table td {
+  padding: 0.7rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.post-table td {
+  white-space: normal;
+  min-width: 9rem;
+}
+
+.post-table thead th {
+  background: var(--color-bg-light);
+  font-weight: 700;
+}
+
+.post-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* ---------- Footnotes (remark-gfm) ---------- */
+
+.post-body .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.post-body .footnotes {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.925rem;
+}
+
+.post-body .footnotes li,
+.post-body .footnotes p {
+  color: var(--color-text-light);
+}
+
+.post-body sup {
+  line-height: 0;
+}
+
+.post-body [data-footnote-ref],
+.post-body [data-footnote-backref] {
+  text-decoration: none !important;
+  font-weight: 600;
+  padding: 0 0.15em;
+}
+
+.post-body .footnotes li:target,
+.post-body sup:target {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ---------- Images and figures ---------- */
+
+.post-image-link {
+  display: block;
+}
+
+.post-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--color-border);
+}
+
+.post-body figure img {
+  width: 100%;
+}
+
+.post-body figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+/* ---------- Diagrams (mermaid, drawn to SVG before the build) ---------- */
+
+.post-diagram-scroll {
+  overflow-x: auto;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
+  text-align: center;
+}
+
+.post-diagram svg {
+  display: inline-block;
+  height: auto;
+  font-family: var(--font-sans) !important;
+}
+
+/* A wide diagram keeps a readable size and scrolls inside its box on a phone. */
+.post-diagram.is-wide svg {
+  min-width: 640px;
+}
+
+.post-diagram-missing {
+  padding: 1rem;
+  border: 1px dashed var(--color-warm-dark);
+  border-radius: var(--radius-btn);
+  background: var(--warm-soft);
+}
+
+/* ---------- Charts ---------- */
+
+.post-chart {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.25rem 1.25rem 1rem;
+  background: var(--color-bg);
+}
+
+.post-chart .post-chart-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+}
+
+/* The height is fixed so the page does not jump when the chart arrives. */
+.post-chart-plot {
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-chart-plot .post-chart-loading {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+.post-chart-data {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.post-chart-data summary,
+.post-toc-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.post-chart-data .post-table {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Video ---------- */
+
+.post-video {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.post-video iframe,
+.post-video-cover {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.post-video-cover {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  color: var(--on-ink-strong);
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(var(--ink-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink-grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center;
+}
+
+/* With a cover image the grid is replaced by the image. */
+.post-video-cover[style] {
+  background-size: cover;
+}
+
+.post-video-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  background: var(--color-warm);
+  color: var(--warm-ink);
+  font-size: 1.4rem;
+  padding-left: 0.2rem;
+}
+
+.post-video-cover:hover .post-video-play {
+  filter: brightness(1.08);
+}
+
+.post-video-cover:focus-visible {
+  outline: 3px solid var(--on-ink-label);
+  outline-offset: -6px;
+}
+
+.post-video-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  text-align: center;
+  max-width: 28em;
+}
+
+.post-video-note {
+  font-size: 0.8rem;
+  color: var(--on-ink-muted);
+}
+
+/* ---------- Callouts ---------- */
+
+.post-callout {
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+  background: var(--primary-soft-2);
+  padding: 1.1rem 1.25rem;
+}
+
+.post-callout .post-callout-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+}
+
+.post-callout .post-callout-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  margin-top: 0.25rem;
+}
+
+.post-callout-body {
+  margin-top: 0.5rem;
+}
+
+.post-callout-body > * + * {
+  margin-top: 0.8rem;
+}
+
+.post-callout-tip {
+  border-left-color: var(--color-success);
+  background: var(--color-bg-light);
+}
+
+.post-callout-tip .post-callout-label {
+  color: var(--color-text);
+}
+
+.post-callout-warning {
+  border-left-color: var(--color-warm);
+  background: var(--warm-soft);
+}
+
+.post-callout-warning .post-callout-label {
+  color: var(--warm-ink);
+}
+
+/* "Example": made-up numbers. The label is a filled tag so it cannot be missed. */
+.post-callout-example {
+  border-left-color: var(--color-text);
+  border-style: dashed;
+  border-left-style: solid;
+  background: var(--color-bg-light);
+}
+
+.post-callout-example .post-callout-label {
+  display: inline-block;
+  background: var(--color-text);
+  color: var(--color-bg);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+/* ---------- Key takeaways ---------- */
+
+.post-takeaways {
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.4rem 1.5rem;
+}
+
+.post-takeaways .post-takeaways-title,
+.post-checklist .post-checklist-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 0.7rem;
+}
+
+/* ---------- Checklist (display only) ---------- */
+
+.post-checklist {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.post-checklist ol,
+.post-checklist ul {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: check;
+}
+
+.post-checklist li {
+  position: relative;
+  padding-left: 2.6rem;
+  counter-increment: check;
+}
+
+.post-checklist li + li {
+  margin-top: 0.75rem;
+}
+
+.post-checklist li::before {
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.post-checklist ol > li::before {
+  content: counter(check);
+  border-radius: 50%;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: var(--font-display);
+}
+
+.post-checklist ul > li::before {
+  content: "\2713";
+  border-radius: 6px;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary-dark);
+  background: var(--primary-soft);
+  width: 1.45rem;
+  height: 1.45rem;
+  top: 0.2rem;
+}
+
+/* ---------- Download ---------- */
+
+.post-download .su-btn {
+  text-decoration: none;
+}
+
+/* ---------- The scorecard box ---------- */
+
+.post-cta {
+  border-radius: var(--radius-panel);
+  padding: clamp(1.75rem, 5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  background-image:
+    linear-gradient(var(--ink-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink-grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.post-cta .post-cta-heading {
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  line-height: 1.1;
+  margin: 0;
+  color: var(--on-ink-strong);
+}
+
+.post-cta .post-cta-text {
+  font-size: 1.05rem;
+  color: var(--on-ink-soft);
+  max-width: 36em;
+}
+
+.post-cta .su-btn {
+  margin-top: 0.4rem;
+}
+
+.post-cta .post-cta-link {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--on-ink-label);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-cta .post-cta-link:hover {
+  color: var(--on-ink-strong);
+}
+
+/* ---------- Table of contents ---------- */
+
+.post-toc-list {
+  list-style: none;
+  padding-left: 0 !important;
+  font-size: 0.925rem;
+  line-height: 1.4;
+}
+
+.post-toc-list li {
+  margin-top: 0.55rem !important;
+}
+
+.post-toc-list .post-toc-sub {
+  padding-left: 1rem;
+}
+
+.post-toc-list a {
+  color: var(--color-text-light);
+  text-decoration: none !important;
+}
+
+.post-toc-list a:hover {
+  color: var(--color-primary-dark);
+}
+
+.post-toc-box {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  background: var(--color-bg-light);
+  padding: 0.9rem 1.1rem;
+}
+
+.post-toc-side {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .post-toc-box {
+    display: none;
+  }
+
+  .post-toc-side {
+    display: block;
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+.post-toc-side .post-toc-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+/* ---------- Under the post: share links, previous / next ---------- */
+
+.post-foot {
+  margin-top: 3.5rem;
+}
+
+.post-foot > * + * {
+  margin-top: 2rem;
+}
+
+.post-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+.post-share a,
+.post-share-copy {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  background: none;
+  font-size: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .post-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.post-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+}
+
+.post-nav-link:hover {
+  border-color: var(--color-primary);
+}
+
+.post-nav-next {
+  text-align: right;
+}
+
+.post-nav-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.post-nav-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-text);
+}

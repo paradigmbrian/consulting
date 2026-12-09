@@ -1,9 +1,11 @@
+import { BLOG_INTRO, BLOG_PATH, BLOG_TITLE, blogPostPath } from "../data/blog";
 import { buildProject, check, retainer, session, sprint, usd } from "../data/offers";
 import { publishedServices, servicePath } from "../data/services";
 import { SCORECARD_DESCRIPTION, SCORECARD_PATH, SCORECARD_TITLE } from "../data/scorecard";
 import { CALENDLY_URL, CTA_LABEL, HOME_DESCRIPTION, SITE_NAME } from "../data/site";
 import { smallBusiness } from "../data/smallBusiness";
 import { workflowDemoPath, workflowPath } from "../data/workflowPaths";
+import { publishedPosts } from "./blog/posts";
 import { demoWorkflows, publishedWorkflows } from "./routes";
 import { absoluteUrl } from "./seo";
 
@@ -12,6 +14,7 @@ const link = (name: string, path: string, note: string): string =>
 
 /** https://llmstxt.org — a plain-markdown map of the site for language models. */
 export function buildLlmsTxt(): string {
+  const posts = publishedPosts();
   const sections: string[] = [
     `# ${SITE_NAME}`,
     `> ${HOME_DESCRIPTION}`,
@@ -53,6 +56,17 @@ export function buildLlmsTxt(): string {
       "",
       link(SCORECARD_TITLE, SCORECARD_PATH, SCORECARD_DESCRIPTION),
     ].join("\n"),
+    // The blog is listed only once it has a published post.
+    ...(posts.length > 0
+      ? [
+          [
+            "## Blog",
+            "",
+            link(BLOG_TITLE, BLOG_PATH, BLOG_INTRO),
+            ...posts.map((p) => link(p.title, blogPostPath(p.slug), p.description)),
+          ].join("\n"),
+        ]
+      : []),
     ["## Contact", "", `- [${CTA_LABEL}](${CALENDLY_URL})`].join("\n"),
   ];
   return `${sections.join("\n\n")}\n`;
