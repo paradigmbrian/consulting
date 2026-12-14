@@ -5,6 +5,9 @@
  * Change a number here and every page, the JSON-LD and llms.txt follow.
  *
  * Scarcity must stay true: the capacity below is a real limit.
+ *
+ * These are the STARTUP campaign's offers. The small business offers (Lead
+ * Leak Check, Lead Catch Setup, Watch Plan) are in smbOffers.ts.
  */
 import { CALENDLY_URL } from "./site";
 
