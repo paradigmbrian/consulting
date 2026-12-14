@@ -4,15 +4,15 @@ const ResultsStep = ({ provider }: { provider: WorkflowProvider }) => {
   const results = provider.getResults();
   const tally = [
     { num: results.missedCalls, label: "Missed calls" },
-    { num: results.recovered, label: "Recovered" },
-    { num: results.booked, label: "Booked", hl: true },
+    { num: results.textedBack, label: "Texted back" },
+    { num: results.leftDetails, label: "Left their details", hl: true },
   ];
 
   return (
     <div className="mc-step">
       <h3 className="mc-heading">One week, hands-off</h3>
       <p className="mc-sub">
-        Every missed call got an instant text back. Here's what that recovered.
+        Every missed call got an instant text back. Here's the count.
       </p>
 
       <div className="mc-tally">
@@ -27,7 +27,6 @@ const ResultsStep = ({ provider }: { provider: WorkflowProvider }) => {
         ))}
       </div>
 
-      <p className="mc-revenue">{results.revenueRecovered}</p>
       <p className="mc-takeaway">{results.takeaway}</p>
     </div>
   );

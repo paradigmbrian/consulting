@@ -4,7 +4,7 @@ import type {
   AutoText,
   SmsTurn,
   QualifiedLead,
-  Booking,
+  Handoff,
   OwnerAlert,
   ResultsSummary,
   AiStep,
@@ -17,7 +17,7 @@ import {
   autoText,
   conversation,
   qualified,
-  booking,
+  handoff,
   ownerAlert,
   results,
   aiReasoning,
@@ -44,8 +44,8 @@ class ScriptedWorkflowProvider implements WorkflowProvider {
     return qualified;
   }
 
-  getBooking(): Booking {
-    return booking;
+  getHandoff(): Handoff {
+    return handoff;
   }
 
   getOwnerAlert(): OwnerAlert {

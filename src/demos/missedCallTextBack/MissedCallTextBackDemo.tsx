@@ -10,7 +10,7 @@ import { scriptedWorkflowProvider } from "./provider";
 import MissedCallStep from "./steps/MissedCallStep";
 import TextBackStep from "./steps/TextBackStep";
 import ConversationStep from "./steps/ConversationStep";
-import BookStep from "./steps/BookStep";
+import HandoffStep from "./steps/HandoffStep";
 import OwnerAlertStep from "./steps/OwnerAlertStep";
 import ResultsStep from "./steps/ResultsStep";
 import "./missedcall.css";
@@ -25,8 +25,8 @@ function renderStage(stepId: string): ReactNode {
       return <TextBackStep provider={provider} />;
     case "conversation":
       return <ConversationStep provider={provider} />;
-    case "book":
-      return <BookStep provider={provider} />;
+    case "handoff":
+      return <HandoffStep provider={provider} />;
     case "owner-alert":
       return <OwnerAlertStep provider={provider} />;
     case "results":
@@ -44,7 +44,7 @@ const MissedCallTextBackDemo = () => {
         <DemoShell
           eyebrow="Paradigm Shift: Automation Demo"
           title={`Missed-call text-back for ${business.name}`}
-          lede="A click-through of how one missed call becomes a booked job: instant text-back, an AI-qualified SMS thread, and a dispatched tech, all hands-off."
+          lede="A click-through of what happens after one missed call: an instant text back, the caller's details, and an alert so a person can call back."
           backTo={workflowPath("missed-call-text-back")}
           renderStage={renderStage}
         />

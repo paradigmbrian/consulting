@@ -65,22 +65,22 @@ export const workflows: Workflow[] = [
     slug: "missed-call-text-back",
     label: "Missed-Call Text-Back",
     icon: FaCommentDots,
-    cardSummary: "Instant reply so leads don't call a competitor",
+    cardSummary: "Texts the caller back in seconds, then tells you who to call",
     hasDemo: true,
     published: true,
     hero: {
       headline: "A missed call doesn't wait for you to call back",
       subhead:
-        "When your phone rings and nobody picks up, some callers leave a voicemail. Others just dial the next company on the list. This texts them back in seconds, answers their questions, and books the job while you're still up a ladder.",
+        "When your phone rings and nobody picks up, some callers leave a voicemail. Others just dial the next company on the list. This texts them back in seconds, gets what they need and where they are, and puts it on your phone so you can call back while you're still the company they're thinking about.",
     },
     metaDescription:
-      "Miss a call and it texts the caller back in seconds, answers their questions and books the job, so leads stop dialing the next company on the list.",
+      "Miss a call and it texts the caller back in seconds, gets the details and alerts you to call back, so leads stop dialing the next company on the list.",
     demoDescription:
-      "Click through the Missed-Call Text-Back automation on a made-up business: the missed call, the reply and the booking. No signup, nothing to install.",
+      "Click through the Missed-Call Text-Back automation on a made-up business: the missed call, the reply and the owner alert. No signup, nothing to install.",
     stats: [],
     painPoints: [
       "You're on a job, the phone rings, and there's nobody in the office to answer it.",
-      "Voicemails pile up until the evening. By then the caller has booked someone else.",
+      "Voicemails pile up until the evening. By then the caller has hired someone else.",
       "You call back the next morning and hear \"we already went with another company.\"",
       "You have no idea how many calls you missed last week, or what they were worth.",
     ],
@@ -96,38 +96,38 @@ export const workflows: Workflow[] = [
           "The caller gets a real reply while your business is still the one they're thinking about, not a voicemail greeting promising you'll call back.",
       },
       {
-        title: "The conversation qualifies itself",
+        title: "It gets the details",
         description:
-          "An AI-assisted text thread asks what they need, where they are, and how urgent it is, in your voice, using your service area and your pricing rules.",
+          "An AI-assisted text thread asks what they need, where they are, and how urgent it is, in your voice. It does not quote a price and it does not set a time. Those stay with you.",
       },
       {
-        title: "The job gets booked",
+        title: "It hands the lead to a person",
         description:
-          "Qualified leads land on the calendar against your real availability. You get the details, not the back-and-forth.",
+          "The caller is told that a person will call back. The details go to you, or to whoever answers for you, in one message.",
       },
       {
         title: "You get pinged, not pestered",
         description:
-          "A single alert lands with the caller's number, what they wanted, and what got booked. No live back-and-forth to sit through. You see the outcome, and you can step in if you want to.",
+          "A single alert lands with the caller's number, what they wanted, and how urgent it is. No voicemail to play back. You make one call, already knowing the job.",
       },
       {
         title: "You see what it caught",
         description:
-          "Every missed call, reply, and booking is logged, so you can see what the automation recovered instead of guessing.",
+          "Every missed call, every text back and every caller who left details is logged, so you can count what it caught instead of guessing.",
       },
     ],
     faq: [
       {
         q: "Will customers know they're texting a robot?",
-        a: "The thread is written in your voice, and it never pretends to be a person sitting in your office. Most callers just want a fast, accurate answer, and that's what they get. Anything it can't handle cleanly gets handed to you with the whole conversation attached.",
+        a: "The thread is written in your voice, and it never pretends to be a person sitting in your office. Most callers just want to know that someone got the message, and that's what they get. It never quotes a price or promises a time. Every conversation is handed to you in full.",
       },
       {
         q: "Does this replace my answering service?",
         a: "It doesn't have to. Plenty of businesses run both: the text-back catches the callers who'd never leave a voicemail, and the answering service handles the ones who want a person. If you'd rather it replace one, we can scope that.",
       },
       {
-        q: "What if I'd rather call people back myself?",
-        a: "Then it texts them to say you'll call right back, and alerts you with the number and whatever it already knows about the job. The point is that the caller hears from you in seconds, not that a machine has to handle it.",
+        q: "Does it book jobs or quote prices?",
+        a: "No. It texts the caller to say a person will call back, and alerts you with the number and whatever it already knows about the job. Price and time are settled by a person, on the phone. The point is that the caller hears from you in seconds, not that a machine handles the job.",
       },
       {
         q: "Do I need to change my phone system?",
@@ -135,11 +135,11 @@ export const workflows: Workflow[] = [
       },
       {
         q: "How long does it take to build?",
-        a: "This is usually the fastest one to stand up: typically a couple of weeks from the discovery call to live, depending on how much qualification logic you want in the thread.",
+        a: "This is usually the fastest one to stand up: typically two to three weeks from the first call to live.",
       },
     ],
     showcase: {
-      heroSnippet: "booked",
+      heroSnippet: "handoff",
       rows: [
         {
           eyebrow: "The trigger",
@@ -155,9 +155,9 @@ export const workflows: Workflow[] = [
           flip: true,
         },
         {
-          eyebrow: "The conversation",
-          title: "The conversation qualifies itself",
-          body: "An AI-assisted text thread asks what they need, where they are, and how urgent it is, in your voice, using your service area and your pricing rules.",
+          eyebrow: "The details",
+          title: "It gets the details, then stops",
+          body: "An AI-assisted text thread asks what they need, where they are, and how urgent it is, in your voice. It does not quote a price and it does not set a time. Those stay with you.",
           snippet: "conversation",
         },
       ],

@@ -7,10 +7,10 @@ const OwnerAlertStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="mc-step">
-      <h3 className="mc-heading">The owner just gets the good news</h3>
+      <h3 className="mc-heading">The owner gets one alert, with the details</h3>
       <p className="mc-sub">
-        No missed-call panic, no callback scramble. {business.name}'s owner sees
-        one notification: a job already booked.
+        No voicemail to play back, no notes to decode. {business.name}'s owner
+        sees who called, what they need and the number to call.
       </p>
 
       <div className="mc-phone">

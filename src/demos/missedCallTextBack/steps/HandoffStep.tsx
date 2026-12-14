@@ -1,21 +1,21 @@
 import { useState } from "react";
-import { FaCalendarCheck, FaHardHat } from "react-icons/fa";
+import { FaUserCheck, FaPhoneAlt } from "react-icons/fa";
 import type { WorkflowProvider } from "../types";
 import { usePrefersReducedMotion } from "../../shared/usePrefersReducedMotion";
 import AiPanel from "../../shared/AiPanel";
 
-const BookStep = ({ provider }: { provider: WorkflowProvider }) => {
-  const booking = provider.getBooking();
-  const reasoning = provider.getAiReasoning("book");
+const HandoffStep = ({ provider }: { provider: WorkflowProvider }) => {
+  const handoff = provider.getHandoff();
+  const reasoning = provider.getAiReasoning("handoff");
   const reduced = usePrefersReducedMotion();
   const [revealed, setRevealed] = useState(reduced);
 
   return (
     <div className="mc-step">
-      <h3 className="mc-heading">It books the job and dispatches a tech</h3>
+      <h3 className="mc-heading">It hands the lead to a person</h3>
       <p className="mc-sub">
-        The AI offers the next same-day slot, confirms with the caller over
-        text, and puts the job on the board.
+        The automation stops here. It does not quote a price and it does not
+        set a time. It sends the details to the owner, and a person calls back.
       </p>
 
       <AiPanel
@@ -26,28 +26,22 @@ const BookStep = ({ provider }: { provider: WorkflowProvider }) => {
 
       <div className={"mc-reveal" + (revealed ? " is-shown" : "")}>
         <div className="mc-booking">
-          <FaCalendarCheck className="mc-booking-icon" />
+          <FaUserCheck className="mc-booking-icon" />
           <div>
-            <p className="mc-booking-title">Booked: {booking.service}</p>
-            <p className="mc-booking-meta">
-              {booking.when} · {booking.value}
-            </p>
+            <p className="mc-booking-title">Sent to the owner</p>
+            <p className="mc-booking-meta">{handoff.summary}</p>
+            <p className="mc-booking-meta">{handoff.sentTo}</p>
             <p className="mc-booking-tech">
-              <FaHardHat className="mc-booking-tech-icon" />
-              Dispatched to {booking.tech}
+              <FaPhoneAlt className="mc-booking-tech-icon" />
+              Called back in {handoff.callbackWithin}
             </p>
           </div>
         </div>
 
-        <div className="mc-bubble mc-bubble-business mc-confirm">
-          <p className="mc-bubble-body">
-            You're all set for {booking.when}. {booking.tech} will text when
-            he's on the way. Thanks for reaching out!
-          </p>
-        </div>
+        <p className="mc-note">{handoff.note}</p>
       </div>
     </div>
   );
 };
 
-export default BookStep;
+export default HandoffStep;

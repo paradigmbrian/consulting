@@ -28,14 +28,14 @@ export interface QualifiedLead {
   problem: string;
   urgency: string;
   address: string;
-  homeowner: boolean;
+  callbackNumber: string;
 }
 
-export interface Booking {
-  service: string;
-  when: string;
-  tech: string;
-  value: string;
+export interface Handoff {
+  summary: string;
+  sentTo: string;
+  callbackWithin: string;
+  note: string;
 }
 
 export interface OwnerAlert {
@@ -45,13 +45,12 @@ export interface OwnerAlert {
 
 export interface ResultsSummary {
   missedCalls: number;
-  recovered: number;
-  booked: number;
-  revenueRecovered: string;
+  textedBack: number;
+  leftDetails: number;
   takeaway: string;
 }
 
-export type AiStep = "conversation" | "book";
+export type AiStep = "conversation" | "handoff";
 
 export interface AiReasoning {
   step: AiStep;
@@ -65,7 +64,7 @@ export interface WorkflowProvider {
   getAutoText(): AutoText;
   getConversation(): SmsTurn[];
   getQualified(): QualifiedLead;
-  getBooking(): Booking;
+  getHandoff(): Handoff;
   getOwnerAlert(): OwnerAlert;
   getResults(): ResultsSummary;
   getAiReasoning(step: AiStep): AiReasoning;

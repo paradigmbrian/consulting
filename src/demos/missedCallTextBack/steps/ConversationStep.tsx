@@ -15,17 +15,17 @@ const ConversationStep = ({ provider }: { provider: WorkflowProvider }) => {
     { label: "Problem", value: qualified.problem },
     { label: "Urgency", value: qualified.urgency },
     { label: "Address", value: qualified.address },
-    { label: "Homeowner", value: qualified.homeowner ? "Yes" : "No" },
+    { label: "Call back on", value: qualified.callbackNumber },
   ];
 
   return (
     <div className="mc-step">
       <h3 className="mc-heading">
-        The automation qualifies the lead, in plain text
+        It gets the details, in plain text
       </h3>
       <p className="mc-sub">
-        The AI handles the back-and-forth over SMS, pulling out exactly what the
-        shop needs to book the job.
+        The AI asks for what a person needs to call back: the problem, the
+        address and the best number. It quotes no price and sets no time.
       </p>
 
       <AiPanel

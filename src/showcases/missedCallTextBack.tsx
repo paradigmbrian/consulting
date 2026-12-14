@@ -5,8 +5,8 @@ import {
   FaCheck,
   FaSms,
   FaCheckCircle,
-  FaCalendarCheck,
-  FaHardHat,
+  FaUserCheck,
+  FaPhoneAlt,
 } from "react-icons/fa";
 import "../demos/missedCallTextBack/missedcall.css";
 
@@ -42,8 +42,8 @@ const TextBack = () => (
     <div className="mc-outbox">
       <div className="mc-bubble mc-bubble-business">
         <p className="mc-bubble-body">
-          Hi, this is Summit Air &amp; Plumbing. Sorry we missed your call!
-          What can we help with?
+          Hi, this is Summit Air &amp; Plumbing. Sorry we missed your call.
+          Text us what you need and a person will call you back.
         </p>
       </div>
       <ol className="mc-stages">
@@ -85,8 +85,8 @@ const Conversation = () => (
       <div className="mc-turn mc-turn-business">
         <div className="mc-bubble mc-bubble-business">
           <p className="mc-bubble-body">
-            Got it. I can get a tech out this afternoon for an AC diagnostic.
-            Want me to lock in the next slot?
+            Got it. I&apos;ve marked this urgent and sent it to the owner. A
+            person from Summit will call you back shortly.
           </p>
         </div>
         <span className="mc-turn-time">2:16 PM</span>
@@ -111,33 +111,31 @@ const Conversation = () => (
       </div>
       <div className="mc-fact">
         <FaCheckCircle className="mc-fact-icon" />
-        <span className="mc-fact-label">Homeowner:</span>
-        <span className="mc-fact-value">Yes</span>
+        <span className="mc-fact-label">Call back on:</span>
+        <span className="mc-fact-value">The number they called from</span>
       </div>
     </div>
   </div>
 );
 
-const Booked = () => (
+const Handoff = () => (
   <div>
     <div className="mc-booking">
-      <FaCalendarCheck className="mc-booking-icon" />
+      <FaUserCheck className="mc-booking-icon" />
       <div>
-        <p className="mc-booking-title">Booked: AC diagnostic</p>
-        <p className="mc-booking-meta">
-          Today 4:30 PM · $189 diagnostic (repair likely to follow)
-        </p>
+        <p className="mc-booking-title">Sent to the owner</p>
+        <p className="mc-booking-meta">AC not cooling, 84°F indoors, wants someone today</p>
+        <p className="mc-booking-meta">412 Marigold Ln · (•••) •••-3162</p>
         <p className="mc-booking-tech">
-          <FaHardHat className="mc-booking-tech-icon" />
-          Dispatched to Diego R.
+          <FaPhoneAlt className="mc-booking-tech-icon" />
+          Called back in 11 minutes
         </p>
       </div>
     </div>
 
     <div className="mc-bubble mc-bubble-business mc-confirm">
       <p className="mc-bubble-body">
-        You're all set for Today 4:30 PM. Diego R. will text when he's on the
-        way. Thanks for reaching out!
+        Got it. A person from Summit will call you back shortly.
       </p>
     </div>
   </div>
@@ -147,7 +145,7 @@ const snippets: Record<string, JSX.Element> = {
   missedcall: <MissedCall />,
   textback: <TextBack />,
   conversation: <Conversation />,
-  booked: <Booked />,
+  handoff: <Handoff />,
 };
 
 const MissedCallTextBackShowcase = ({ snippet }: { snippet: string }) =>

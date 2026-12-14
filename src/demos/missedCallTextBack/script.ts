@@ -4,7 +4,7 @@ import type {
   AutoText,
   SmsTurn,
   QualifiedLead,
-  Booking,
+  Handoff,
   OwnerAlert,
   ResultsSummary,
   AiStep,
@@ -25,8 +25,11 @@ export const missedCall: MissedCall = {
   ringNote: "2 rings → voicemail",
 };
 
+// Capture only (Brian, 14 Dec 2026): the text-back takes the caller's details
+// and hands them to a person. It never quotes a price or sets a time, and the
+// results claim no revenue. script.test.ts pins this.
 export const autoText: AutoText = {
-  body: "Hi, this is Summit Air & Plumbing. Sorry we missed your call! What can we help with?",
+  body: "Hi, this is Summit Air & Plumbing. Sorry we missed your call. Text us what you need and a person will call you back.",
   responseSeconds: 14,
 };
 
@@ -40,25 +43,25 @@ export const conversation: SmsTurn[] = [
   {
     id: "t2",
     from: "business",
-    body: "Sorry to hear that. We can help. What's the service address, and are you the homeowner?",
+    body: "Sorry to hear that. What's the service address, and is this the best number to call you back on?",
     timeLabel: "2:15 PM",
   },
   {
     id: "t3",
     from: "caller",
-    body: "Yes, homeowner. 412 Marigold Ln. It's an emergency, it's brutal in here.",
+    body: "412 Marigold Ln. Yes, this number. It's an emergency, it's brutal in here.",
     timeLabel: "2:16 PM",
   },
   {
     id: "t4",
     from: "business",
-    body: "Got it. I can get a tech out this afternoon for an AC diagnostic. Want me to lock in the next slot?",
+    body: "Got it. I've marked this urgent and sent it to the owner. A person from Summit will call you back shortly. I can't quote a price or set a time by text.",
     timeLabel: "2:16 PM",
   },
   {
     id: "t5",
     from: "caller",
-    body: "Yes please, ASAP.",
+    body: "Thanks, I'll keep my phone on me.",
     timeLabel: "2:17 PM",
   },
 ];
@@ -67,56 +70,55 @@ export const qualified: QualifiedLead = {
   problem: "AC not cooling (84°F indoors)",
   urgency: "Same-day / emergency",
   address: "412 Marigold Ln",
-  homeowner: true,
+  callbackNumber: "The number they called from",
 };
 
-export const booking: Booking = {
-  service: "AC diagnostic",
-  when: "Today 4:30 PM",
-  tech: "Diego R.",
-  value: "$189 diagnostic (repair likely to follow)",
+export const handoff: Handoff = {
+  summary: "AC not cooling, 84°F indoors, wants someone today",
+  sentTo: "The owner's phone and the office inbox",
+  callbackWithin: "11 minutes",
+  note: "The owner called back from the truck. Price and time were settled by a person, on the phone.",
 };
 
 export const ownerAlert: OwnerAlert = {
-  title: "New job booked",
+  title: "Call back: Marcus Bell",
   lines: [
-    "AC diagnostic: Marcus Bell",
-    "Today 4:30 PM · Diego R.",
-    "$189 diagnostic, repair likely",
-    "Captured from a missed call. You did nothing.",
+    "Urgent: AC not cooling, 84°F indoors",
+    "412 Marigold Ln",
+    "Call (•••) •••-3162",
+    "Texted back 14 seconds after the missed call",
   ],
 };
 
 export const results: ResultsSummary = {
   missedCalls: 18,
-  recovered: 14,
-  booked: 9,
-  revenueRecovered: "$4,300+ in jobs recovered this week",
+  textedBack: 18,
+  leftDetails: 13,
   takeaway:
-    "9 booked jobs off calls that would have gone to voicemail, and to the next shop on Google. All from an instant text nobody had to send.",
+    "18 missed calls, 18 texts back, and 13 callers who left their details. Each one reached the owner's phone the same minute, so a person could call back before the caller tried the next shop on Google.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
   conversation: {
     step: "conversation",
-    title: "AI: working the conversation",
+    title: "AI: getting the details",
     lines: [
       "Reading the caller's first text: 'AC quit, house is 84.'",
       "Flagging this as a same-day emergency, not a routine request.",
-      "Asking for the two things needed to book: address and homeowner.",
-      "Confirming 412 Marigold Ln, homeowner verified.",
-      "Ready to offer the next available same-day slot.",
+      "Asking for the two things a person needs to call back: the address and the best number.",
+      "Confirming 412 Marigold Ln and the callback number.",
+      "Not quoting a price. Not offering a time. That's the owner's call.",
     ],
   },
-  book: {
-    step: "book",
-    title: "AI: booking & dispatch",
+  handoff: {
+    step: "handoff",
+    title: "AI: handing it to a person",
     lines: [
-      "Checking today's schedule for an open emergency slot.",
-      "Next opening: 4:30 PM, within the same-day window.",
-      "Matching the nearest available tech: Diego R.",
-      "Confirming the time with the caller over text.",
-      "Writing the job to the board and dispatching Diego.",
+      "Writing a short summary of what the caller needs.",
+      "Marking it urgent, so it goes to the top.",
+      "Sending it to the owner's phone and the office inbox.",
+      "Telling the caller that a person will call back.",
+      "Done. The rest is a phone call between two people.",
     ],
   },
 };
