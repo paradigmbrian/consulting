@@ -1,9 +1,6 @@
-import Link from "next/link";
 import { HiLightBulb } from "react-icons/hi";
-import { campaignAnchor } from "../../data/campaign";
 import { PROFILE_LINKS, SITE_SHORT_NAME } from "../../data/site";
 import { about } from "../../data/smbHome";
-import { CASE_STUDY_ID } from "../startup/CaseStudy";
 import "../startup/startup.css";
 import "./smb.css";
 
@@ -41,9 +38,6 @@ const SmbAbout = () => (
           <div className="smb-proof">
             <h3>{about.proofTitle}</h3>
             <p>{about.proof}</p>
-            <Link href={campaignAnchor("startup", CASE_STUDY_ID)} className="su-text-link">
-              {about.proofLinkLabel} →
-            </Link>
           </div>
         </div>
       </div>

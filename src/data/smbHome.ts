@@ -27,7 +27,7 @@ export const pains: string[] = [
 
 export const wontDo: string[] = [
   "No AI calling your customers out of the blue.",
-  "No AI quoting prices or booking jobs.",
+  "On calls and texts, the AI never quotes a price or books a job. You or your office do.",
   "No taking card numbers by phone.",
   "No accounts in our name that you can't get back.",
 ];
@@ -37,10 +37,13 @@ export const about = {
   paragraph:
     "I'm Brian. I've spent 10 years building software at startups, and these days a lot of it is AI that has to work in production, not just in a demo. What I've learned is that the build is the easy part. The hard part is knowing it still works next month, what it's costing you, and what it said to your customers. That's what I set up for small businesses: something simple on the tools you already use, tested before it goes live, watched after, and always in your name. I work remotely, mostly by video and email, so you're not waiting on a site visit.",
   proofTitle: "Engineering proof",
-  /** The figure is the case study's (startup/CaseStudy.tsx): never change it here alone. */
+  /**
+   * Brian's wording, 14 Dec 2026. No link: contractors are not sent to the
+   * startup case study. The figure is the case study's (startup/CaseStudy.tsx):
+   * never change it here alone.
+   */
   proof:
-    "On a recent AI build, tracking every call found one change that cut cost per question by 76%.",
-  proofLinkLabel: "Read the case study",
+    "I track every call an AI makes. On one build, that found a change that cut cost per question by 76%.",
 };
 
 /** Rendered on the home page and emitted as FAQPage JSON-LD. Offer pages show a subset. */

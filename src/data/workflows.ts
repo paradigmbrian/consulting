@@ -71,7 +71,7 @@ export const workflows: Workflow[] = [
     hero: {
       headline: "A missed call doesn't wait for you to call back",
       subhead:
-        "When your phone rings and nobody picks up, some callers leave a voicemail. Others just dial the next company on the list. This texts them back in seconds, gets what they need and where they are, and puts it on your phone so you can call back while you're still the company they're thinking about.",
+        "When you miss a call, the caller gets a text right away. It asks what they need and where, then tells them you'll call back. You get the details on your phone.",
     },
     metaDescription:
       "Miss a call and it texts the caller back in seconds, gets the details and alerts you to call back, so leads stop dialing the next company on the list.",
@@ -180,23 +180,7 @@ export const workflows: Workflow[] = [
       "Asks every customer how the job went, sends every one of them your Google review link, and alerts you the same day when a reply is unhappy.",
     demoDescription:
       "Click through the Review Generation automation on a made-up business: the ask, the review link every customer gets, and the owner alert. No signup.",
-    stats: [
-      {
-        value: "97%",
-        label: "of US consumers read online reviews for local businesses",
-        source: "BrightLocal, 2026",
-        sourceUrl:
-          "https://www.brightlocal.com/research/local-consumer-review-survey/",
-      },
-      {
-        value: "74%",
-        label:
-          "of US consumers look for reviews written in the last three months",
-        source: "BrightLocal, 2026",
-        sourceUrl:
-          "https://www.brightlocal.com/research/local-consumer-review-survey/",
-      },
-    ],
+    stats: [],
     painPoints: [
       "You know the job went well. The customer said so at the door, and the review never appeared.",
       "You mean to ask while you're standing there, and you've forgotten by the time you're back in the van.",
@@ -222,7 +206,7 @@ export const workflows: Workflow[] = [
       {
         title: "Every customer gets the review link",
         description:
-          "Whatever they said, the next text carries a link straight to your Google review box. Nobody is filtered out and nobody is steered away. If the reply was a pleased one, the text also offers a draft built from what they just told you, in their own words. It's theirs to edit, replace, or ignore.",
+          "Whatever they said, the next text carries a link straight to your Google review box. Nobody is filtered out and nobody is steered away.",
       },
       {
         title: "An unhappy reply also reaches you",
@@ -242,7 +226,7 @@ export const workflows: Workflow[] = [
       },
       {
         q: "Are you writing fake reviews for me?",
-        a: "No. The draft is assembled from what the customer actually told you, in their own words, and it lands in their hands before anything is posted. They can edit it, bin it and write their own, or write nothing at all. If they didn't say it, it doesn't go in the draft.",
+        a: "No. Nothing is written for the customer. They get a link to your Google page and write their own words, or nothing at all.",
       },
       {
         q: "Won't my customers find being asked annoying?",
@@ -276,7 +260,7 @@ export const workflows: Workflow[] = [
         {
           eyebrow: "The routing",
           title: "Everyone gets the link. You hear about the unhappy ones",
-          body: "An AI step reads what they actually wrote. Every customer gets a one-tap review link. A pleased customer also gets a draft in their own words, and an unhappy reply also alerts you, while there's still time to make it right.",
+          body: "An AI step reads what they actually wrote. Every customer gets the same one-tap review link. An unhappy reply also alerts you, while there's still time to make it right.",
           snippet: "route",
         },
       ],
@@ -284,7 +268,7 @@ export const workflows: Workflow[] = [
   },
   {
     slug: "win-back-campaigns",
-    label: "Win-Back Campaigns",
+    label: "Bring back past customers",
     icon: FaUndo,
     cardSummary: "Re-engage past customers automatically",
     hasDemo: true,
@@ -505,7 +489,7 @@ export const workflows: Workflow[] = [
   },
   {
     slug: "new-customer-onboarding",
-    label: "New-Customer Onboarding",
+    label: "New customer welcome",
     icon: FaUserPlus,
     cardSummary: "Welcome, docs, and scheduling handled",
     hasDemo: true,
@@ -709,7 +693,7 @@ export const workflows: Workflow[] = [
   },
   {
     slug: "tool-sync",
-    label: "Tool-to-Tool Sync",
+    label: "Stop typing jobs in twice",
     icon: FaSyncAlt,
     cardSummary: "Stop retyping the same data twice",
     hasDemo: true,

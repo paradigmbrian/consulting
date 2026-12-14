@@ -9,7 +9,8 @@ import "./Footer.css";
 
 /** The footer of one campaign. The route group's layout says which (data/campaign.ts). */
 const Footer = ({ campaign }: { campaign: Campaign }) => {
-  const { footerTagline, callUrl, callLabel, otherCampaignLink } = campaigns[campaign];
+  const { footerTagline, callUrl, callLabel, otherCampaignLink, showOtherCampaignLink } =
+    campaigns[campaign];
   const showBlog = campaign === "startup" && publishedPosts().length > 0;
   return (
     <footer className="footer">
@@ -44,9 +45,11 @@ const Footer = ({ campaign }: { campaign: Campaign }) => {
             <Link href={TERMS_PATH}>{TERMS_TITLE}</Link>
             <Link href={PRIVACY_PATH}>{PRIVACY_TITLE}</Link>
             {/* The way to the other campaign's home: small, last. */}
-            <Link href={otherCampaignLink.href} className="footer-other">
-              {otherCampaignLink.label}
-            </Link>
+            {showOtherCampaignLink && (
+              <Link href={otherCampaignLink.href} className="footer-other">
+                {otherCampaignLink.label}
+              </Link>
+            )}
           </nav>
         </div>
       </div>

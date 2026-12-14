@@ -40,8 +40,13 @@ describe("header nav", () => {
       "/lead-leak-check",
       "/lead-catch-setup",
       "/watch-plan",
-      "/small-business#demos",
+      "/#demos",
       "/#about",
+    ]);
+    // While the other campaign is active, the links go to the campaign's own route.
+    expect(navFor("smb", "startup").map((n) => n.href).slice(3)).toEqual([
+      "/small-business#demos",
+      "/small-business#about",
     ]);
   });
 
@@ -91,6 +96,7 @@ describe("campaign config", () => {
 
   it("links each campaign to the other", () => {
     expect(campaigns.smb.otherCampaignLink).toEqual({ label: "For startups", href: "/startups" });
+    expect(campaigns.smb.showOtherCampaignLink).toBe(true);
     expect(campaigns.startup.otherCampaignLink).toEqual({
       label: "For small businesses",
       href: "/small-business",
@@ -110,7 +116,7 @@ describe("footer links", () => {
       { label: "Lead Leak Check", href: "/lead-leak-check" },
       { label: "Lead Catch Setup", href: "/lead-catch-setup" },
       { label: "Watch Plan", href: "/watch-plan" },
-      { label: "Demos", href: "/small-business#demos" },
+      { label: "Demos", href: "/#demos" },
       { label: "About", href: "/#about" },
     ]);
   });

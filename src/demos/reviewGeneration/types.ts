@@ -38,7 +38,7 @@ export interface Routing {
 export interface GoogleReview {
   clientName: string;
   stars: number;
-  suggestedBody: string;
+  body: string;
 }
 
 export interface PrivateCatch {
@@ -57,7 +57,7 @@ export interface ResultsSummary {
   takeaway: string;
 }
 
-export type AiStep = "route" | "draft";
+export type AiStep = "route";
 
 export interface AiReasoning {
   step: AiStep;
@@ -72,6 +72,7 @@ export interface WorkflowProvider {
   getReply(kind: ReplyKind): ClientReply;
   getRouting(kind: ReplyKind): Routing;
   getGoogleReview(): GoogleReview;
+  getReviewLinkText(): string;
   getPrivateCatch(): PrivateCatch;
   getResults(): ResultsSummary;
   getAiReasoning(step: AiStep): AiReasoning;

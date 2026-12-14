@@ -29,4 +29,15 @@ describe("the review demo does not gate reviews", () => {
       /NOT asked|kept off google|don't ask for a public review|only genuinely delighted|1-star|5-star|caught|privately|instead of becoming public/i,
     );
   });
+
+  it("writes nothing for the customer: no draft review (Brian, 14 Dec 2026)", () => {
+    expect(JSON.stringify(script)).not.toMatch(/draft/i);
+    expect(script.aiReasoning).not.toHaveProperty("draft");
+    expect(script.reviewLinkText).toContain("If you have a minute");
+    expect(steps.find((s) => s.id === "google")?.isAi).toBeFalsy();
+  });
+
+  it("is a trade business", () => {
+    expect(script.business.name).toBe("Summit Air & Plumbing");
+  });
 });

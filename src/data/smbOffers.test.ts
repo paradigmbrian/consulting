@@ -23,9 +23,9 @@ describe("small business offers", () => {
   });
 
   it("carries the three Stripe links", () => {
-    expect(leakCheck.checkoutUrl).toBe("https://buy.stripe.com/28EcN46bRb0615365zbsc09");
+    expect(leakCheck.checkoutUrl).toBe("https://buy.stripe.com/3cI5kCbwb1pwcNLdy1bsc0c");
     expect(catchSetup.checkoutUrl).toBe("https://buy.stripe.com/fZueVcdEj8RY9Bz3Xrbsc0a");
-    expect(watchPlan.checkoutUrl).toBe("https://buy.stripe.com/8x26oG7fV3xE7tr65zbsc0b");
+    expect(watchPlan.checkoutUrl).toBe("https://buy.stripe.com/dRm14m43J7NUaFD9hLbsc0d");
   });
 
   it("has every bullet of the handoff", () => {

@@ -5,7 +5,7 @@ import { demoRoutes } from "./routes";
 // The small business campaign (handoff of 14 Dec 2026). Prices, Stripe links,
 // the call link and the copy rules are Brian's; the tests pin them.
 const LEAD_CALL = "https://calendly.com/brian-paradigmshiftdev/free-20-minute-lead-call";
-const CHECK_PAY = "https://buy.stripe.com/28EcN46bRb0615365zbsc09";
+const CHECK_PAY = "https://buy.stripe.com/3cI5kCbwb1pwcNLdy1bsc0c";
 const HOMES = ["/", "/small-business"];
 const OFFER_PAGES = ["/lead-leak-check", "/lead-catch-setup", "/watch-plan"];
 const DEMOS = ["Missed-Call Text-Back", "Review Generation"];

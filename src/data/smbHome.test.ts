@@ -20,7 +20,7 @@ describe("small business home copy", () => {
     expect(pains).toHaveLength(4);
     expect(wontDo).toEqual([
       "No AI calling your customers out of the blue.",
-      "No AI quoting prices or booking jobs.",
+      "On calls and texts, the AI never quotes a price or books a job. You or your office do.",
       "No taking card numbers by phone.",
       "No accounts in our name that you can't get back.",
     ]);
@@ -56,5 +56,9 @@ describe("small business home copy", () => {
     expect(about.paragraph).toContain("10 years building software at startups");
     expect(about.paragraph.replace("at startups", "")).not.toMatch(STARTUP_WORDS);
     expect(about.proof).not.toMatch(STARTUP_WORDS);
+    expect(about.proof).toBe(
+      "I track every call an AI makes. On one build, that found a change that cut cost per question by 76%.",
+    );
+    expect(about).not.toHaveProperty("proofLinkLabel");
   });
 });

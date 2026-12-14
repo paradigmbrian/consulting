@@ -13,7 +13,7 @@ import type {
 } from "./types";
 
 export const business: Business = {
-  name: "Tall Pine Heating & Air",
+  name: "Summit Air & Plumbing",
   category: "HVAC repair and install",
   ratingContext: "4.6★ on Google, and new calls track that rating",
 };
@@ -26,7 +26,7 @@ export const appointment: Appointment = {
 };
 
 export const request: ReviewRequest = {
-  body: "Hi Jenna, this is Tall Pine Heating & Air. Luis finished your AC repair today. How did it go?",
+  body: "Hi Jenna, this is Summit Air & Plumbing. Luis finished your AC repair today. How did it go?",
   delayLabel: "~2 hours later",
 };
 
@@ -53,7 +53,7 @@ export const routing: Record<ReplyKind, Routing> = {
   happy: {
     kind: "happy",
     sentiment: "positive",
-    decision: "Reply received. Send her the Google review link, with a draft in her own words.",
+    decision: "Reply received. Send her the Google review link.",
     destination: "Google review link (one tap)",
   },
   unhappy: {
@@ -67,9 +67,13 @@ export const routing: Record<ReplyKind, Routing> = {
 export const googleReview: GoogleReview = {
   clientName: "Jenna Alvarez",
   stars: 5,
-  suggestedBody:
-    "Tall Pine fixed our AC the same day. Luis was on time, found the bad part fast and the house was cool again in an hour. Clear about the work and tidy. Would call them again.",
+  body:
+    "Summit fixed our AC the same day. Luis was on time, found the bad part fast and the house was cool again in an hour. Clear about the work and tidy. Would call them again.",
 };
+
+/** The same text goes to every customer who replies, whatever they said. */
+export const reviewLinkText =
+  "Thanks for telling us. If you have a minute, a Google review helps a small shop a lot: g.page/r/summit-air";
 
 export const privateCatch: PrivateCatch = {
   clientName: "Rachel K.",
@@ -101,18 +105,8 @@ export const aiReasoning: Record<AiStep, AiReasoning> = {
       "Reading Jenna's reply for tone and specifics.",
       "Sentiment: clearly positive. 'Great', 'on time', names her tech.",
       "Rule: every customer who replies gets the Google review link.",
-      "Sending Jenna the one-tap link, with a draft in her own words.",
+      "Sending Jenna the one-tap link. She writes her own words, or nothing.",
       "(A lukewarm or negative reply gets the same link, and also alerts the owner.)",
-    ],
-  },
-  draft: {
-    step: "draft",
-    title: "AI: drafting the review",
-    lines: [
-      "Writing a short review in Jenna's own voice, not a template.",
-      "Working in the specifics she mentioned: on time, the bad part, cool in an hour.",
-      "Keeping it honest and natural, no exaggeration.",
-      "Attaching a one-tap link so posting takes five seconds.",
     ],
   },
 };

@@ -19,6 +19,7 @@ import {
   replies,
   routing,
   googleReview,
+  reviewLinkText,
   privateCatch,
   results,
   aiReasoning,
@@ -47,6 +48,10 @@ class ScriptedWorkflowProvider implements WorkflowProvider {
 
   getGoogleReview(): GoogleReview {
     return googleReview;
+  }
+
+  getReviewLinkText(): string {
+    return reviewLinkText;
   }
 
   getPrivateCatch(): PrivateCatch {

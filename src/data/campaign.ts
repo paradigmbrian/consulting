@@ -72,6 +72,8 @@ export interface CampaignConfig {
   ogHomeTitle: string;
   /** The small footer link to the other campaign's home. */
   otherCampaignLink: NavItem;
+  /** Set to false to hide that footer link. The other home stays live either way. */
+  showOtherCampaignLink: boolean;
 }
 
 export const campaigns: Record<Campaign, CampaignConfig> = {
@@ -102,6 +104,7 @@ export const campaigns: Record<Campaign, CampaignConfig> = {
       "We count the calls and leads your business misses, set up a fix on the tools you already use, and watch it so it doesn't quietly break. For Texas contractors.",
     ogHomeTitle: "Catch the calls and leads you miss while you're on a job",
     otherCampaignLink: { label: "For startups", href: STARTUPS_PATH },
+    showOtherCampaignLink: true,
   },
   startup: {
     key: "startup",
@@ -118,6 +121,7 @@ export const campaigns: Record<Campaign, CampaignConfig> = {
     homeDescription: HOME_DESCRIPTION,
     ogHomeTitle: "AI strategy for startups, from an engineer who ships it",
     otherCampaignLink: { label: "For small businesses", href: SMALL_BUSINESS_PATH },
+    showOtherCampaignLink: true,
   },
 };
 
@@ -142,9 +146,20 @@ export const campaignAnchor = (
   return `${home}#${id}`;
 };
 
+/**
+ * A link into a campaign's home (`/small-business#demos`) points at "/" while
+ * that campaign is active, so the reader stays on the indexed page.
+ */
+const onHome = (campaign: Campaign, active: Campaign) => (item: NavItem): NavItem => {
+  const own = `${campaigns[campaign].homePath}#`;
+  return item.href.startsWith(own)
+    ? { ...item, href: campaignAnchor(campaign, item.href.slice(own.length), active) }
+    : item;
+};
+
 /** The header links of a campaign, in order, ending with About. */
 export const navFor = (campaign: Campaign, active: Campaign = activeCampaign): NavItem[] => [
-  ...campaigns[campaign].nav,
+  ...campaigns[campaign].nav.map(onHome(campaign, active)),
   { label: "About", href: campaignAnchor(campaign, "about", active) },
 ];
 
@@ -156,7 +171,7 @@ export const navFor = (campaign: Campaign, active: Campaign = activeCampaign): N
 export const footerLinksFor = (campaign: Campaign, active: Campaign = activeCampaign): NavItem[] => {
   const { footerNav, scorecardPath, scorecardLabel } = campaigns[campaign];
   return [
-    ...footerNav,
+    ...footerNav.map(onHome(campaign, active)),
     { label: "About", href: campaignAnchor(campaign, "about", active) },
     ...(scorecardPath && scorecardLabel ? [{ label: scorecardLabel, href: scorecardPath }] : []),
   ];
