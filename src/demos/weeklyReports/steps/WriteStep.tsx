@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaCheck, FaExclamationTriangle, FaBolt } from "react-icons/fa";
+import { FaCheck, FaExclamationTriangle, FaThumbtack } from "react-icons/fa";
 import type { WorkflowProvider } from "../types";
 import { usePrefersReducedMotion } from "../../shared/usePrefersReducedMotion";
 import AiPanel from "../../shared/AiPanel";
@@ -12,11 +12,11 @@ const WriteStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="wr-step">
-      <h3 className="wr-heading">It writes the report: a 30-second read</h3>
+      <h3 className="wr-heading">It writes the report: a one-minute read</h3>
       <p className="wr-sub">
-        Not a dashboard. A plain-English digest that reads like a sharp ops
-        manager wrote it: the headline, the wins, the one thing to watch, and a
-        single action to take.
+        Not a dashboard. A short email in plain words: the calls, the jobs,
+        the invoices, and two things to look at. It reports the numbers. It
+        does not give advice on money.
       </p>
 
       <AiPanel
@@ -44,15 +44,15 @@ const WriteStep = ({ provider }: { provider: WorkflowProvider }) => {
               aria-hidden="true"
             />
             <div>
-              <p className="wr-watchout-label">One thing to watch</p>
+              <p className="wr-watchout-label">Two things to look at</p>
               <p className="wr-watchout-text">{digest.watchOut}</p>
             </div>
           </div>
 
           <div className="wr-action-row">
-            <FaBolt className="wr-action-icon" aria-hidden="true" />
+            <FaThumbtack className="wr-action-icon" aria-hidden="true" />
             <div>
-              <p className="wr-action-label">Recommended action</p>
+              <p className="wr-action-label">Next step</p>
               <p className="wr-action-text">
                 {digest.recommendedAction.summary}
               </p>

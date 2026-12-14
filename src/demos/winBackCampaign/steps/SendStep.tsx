@@ -15,8 +15,8 @@ function statusRank(s: SendStatus): number {
 }
 
 const SendStep = ({ provider }: { provider: WorkflowProvider }) => {
-  const patientId = provider.getFeaturedPatientId();
-  const message = provider.getMessage(patientId);
+  const customerId = provider.getFeaturedCustomerId();
+  const message = provider.getMessage(customerId);
   const results = provider.getResults();
   const { status, start } = useSendLifecycle();
   const started = useRef(false);
@@ -36,10 +36,11 @@ const SendStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="wb-step">
-      <h3 className="wb-heading">Send the campaign</h3>
+      <h3 className="wb-heading">The owner approves. The messages go out</h3>
       <p className="wb-sub">
-        {results.contacted.toLocaleString()} messages go out. Here's the
-        featured patient's message moving through the lifecycle.
+        The owner approved this message. {results.contacted.toLocaleString()}{" "}
+        customers get it over a few days, so the replies do not all reach the
+        office at once. Here is one of them on its way.
       </p>
 
       <div className="wb-outbox">
@@ -66,8 +67,8 @@ const SendStep = ({ provider }: { provider: WorkflowProvider }) => {
 
         {status === "opened" && (
           <p className="wb-done-note">
-            Opened. When a lapsed patient engages, that's your booking signal.
-            Continue to see what comes back.
+            Opened. If the customer replies, the reply goes to the office and
+            a person books the visit. Continue to see what comes back.
           </p>
         )}
       </div>

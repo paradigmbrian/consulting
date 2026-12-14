@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { FaPaperPlane, FaCheck, FaEnvelopeOpenText } from "react-icons/fa";
+import { FaEnvelope, FaCheck, FaEnvelopeOpenText } from "react-icons/fa";
 import type { WorkflowProvider } from "../types";
 import {
   useSendLifecycle,
@@ -27,17 +27,17 @@ const DeliverStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   const rank = statusRank(status);
   const lifecycle = [
-    { id: "sending", label: "Sending", icon: <FaPaperPlane /> },
+    { id: "sending", label: "Sending", icon: <FaEnvelope /> },
     { id: "delivered", label: "Delivered", icon: <FaCheck /> },
     { id: "opened", label: "Read", icon: <FaEnvelopeOpenText /> },
   ];
 
   return (
     <div className="wr-step">
-      <h3 className="wr-heading">It lands Sunday evening, and gets read</h3>
+      <h3 className="wr-heading">It is in the owner's inbox on Monday morning</h3>
       <p className="wr-sub">
-        The digest goes out as a text and email to {delivery.recipientName}. No
-        login, no dashboard, just the week, in about 30 seconds.
+        The report goes by email to {delivery.recipientName}, the owner, and to
+        nobody else. No login. No dashboard. Just last week, in about a minute.
       </p>
 
       <div className="wr-deliver">
@@ -66,7 +66,7 @@ const DeliverStep = ({ provider }: { provider: WorkflowProvider }) => {
 
         {status === "opened" && (
           <p className="wr-deliver-note">
-            Read in 32 seconds. The owner knows the week without chasing it.
+            Read before the first job. The owner knows last week's numbers.
           </p>
         )}
       </div>

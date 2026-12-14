@@ -1,4 +1,4 @@
-import { FaCheck, FaExclamationTriangle, FaBolt, FaCheckCircle } from "react-icons/fa";
+import { FaCheck, FaExclamationTriangle, FaThumbtack, FaCheckCircle } from "react-icons/fa";
 import "../demos/weeklyReports/reports.css";
 
 import type { JSX } from "react";
@@ -13,24 +13,24 @@ import type { JSX } from "react";
 const RawData = () => (
   <div className="wr-rawgrid">
     <div className="wr-chip">
-      <span className="wr-chip-source">Jobs</span>
-      <span className="wr-chip-value">38</span>
-      <span className="wr-chip-label">Jobs completed</span>
-    </div>
-    <div className="wr-chip">
-      <span className="wr-chip-source">Revenue</span>
-      <span className="wr-chip-value">$14,200</span>
-      <span className="wr-chip-label">Revenue booked</span>
-    </div>
-    <div className="wr-chip">
-      <span className="wr-chip-source">Leads</span>
-      <span className="wr-chip-value">23</span>
-      <span className="wr-chip-label">New leads</span>
+      <span className="wr-chip-source">Phone</span>
+      <span className="wr-chip-value">39</span>
+      <span className="wr-chip-label">Calls answered</span>
     </div>
     <div className="wr-chip">
       <span className="wr-chip-source">Phone</span>
-      <span className="wr-chip-value">12</span>
-      <span className="wr-chip-label">Missed calls</span>
+      <span className="wr-chip-value">7</span>
+      <span className="wr-chip-label">Calls missed</span>
+    </div>
+    <div className="wr-chip">
+      <span className="wr-chip-source">Jobs</span>
+      <span className="wr-chip-value">19</span>
+      <span className="wr-chip-label">Jobs booked</span>
+    </div>
+    <div className="wr-chip">
+      <span className="wr-chip-source">Invoices</span>
+      <span className="wr-chip-value">5</span>
+      <span className="wr-chip-label">Invoices unpaid</span>
     </div>
   </div>
 );
@@ -38,39 +38,39 @@ const RawData = () => (
 const Report = () => (
   <div className="wr-report">
     <p className="wr-report-headline">
-      Strong week: revenue up 14% and reviews climbing. One thing to fix: 3
-      quotes are going cold.
+      Last week: 39 of 46 calls answered, 19 jobs booked, 12 of 17 invoices
+      paid. Two things to look at.
     </p>
 
     <ul className="wr-highlights">
       <li className="wr-highlight">
         <FaCheck className="wr-highlight-icon" aria-hidden="true" />
-        <span>Revenue hit $14,200, your best week this month, up 14%.</span>
+        <span>Calls: 46 came in. The shop answered 39 and missed 7.</span>
       </li>
       <li className="wr-highlight">
         <FaCheck className="wr-highlight-icon" aria-hidden="true" />
-        <span>38 jobs done and 9 fresh reviews (4.8★ avg). The crews are firing.</span>
+        <span>Invoices: 17 sent for $9,840. 12 are paid, so $6,910 is in.</span>
       </li>
     </ul>
 
     <div className="wr-watchout">
       <FaExclamationTriangle className="wr-watchout-icon" aria-hidden="true" />
       <div>
-        <p className="wr-watchout-label">One thing to watch</p>
+        <p className="wr-watchout-label">Two things to look at</p>
         <p className="wr-watchout-text">
-          3 of your 6 open quotes haven't been touched in over a week.
-          That's roughly $4k that could quietly walk.
+          5 invoices are still unpaid, $2,930 in all. The biggest is the
+          Okafor water heater at $1,650. And 5 of the 7 missed calls came in
+          after 5 PM.
         </p>
       </div>
     </div>
 
     <div className="wr-action-row">
-      <FaBolt className="wr-action-icon" aria-hidden="true" />
+      <FaThumbtack className="wr-action-icon" aria-hidden="true" />
       <div>
-        <p className="wr-action-label">Recommended action</p>
+        <p className="wr-action-label">Next step</p>
         <p className="wr-action-text">
-          Send a friendly follow-up to the 3 cold quotes before they slip
-          away.
+          Keep both on next Monday's report, so you can see if they moved.
         </p>
       </div>
     </div>
@@ -80,8 +80,8 @@ const Report = () => (
 const Deliver = () => (
   <div className="wr-deliver">
     <div className="wr-deliver-meta">
-      <span className="wr-deliver-to">To Dana</span>
-      <span className="wr-deliver-channel">Text + email · Sunday 6:02 PM</span>
+      <span className="wr-deliver-to">To Ray</span>
+      <span className="wr-deliver-channel">Email · Monday 6:30 AM</span>
     </div>
 
     <ol className="wr-lifecycle">
@@ -106,7 +106,7 @@ const Deliver = () => (
     </ol>
 
     <p className="wr-deliver-note">
-      Read in 32 seconds. The owner knows the week without chasing it.
+      Read before the first job. The owner knows last week's numbers.
     </p>
   </div>
 );
@@ -114,17 +114,17 @@ const Deliver = () => (
 const Act = () => (
   <div className="wr-act">
     <button type="button" className="wr-act-btn is-fired" disabled>
-      <FaBolt aria-hidden="true" />
-      Sent
+      <FaThumbtack aria-hidden="true" />
+      Saved
     </button>
 
     <div className="wr-act-confirm is-shown">
       <FaCheckCircle className="wr-act-confirm-icon" aria-hidden="true" />
       <div>
-        <p className="wr-act-confirm-title">Done. Follow-ups sent to all 3.</p>
+        <p className="wr-act-confirm-title">Done. Both stay at the top of next Monday's report.</p>
         <p className="wr-act-confirm-detail">
-          Each got a warm, personalized nudge with a link to accept. Any
-          replies land back in your inbox.
+          The 5 unpaid invoices and the after-hours calls will show first next
+          week, with what changed. Nothing goes to a customer.
         </p>
       </div>
     </div>

@@ -1,16 +1,16 @@
 import {
-  FaFileImport,
-  FaSitemap,
-  FaClone,
-  FaSyncAlt,
+  FaBolt,
+  FaCopy,
+  FaFlag,
+  FaFileInvoiceDollar,
   FaChartLine,
 } from "react-icons/fa";
 import type { DemoStep } from "../shared/types";
 
 export const steps: DemoStep[] = [
-  { id: "intake", label: "The job just landed", Icon: FaFileImport },
-  { id: "map", label: "Shape it for each tool", Icon: FaSitemap, isAi: true },
-  { id: "reconcile", label: "Catch the duplicate", Icon: FaClone, isAi: true },
-  { id: "push", label: "Write to every tool", Icon: FaSyncAlt },
+  { id: "intake", label: "The job is entered once", Icon: FaBolt },
+  { id: "map", label: "Copy it for QuickBooks", Icon: FaCopy, isAi: true },
+  { id: "reconcile", label: "Flag the double customer", Icon: FaFlag, isAi: true },
+  { id: "push", label: "Save customer and invoice", Icon: FaFileInvoiceDollar },
   { id: "results", label: "Results", Icon: FaChartLine },
 ];

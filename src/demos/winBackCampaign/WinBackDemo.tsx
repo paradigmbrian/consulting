@@ -37,14 +37,14 @@ function renderStage(stepId: string): ReactNode {
 }
 
 const WinBackDemo = () => {
-  const practice = provider.getPractice();
+  const company = provider.getCompany();
   return (
     <DemoProvider steps={steps}>
       <SendLifecycleProvider>
         <DemoShell
           eyebrow="Paradigm Shift: Automation Demo"
-          title={`Win-back campaign for ${practice.name}`}
-          lede="A click-through of how the automation wakes up a practice's lapsed patients: import, segment, offer, send, and book, end to end."
+          title={`Win-back campaign for ${company.name}`}
+          lede="A click-through of a spring tune-up campaign for a made-up HVAC and plumbing contractor. Load the customer list, find who is overdue, draft the message, send it after the owner approves, and pass each reply to the office."
           backTo={workflowPath("win-back-campaigns")}
           renderStage={renderStage}
         />

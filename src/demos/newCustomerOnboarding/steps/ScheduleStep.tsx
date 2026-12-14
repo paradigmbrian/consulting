@@ -22,12 +22,12 @@ const ScheduleStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="nco-step">
       <h3 className="nco-heading">
-        And it books the first visit automatically
+        The customer gets the visit window the office set
       </h3>
       <p className="nco-sub">
-        The last step handles itself: the automation finds the first open slot
-        on the right route and puts it on the calendar. The owner never touches
-        it.
+        The automation does not pick a time. The office set this window when
+        the estimate was accepted. The automation sends it, collects the
+        customer's reply and tells the office.
       </p>
 
       <div className="nco-schedule">
@@ -39,7 +39,7 @@ const ScheduleStep = ({ provider }: { provider: WorkflowProvider }) => {
               <FaUserCircle aria-hidden="true" /> {visit.tech}
             </span>
           </div>
-          <span className="nco-slot-status">{booked ? "Booked" : "Booking…"}</span>
+          <span className="nco-slot-status">{booked ? "Confirmed" : "Waiting for reply…"}</span>
         </div>
 
         <div className={"nco-confirm" + (booked ? " is-shown" : "")}>

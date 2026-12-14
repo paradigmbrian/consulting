@@ -6,13 +6,13 @@ const ResultsStep = ({ provider }: { provider: WorkflowProvider }) => {
     { num: results.contacted.toLocaleString(), label: "Contacted" },
     { num: results.delivered.toLocaleString(), label: "Delivered" },
     { num: results.replied.toLocaleString(), label: "Replied" },
-    { num: results.booked.toLocaleString(), label: "Booked", hl: true },
+    { num: results.booked.toLocaleString(), label: "Booked by the office", hl: true },
   ];
 
   return (
     <div className="wb-step">
-      <h3 className="wb-heading">Campaign results</h3>
-      <p className="wb-sub">One run, off a list the practice already owned.</p>
+      <h3 className="wb-heading">Results of the spring run</h3>
+      <p className="wb-sub">One run, from a list the company already had. Example numbers.</p>
 
       <div className="wb-tally">
         {tally.map((t) => (

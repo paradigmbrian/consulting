@@ -2,8 +2,8 @@ import {
   FaDatabase,
   FaBrain,
   FaPenFancy,
-  FaPaperPlane,
-  FaBolt,
+  FaEnvelope,
+  FaThumbtack,
   FaChartLine,
 } from "react-icons/fa";
 import type { DemoStep } from "../shared/types";
@@ -11,8 +11,8 @@ import type { DemoStep } from "../shared/types";
 export const steps: DemoStep[] = [
   { id: "data", label: "The week's raw numbers", Icon: FaDatabase },
   { id: "analyze", label: "Read the week", Icon: FaBrain, isAi: true },
-  { id: "write", label: "Write the digest", Icon: FaPenFancy, isAi: true },
-  { id: "deliver", label: "Deliver to the owner", Icon: FaPaperPlane },
-  { id: "act", label: "One-tap action", Icon: FaBolt },
-  { id: "results", label: "Results", Icon: FaChartLine },
+  { id: "write", label: "Write the report", Icon: FaPenFancy, isAi: true },
+  { id: "deliver", label: "Email the owner", Icon: FaEnvelope },
+  { id: "act", label: "Keep it in view", Icon: FaThumbtack },
+  { id: "results", label: "After twelve Mondays", Icon: FaChartLine },
 ];

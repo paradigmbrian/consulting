@@ -1,4 +1,4 @@
-export interface Practice {
+export interface Company {
   name: string;
   services: string[];
   winBackWindow: string;
@@ -6,7 +6,7 @@ export interface Practice {
   listSize: number;
 }
 
-export interface PatientRecord {
+export interface CustomerRecord {
   id: string;
   name: string;
   lastVisitLabel: string;
@@ -34,13 +34,13 @@ export interface Offer {
 }
 
 export interface DraftMessage {
-  patientId: string;
+  customerId: string;
   channel: string;
   body: string;
 }
 
 export interface Reply {
-  patientId: string;
+  customerId: string;
   fromName: string;
   channel: string;
   body: string;
@@ -48,10 +48,13 @@ export interface Reply {
 }
 
 export interface Booking {
-  patientId: string;
+  customerId: string;
   service: string;
   when: string;
   value: string;
+  /** The person at the office who called the customer and booked the visit. */
+  bookedBy: string;
+  technician: string;
 }
 
 export interface ResultsSummary {
@@ -72,15 +75,15 @@ export interface AiReasoning {
 }
 
 export interface WorkflowProvider {
-  getPractice(): Practice;
-  getPatients(): PatientRecord[];
+  getCompany(): Company;
+  getCustomers(): CustomerRecord[];
   getSegments(): Segment[];
   getDroppedSummary(): DroppedSummary;
   getOffer(): Offer;
-  getMessage(patientId: string): DraftMessage;
-  getReply(patientId: string): Reply;
-  getBooking(patientId: string): Booking;
+  getMessage(customerId: string): DraftMessage;
+  getReply(customerId: string): Reply;
+  getBooking(customerId: string): Booking;
   getResults(): ResultsSummary;
-  getFeaturedPatientId(): string;
+  getFeaturedCustomerId(): string;
   getAiReasoning(step: AiStep): AiReasoning;
 }

@@ -13,10 +13,10 @@ const SegmentStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="wb-step">
-      <h3 className="wb-heading">Find the winnable patients</h3>
+      <h3 className="wb-heading">Find the customers who are overdue</h3>
       <p className="wb-sub">
-        The AI reads the full list, groups the lapsed patients worth
-        re-engaging, and sets aside the rest.
+        The AI reads the full list and groups the customers who are due for an
+        AC tune-up. It sets aside the rest.
       </p>
 
       <AiPanel

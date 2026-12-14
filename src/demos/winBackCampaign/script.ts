@@ -1,6 +1,6 @@
 import type {
-  Practice,
-  PatientRecord,
+  Company,
+  CustomerRecord,
   Segment,
   DroppedSummary,
   Offer,
@@ -12,133 +12,144 @@ import type {
   AiReasoning,
 } from "./types";
 
-export const practice: Practice = {
-  name: "Riverbend Family Dental",
-  services: ["Cleanings & exams", "Whitening", "Restorative"],
-  winBackWindow: "No visit in 9+ months",
-  listSource: "Practice management export (Dentrix)",
+// A made-up Texas contractor and a made-up spring run (AC tune-ups before
+// summer). The same list gets a furnace-check run in the fall.
+//
+// The numbers must add up:
+//   list 1,420 = 460 to contact (388 + 72) + 960 set aside
+//   22 booked x $89 = $1,958
+// The showcase (src/showcases/winBackCampaign.tsx) repeats these figures.
+
+export const company: Company = {
+  name: "Summit Air & Plumbing",
+  services: ["AC tune-ups and repair", "Furnace checks", "Plumbing"],
+  winBackWindow: "No AC tune-up in 12 months or more",
+  listSource: "Job history export from the scheduling software",
   listSize: 1420,
 };
 
-export const patients: PatientRecord[] = [
+export const customers: CustomerRecord[] = [
   {
     id: "wb1",
-    name: "Marcus Bell",
+    name: "Ray Castillo",
     lastVisitLabel: "14 months ago",
-    lastService: "Cleaning & exam",
+    lastService: "AC tune-up",
     contact: "(•••) •••-4021",
   },
   {
     id: "wb2",
-    name: "Priya Nair",
-    lastVisitLabel: "11 months ago",
-    lastService: "Cleaning",
-    contact: "p•••@•••.com",
+    name: "Linda Pruitt",
+    lastVisitLabel: "19 months ago",
+    lastService: "AC tune-up",
+    contact: "l•••@•••.com",
   },
   {
     id: "wb3",
-    name: "Dana Whitfield",
-    lastVisitLabel: "17 months ago",
-    lastService: "Whitening",
+    name: "Dwayne Hollis",
+    lastVisitLabel: "2 years ago",
+    lastService: "New AC system install",
     contact: "(•••) •••-8842",
   },
   {
     id: "wb4",
-    name: "Owen Grant",
+    name: "Teresa Vance",
     lastVisitLabel: "3 months ago",
-    lastService: "Cleaning & exam",
+    lastService: "AC tune-up",
     contact: "(•••) •••-1190",
   },
 ];
 
-export const featuredPatientId = "wb1";
+export const featuredCustomerId = "wb1";
 
 export const segments: Segment[] = [
   {
     id: "s1",
-    label: "Overdue hygiene (9–18 mo)",
-    criteria: "Due for a cleaning, reachable, no active plan",
-    count: 612,
+    label: "AC tune-up overdue",
+    criteria: "Last tune-up 12 months ago or more. Not on a maintenance plan.",
+    count: 388,
     winnable: true,
   },
   {
     id: "s2",
-    label: "Lapsed restorative",
-    criteria: "Had treatment, no recall booked, high value",
-    count: 138,
+    label: "New system, no tune-up since",
+    criteria: "We installed the system. No maintenance visit after that.",
+    count: 72,
     winnable: true,
   },
 ];
 
 export const droppedSummary: DroppedSummary = {
-  dropped: 670,
+  dropped: 960,
   reasons: [
-    "No valid phone or email on file",
-    "Visited within the last 6 months",
-    "Previously opted out of outreach",
+    "Had a tune-up in the last 12 months, or is on a maintenance plan",
+    "No working phone number or email on file",
+    "Asked not to get texts or email from us",
   ],
 };
 
 export const offer: Offer = {
-  headline: "$59 return cleaning + exam",
+  headline: "$89 AC tune-up before summer",
   detail:
-    "New-patient-style pricing for lapsed patients, valid for 3 weeks, online booking link included.",
-  channel: "SMS, with email fallback",
+    "The owner set this price and the end date, May 31. The message has no booking link. A reply goes to the office, and a person calls to set the time.",
+  channel: "Text, or email when there is no mobile number",
 };
 
 export const messages: DraftMessage[] = [
   {
-    patientId: "wb1",
-    channel: "SMS",
-    body: "Hi Marcus, it's Riverbend Family Dental. It's been a while! We'd love to get you back in. Book a $59 cleaning + exam this month: rvbd.co/book. Reply STOP to opt out.",
+    customerId: "wb1",
+    channel: "text",
+    body: "Hi Ray, this is Summit Air & Plumbing. It has been over a year since your last AC tune-up. We have an $89 tune-up to get you ready for summer, good through May 31. Reply YES and our office will call you to set a time. Reply STOP to opt out.",
   },
 ];
 
 export const reply: Reply = {
-  patientId: "wb1",
-  fromName: "Marcus Bell",
-  channel: "SMS",
-  body: "Oh nice, I've been meaning to come in. Do you have anything Thursday afternoon?",
+  customerId: "wb1",
+  fromName: "Ray Castillo",
+  channel: "Text",
+  body: "Yes. The AC is already running most of the day. Can someone come Thursday afternoon?",
   receivedLabel: "About an hour later",
 };
 
 export const booking: Booking = {
-  patientId: "wb1",
-  service: "Cleaning & exam",
+  customerId: "wb1",
+  service: "AC tune-up",
   when: "Thu 2:30 PM",
-  value: "$220 first visit",
+  value: "$89 tune-up",
+  bookedBy: "Carla at the office",
+  technician: "Luis",
 };
 
 export const results: ResultsSummary = {
-  contacted: 750,
-  delivered: 731,
-  replied: 96,
-  booked: 41,
-  revenueRecovered: "$9,020 booked",
+  contacted: 460,
+  delivered: 446,
+  replied: 41,
+  booked: 22,
+  revenueRecovered: "$1,958 in tune-ups booked",
   takeaway:
-    "41 lapsed patients rebooked from one campaign, off a list the practice already owned, with no ad spend.",
+    "22 past customers booked an $89 tune-up from one spring run. The office booked every visit. These are example numbers for a made-up business, not a client result.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
   segment: {
     step: "segment",
-    title: "AI: segmenting the list",
+    title: "AI: sorting the list",
     lines: [
-      "Scanning 1,420 patient records for recall gaps…",
-      "Flagging visits older than 9 months with valid contact info.",
-      "Separating high-value restorative lapses from routine hygiene.",
-      "Dropping opt-outs and anyone seen in the last 6 months.",
-      "2 winnable segments, 750 reachable patients.",
+      "Reading 1,420 customer records from the job history…",
+      "Finding customers with no AC tune-up in 12 months or more.",
+      "Keeping new-system customers with no tune-up in their own group.",
+      "Setting aside recent tune-ups, plan members and opt-outs.",
+      "2 groups, 460 customers to contact.",
     ],
   },
   offer: {
     step: "offer",
-    title: "AI: drafting the offer & copy",
+    title: "AI: drafting the message",
     lines: [
-      "Picking an offer that clears the 'worth booking' bar: $59 cleaning + exam.",
-      "Writing a short, personal SMS: first name, practice name, one link.",
-      "Keeping it compliant: clear sender, easy opt-out.",
-      "Tailoring tone per segment; drafting the featured message.",
+      "Using the offer the owner set: $89 AC tune-up, good through May 31.",
+      "Writing a short text: first name, company name, one clear ask.",
+      "Adding who it is from and how to opt out.",
+      "No booking link. A reply goes to the office.",
+      "Draft ready. Nothing goes out until the owner approves it.",
     ],
   },
 };

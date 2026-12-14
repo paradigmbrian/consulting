@@ -7,7 +7,7 @@ import AiPanel from "../../shared/AiPanel";
 const STATUS_LABEL: Record<PacketStatus, string> = {
   ready: "Ready",
   collected: "On file",
-  requested: "Requested",
+  requested: "Asked",
 };
 
 const PacketStep = ({ provider }: { provider: WorkflowProvider }) => {
@@ -19,12 +19,12 @@ const PacketStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="nco-step">
       <h3 className="nco-heading">
-        It assembles exactly what this customer needs
+        It lists what this job needs before the visit
       </h3>
       <p className="nco-sub">
-        The AI sorts what's already known from what only the customer can
-        provide, then turns the gaps into one-tap requests. Nothing gets chased
-        by hand.
+        The AI sorts what the office already has from what only the customer
+        can give. The permit note and the power shutoff notice use wording the
+        office approved. The open questions go in the same message.
       </p>
 
       <AiPanel

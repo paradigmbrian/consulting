@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FaReply, FaCalendarCheck } from "react-icons/fa";
+import { FaReply, FaCalendarCheck, FaWrench } from "react-icons/fa";
 import type { WorkflowProvider } from "../types";
 import { useSendLifecycle } from "../../shared/SendLifecycleProvider";
 import { usePrefersReducedMotion } from "../../shared/usePrefersReducedMotion";
@@ -7,9 +7,9 @@ import { usePrefersReducedMotion } from "../../shared/usePrefersReducedMotion";
 const REPLY_DELAY_MS = 700;
 
 const RepliesStep = ({ provider }: { provider: WorkflowProvider }) => {
-  const patientId = provider.getFeaturedPatientId();
-  const reply = provider.getReply(patientId);
-  const booking = provider.getBooking(patientId);
+  const customerId = provider.getFeaturedCustomerId();
+  const reply = provider.getReply(customerId);
+  const booking = provider.getBooking(customerId);
   const { markReplied } = useSendLifecycle();
   const reduced = usePrefersReducedMotion();
   const [shown, setShown] = useState(reduced);
@@ -32,8 +32,11 @@ const RepliesStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="wb-step">
-      <h3 className="wb-heading">A patient replies, and books</h3>
-      <p className="wb-sub">{reply.receivedLabel}, {reply.fromName} texts back.</p>
+      <h3 className="wb-heading">A customer replies. The office books the visit</h3>
+      <p className="wb-sub">
+        {reply.receivedLabel}, {reply.fromName} texts back. The reply goes to
+        the office. The AI does not answer it.
+      </p>
 
       <div className={"wb-reply-card" + (shown ? " is-shown" : "")}>
         <div className="wb-reply-head">
@@ -49,9 +52,12 @@ const RepliesStep = ({ provider }: { provider: WorkflowProvider }) => {
       <div className={"wb-booking" + (shown ? " is-shown" : "")}>
         <FaCalendarCheck className="wb-booking-icon" />
         <div>
-          <p className="wb-booking-title">Booked: {booking.service}</p>
+          <p className="wb-booking-title">
+            {booking.bookedBy} called and booked: {booking.service}
+          </p>
           <p className="wb-booking-meta">
-            {booking.when} · {booking.value}
+            {booking.when} · {booking.value} · <FaWrench aria-hidden="true" />{" "}
+            Tech: {booking.technician}
           </p>
         </div>
       </div>

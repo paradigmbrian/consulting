@@ -35,11 +35,12 @@ const DeliverStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="nco-step">
       <h3 className="nco-heading">
-        It reaches the customer minutes after booking
+        It reaches the customer minutes after the job is agreed
       </h3>
       <p className="nco-sub">
-        The welcome and packet link go out to {delivery.recipientName} as a text
-        and an email. No waiting, no owner effort, just a warm start.
+        The welcome and the access questions go to {delivery.recipientName} as
+        a text and an email. The owner approved this message in advance, so
+        nobody has to type it again.
       </p>
 
       <div className="nco-deliver">
@@ -68,8 +69,8 @@ const DeliverStep = ({ provider }: { provider: WorkflowProvider }) => {
 
         {status === "opened" && (
           <p className="nco-deliver-note">
-            Opened and read. {delivery.recipientName} feels taken care of before
-            anyone's even shown up.
+            Opened and read. {delivery.recipientName} knows about the permit and
+            the power shutoff before anyone arrives.
           </p>
         )}
       </div>

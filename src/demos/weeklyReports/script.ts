@@ -11,93 +11,101 @@ import type {
 } from "./types";
 
 export const business: Business = {
-  name: "Evergreen Lawn & Landscape",
-  service: "Lawn care, landscaping & seasonal cleanups",
+  name: "Rapid Flow Plumbing",
+  service: "Water heaters, drain cleaning and leak repair",
   context:
-    "Owner runs the crews all week. The numbers pile up in five different apps and never get looked at.",
+    "The owner and two techs are on jobs all week. The numbers sit in three tools and nobody adds them up.",
 };
 
+// A made-up week for a made-up shop. The figures must agree:
+// 39 answered + 7 missed = 46 calls; 12 paid + 5 unpaid = 17 invoices sent;
+// $6,910 paid + $2,930 unpaid = $9,840 invoiced; 9 + 6 + 4 = 19 jobs = 10 + 9.
 export const rawData: RawMetric[] = [
-  { source: "Jobs", label: "Jobs completed", value: "38" },
-  { source: "Revenue", label: "Revenue booked", value: "$14,200" },
-  { source: "Leads", label: "New leads", value: "23" },
-  { source: "Quotes", label: "Quotes sent", value: "17" },
-  { source: "Quotes", label: "Quotes still open", value: "6" },
-  { source: "Reviews", label: "New reviews", value: "9" },
-  { source: "Phone", label: "Missed calls", value: "12" },
-  { source: "Crew", label: "Crew hours", value: "410" },
+  { source: "Phone", label: "Calls in", value: "46" },
+  { source: "Phone", label: "Calls answered", value: "39" },
+  { source: "Phone", label: "Calls missed", value: "7" },
+  { source: "Jobs", label: "Jobs booked", value: "19" },
+  { source: "Invoices", label: "Invoices sent", value: "17" },
+  { source: "Invoices", label: "Invoices paid", value: "12" },
+  { source: "Invoices", label: "Invoices unpaid", value: "5" },
+  { source: "Invoices", label: "Unpaid amount", value: "$2,930" },
 ];
 
 export const findings: Finding[] = [
   {
-    label: "Revenue",
-    value: "$14,200",
-    delta: "up 14% vs last week",
+    label: "Calls answered",
+    value: "39",
+    delta: "of 46 calls",
     trend: "good",
   },
   {
-    label: "Jobs completed",
-    value: "38",
-    delta: "5 more than last week",
-    trend: "good",
-  },
-  { label: "New leads", value: "23", delta: "up 8%", trend: "good" },
-  {
-    label: "New reviews",
-    value: "9",
-    delta: "3 more · 4.8★ avg",
-    trend: "good",
+    label: "Calls missed",
+    value: "7",
+    delta: "5 came in after 5 PM",
+    trend: "watch",
   },
   {
-    label: "Missed calls",
+    label: "Jobs booked",
+    value: "19",
+    delta: "Priya 10 · Luis 9",
+    trend: "good",
+  },
+  {
+    label: "Invoices sent",
+    value: "17",
+    delta: "$9,840 in all",
+    trend: "flat",
+  },
+  {
+    label: "Invoices paid",
     value: "12",
-    delta: "4 fewer, all auto-answered",
+    delta: "$6,910 in",
     trend: "good",
   },
   {
-    label: "Open quotes aging",
-    value: "3 of 6",
-    delta: "cold >7 days, needs a nudge",
+    label: "Invoices unpaid",
+    value: "5",
+    delta: "$2,930 still open",
     trend: "watch",
   },
 ];
 
 export const digest: Digest = {
   headline:
-    "Strong week: revenue up 14% and reviews climbing. One thing to fix: 3 quotes are going cold.",
+    "Last week: 39 of 46 calls answered, 19 jobs booked, 12 of 17 invoices paid. Two things to look at.",
   highlights: [
-    "Revenue hit $14,200, your best week this month, up 14%.",
-    "38 jobs done and 9 fresh reviews (4.8★ avg). The crews are firing.",
-    "23 new leads in, and every missed call got answered automatically.",
+    "Calls: 46 came in. The shop answered 39 and missed 7.",
+    "Jobs: 19 booked. 9 drain cleanings, 6 leak repairs and 4 water heaters. Priya has 10 and Luis has 9.",
+    "Invoices: 17 sent for $9,840. 12 are paid, so $6,910 is in.",
   ],
   watchOut:
-    "3 of your 6 open quotes haven't been touched in over a week. That's roughly $4k that could quietly walk.",
+    "5 invoices are still unpaid, $2,930 in all. The biggest is the Okafor water heater at $1,650. And 5 of the 7 missed calls came in after 5 PM.",
   recommendedAction: {
     summary:
-      "Send a friendly follow-up to the 3 cold quotes before they slip away.",
-    actionLabel: "Nudge the 3 cold quotes",
+      "Keep both on next Monday's report, so you can see if they moved.",
+    actionLabel: "Keep both on next week's report",
   },
 };
 
 export const delivery: Delivery = {
-  recipientName: "Dana",
-  channel: "Text + email",
-  sentLabel: "Sunday 6:02 PM",
+  recipientName: "Ray",
+  channel: "Email",
+  sentLabel: "Monday 6:30 AM",
 };
 
 export const actionResult: ActionResult = {
-  confirmation: "Done. Follow-ups sent to all 3.",
+  confirmation: "Done. Both stay at the top of next Monday's report.",
   detail:
-    "Each got a warm, personalized nudge with a link to accept. Any replies land back in your inbox.",
+    "The 5 unpaid invoices and the after-hours calls will show first next week, with what changed. Nothing goes to a customer.",
 };
 
 export const results: ResultsSummary = {
   reportsDelivered: 12,
-  avgReadTime: "32 sec",
-  actionsTaken: 27,
-  hoursSaved: "~5 hrs/mo",
+  avgReadTime: "About 1 min",
+  actionsTaken: 21,
+  toolsRead: "3",
   takeaway:
-    "Twelve Sunday-night digests, each read in about 30 seconds. 27 quick actions taken straight off them, and zero evenings lost to spreadsheets. The owner finally knows the numbers without chasing them.",
+    "Twelve Monday reports for one made-up shop. Each one is a one-minute read with the calls, the jobs and the invoices in one place. The owner sees the week without opening three tools. These are example figures, not a client result.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
@@ -105,22 +113,22 @@ export const aiReasoning: Record<AiStep, AiReasoning> = {
     step: "analyze",
     title: "AI: reading the week",
     lines: [
-      "Pulling every tool's numbers into one place: jobs, revenue, leads, quotes, reviews, calls, crew hours.",
-      "Comparing each against last week to see what actually moved.",
-      "Revenue, jobs, leads, and reviews are all up. The crews had a strong week.",
-      "Flagging the outlier: 3 of 6 open quotes have gone cold, over a week untouched.",
-      "Deciding what's worth the owner's 30 seconds: the wins, and the one real risk.",
+      "Reading the call log from the phone system: 46 calls, 39 answered, 7 missed.",
+      "Reading the job software: 19 jobs booked. 9 drain cleanings, 6 leak repairs, 4 water heaters.",
+      "Reading the invoicing tool: 17 invoices sent, 12 paid, 5 unpaid.",
+      "Checking that the totals agree. 39 + 7 = 46 calls. 12 + 5 = 17 invoices.",
+      "Two things stand out: $2,930 is still unpaid, and 5 of the 7 missed calls came in after 5 PM.",
     ],
   },
   write: {
     step: "write",
-    title: "AI: writing the digest",
+    title: "AI: writing the report",
     lines: [
-      "Leading with the headline: a strong week, with one thing to fix.",
-      "Backing each win with the number that proves it.",
-      "Naming the one risk plainly, and the dollars quietly at stake.",
-      "Ending with a single clear action the owner can take in one tap.",
-      "Keeping it a 30-second read, in the owner's own voice.",
+      "Starting with the three counts the owner asks for: calls, jobs, invoices.",
+      "One short line for each, with the number from the tool it came from.",
+      "Listing the two things to look at. Plain facts, no advice on money.",
+      "Naming the biggest unpaid invoice, so the owner knows which one it is.",
+      "Keeping it to a one-minute read. It goes to the owner only.",
     ],
   },
 };

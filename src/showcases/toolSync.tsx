@@ -1,4 +1,4 @@
-import { FaFileImport, FaSyncAlt, FaCheckCircle } from "react-icons/fa";
+import { FaBolt, FaSyncAlt, FaCheckCircle } from "react-icons/fa";
 import "../demos/toolSync/sync.css";
 
 import type { JSX } from "react";
@@ -6,52 +6,44 @@ import type { JSX } from "react";
 /**
  * Static "product-shot" snippets for the tool-sync detail page.
  * Reuses the demo's real `.tts-*` classes (styled by sync.css, colored by
- * the enclosing .demo-scope) with fixed sample content — no provider, no
+ * the enclosing .demo-scope) with fixed sample content: no provider, no
  * interactivity. One snippet per key.
  */
 
 const Intake = () => (
   <div className="tts-intake">
     <div className="tts-intake-head">
-      <FaFileImport className="tts-intake-icon" aria-hidden="true" />
-      <span className="tts-intake-title">New booking</span>
-      <span className="tts-intake-source">from the scheduling tool</span>
+      <FaBolt className="tts-intake-icon" aria-hidden="true" />
+      <span className="tts-intake-title">New job</span>
+      <span className="tts-intake-source">entered in Housecall Pro</span>
     </div>
     <dl className="tts-fields">
       <div className="tts-field">
         <dt className="tts-field-label">Customer</dt>
-        <dd className="tts-field-value">D. Ortega</dd>
+        <dd className="tts-field-value">J. Whitfield</dd>
       </div>
       <div className="tts-field">
         <dt className="tts-field-label">Address</dt>
         <dd className="tts-field-value">88 Redwood Ct</dd>
       </div>
       <div className="tts-field">
-        <dt className="tts-field-label">Service</dt>
-        <dd className="tts-field-value">Drain cleaning</dd>
+        <dt className="tts-field-label">Work</dt>
+        <dd className="tts-field-value">Panel upgrade, 200 amp</dd>
       </div>
       <div className="tts-field">
-        <dt className="tts-field-label">Price</dt>
-        <dd className="tts-field-value">$210</dd>
+        <dt className="tts-field-label">Price (set by the office)</dt>
+        <dd className="tts-field-value">$2,850</dd>
       </div>
     </dl>
-    <p className="tts-flow-label">Needs to reach</p>
+    <p className="tts-flow-label">Also needed in the books</p>
     <div className="tts-tools">
       <div className="tts-tool-chip">
-        <span className="tts-tool-name">Ledgerbook</span>
-        <span className="tts-tool-kind">Accounting</span>
+        <span className="tts-tool-name">QuickBooks customer</span>
+        <span className="tts-tool-kind">Who gets the bill</span>
       </div>
       <div className="tts-tool-chip">
-        <span className="tts-tool-name">Pipeline</span>
-        <span className="tts-tool-kind">CRM</span>
-      </div>
-      <div className="tts-tool-chip">
-        <span className="tts-tool-name">Calendar</span>
-        <span className="tts-tool-kind">Scheduling</span>
-      </div>
-      <div className="tts-tool-chip">
-        <span className="tts-tool-name">CrewHQ</span>
-        <span className="tts-tool-kind">Field app</span>
+        <span className="tts-tool-name">QuickBooks invoice</span>
+        <span className="tts-tool-kind">What the job cost</span>
       </div>
     </div>
   </div>
@@ -61,41 +53,41 @@ const Mapping = () => (
   <div className="tts-mappings">
     <div className="tts-map-card">
       <div className="tts-map-head">
-        <span className="tts-map-tool">Ledgerbook</span>
-        <span className="tts-map-kind">Accounting</span>
+        <span className="tts-map-tool">QuickBooks customer</span>
+        <span className="tts-map-kind">Who gets the bill</span>
       </div>
       <dl className="tts-map-fields">
         <div className="tts-map-field">
-          <dt className="tts-map-label">Customer</dt>
-          <dd className="tts-map-value">David Ortega</dd>
+          <dt className="tts-map-label">Name</dt>
+          <dd className="tts-map-value">Janet Whitfield</dd>
         </div>
         <div className="tts-map-field">
-          <dt className="tts-map-label">Item</dt>
-          <dd className="tts-map-value">Drain cleaning</dd>
+          <dt className="tts-map-label">Billing address</dt>
+          <dd className="tts-map-value">88 Redwood Ct</dd>
         </div>
         <div className="tts-map-field">
-          <dt className="tts-map-label">Invoice</dt>
-          <dd className="tts-map-value">Draft #2210</dd>
+          <dt className="tts-map-label">Job number</dt>
+          <dd className="tts-map-value">#4131</dd>
         </div>
       </dl>
     </div>
     <div className="tts-map-card">
       <div className="tts-map-head">
-        <span className="tts-map-tool">CrewHQ</span>
-        <span className="tts-map-kind">Field app</span>
+        <span className="tts-map-tool">QuickBooks invoice</span>
+        <span className="tts-map-kind">What the job cost</span>
       </div>
       <dl className="tts-map-fields">
         <div className="tts-map-field">
-          <dt className="tts-map-label">Work order</dt>
-          <dd className="tts-map-value">Drain: Ortega</dd>
+          <dt className="tts-map-label">Line</dt>
+          <dd className="tts-map-value">Panel upgrade, 200 amp</dd>
         </div>
         <div className="tts-map-field">
-          <dt className="tts-map-label">Address</dt>
-          <dd className="tts-map-value">88 Redwood Ct</dd>
+          <dt className="tts-map-label">Amount</dt>
+          <dd className="tts-map-value">$2,850.00</dd>
         </div>
         <div className="tts-map-field">
-          <dt className="tts-map-label">Window</dt>
-          <dd className="tts-map-value">1–3 PM</dd>
+          <dt className="tts-map-label">Status</dt>
+          <dd className="tts-map-value">Draft #2210. Not sent.</dd>
         </div>
       </dl>
     </div>
@@ -105,39 +97,27 @@ const Mapping = () => (
 const Sync = () => (
   <div className="tts-sync">
     <div className="tts-sync-head">
-      <FaSyncAlt aria-hidden="true" /> Written to all 4 tools
+      <FaSyncAlt aria-hidden="true" /> Saved to QuickBooks
     </div>
     <div className="tts-sync-rows">
       <div className="tts-sync-row is-synced">
-        <span className="tts-sync-tool">Ledgerbook</span>
-        <span className="tts-sync-detail">Customer matched · draft invoice #2210</span>
+        <span className="tts-sync-tool">QuickBooks customer</span>
+        <span className="tts-sync-detail">Janet Whitfield matched. No second customer made.</span>
         <span className="tts-sync-status">
-          <FaCheckCircle aria-hidden="true" /> Synced
+          <FaCheckCircle aria-hidden="true" /> Saved
         </span>
       </div>
       <div className="tts-sync-row is-synced">
-        <span className="tts-sync-tool">Pipeline</span>
-        <span className="tts-sync-detail">Deal marked Won on the existing contact</span>
+        <span className="tts-sync-tool">QuickBooks invoice</span>
+        <span className="tts-sync-detail">Draft invoice #2210 for $2,850.00. Not sent.</span>
         <span className="tts-sync-status">
-          <FaCheckCircle aria-hidden="true" /> Synced
-        </span>
-      </div>
-      <div className="tts-sync-row is-synced">
-        <span className="tts-sync-tool">Calendar</span>
-        <span className="tts-sync-detail">Visit booked Tue 1–3 PM</span>
-        <span className="tts-sync-status">
-          <FaCheckCircle aria-hidden="true" /> Synced
-        </span>
-      </div>
-      <div className="tts-sync-row is-synced">
-        <span className="tts-sync-tool">CrewHQ</span>
-        <span className="tts-sync-detail">Work order created for Route 2</span>
-        <span className="tts-sync-status">
-          <FaCheckCircle aria-hidden="true" /> Synced
+          <FaCheckCircle aria-hidden="true" /> Saved
         </span>
       </div>
     </div>
-    <p className="tts-sync-note">One entry became four correct records. No duplicate, no retyping.</p>
+    <p className="tts-sync-note">
+      One entry in Housecall Pro. Two correct records in QuickBooks. Nobody typed it twice.
+    </p>
   </div>
 );
 
@@ -145,26 +125,26 @@ const Results = () => (
   <div className="tts-step">
     <div className="tts-tally">
       <div className="tts-tally-item">
-        <span className="tts-tally-num">4</span>
-        <span className="tts-tally-label">Tools in sync</span>
+        <span className="tts-tally-num">2</span>
+        <span className="tts-tally-label">Tools kept in step</span>
       </div>
       <div className="tts-tally-item tts-tally-item-hl">
-        <span className="tts-tally-num">~9 min</span>
-        <span className="tts-tally-label">Double-entry saved</span>
+        <span className="tts-tally-num">About 6 hours</span>
+        <span className="tts-tally-label">Retyping saved in the month</span>
       </div>
       <div className="tts-tally-item">
-        <span className="tts-tally-num">18</span>
-        <span className="tts-tally-label">Fields mapped</span>
+        <span className="tts-tally-num">10</span>
+        <span className="tts-tally-label">Fields copied per job</span>
       </div>
       <div className="tts-tally-item">
-        <span className="tts-tally-num">1</span>
-        <span className="tts-tally-label">Duplicates prevented</span>
+        <span className="tts-tally-num">3</span>
+        <span className="tts-tally-label">Double customers flagged</span>
       </div>
     </div>
     <p className="tts-takeaway">
-      One booking flowed into accounting, CRM, calendar, and the crew app,
-      correctly shaped for each, with a duplicate customer caught before it
-      doubled up.
+      A made-up month for a made-up shop: 64 jobs entered once in Housecall
+      Pro, all 64 in QuickBooks as a customer and a draft invoice. Three
+      waited for the office to pick the right customer.
     </p>
   </div>
 );

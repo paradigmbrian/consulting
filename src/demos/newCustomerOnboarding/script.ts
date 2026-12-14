@@ -11,110 +11,110 @@ import type {
 } from "./types";
 
 export const business: Business = {
-  name: "Clearwater Pool Care",
-  service: "Weekly pool cleaning & maintenance",
+  name: "Voltline Electric",
+  service: "Panel upgrades, rewiring and electrical repairs",
   context:
-    "Every new customer used to mean 20 minutes of welcome email, chasing a signed agreement, and hunting for a gate code before the first visit.",
+    "Every new job used to mean 20 minutes of typing a welcome, explaining the permit and the power shutoff, and chasing a gate code before the electrician showed up.",
 };
 
 export const signup: Signup = {
-  customerName: "Marcus Bell",
-  address: "14 Aldercreek Dr",
-  serviceBooked: "Weekly pool service, in-ground",
-  bookedVia: "Website booking form · Sat 4:12 PM",
+  customerName: "Dana Whitfield",
+  address: "2217 Pecan Hollow Ln",
+  serviceBooked: "Panel upgrade, 100 amp to 200 amp",
+  bookedVia: "Estimate accepted with Ray · Tue 4:12 PM",
   intakeFacts: [
-    "In-ground pool, ~18,000 gal",
-    "Saltwater system",
-    "Prefers morning visits",
-    "Card entered at booking",
+    "Price agreed with Ray in person",
+    "Panel is in the garage",
+    "City permit needed",
+    "Office set the visit: Thu, Jan 14",
   ],
 };
 
 export const welcome: Welcome = {
-  greeting: "Welcome to Clearwater, Marcus!",
+  greeting: "Welcome to Voltline Electric, Dana.",
   body: [
-    "Thanks for choosing Clearwater Pool Care. Your weekly service is all set, and we'll keep your water clear and balanced so you never have to think about it.",
-    "Your regular technician will be Diego, who runs the Aldercreek route. He'll test and balance your water, clean the pool, and check your saltwater system on every visit.",
+    "Thanks for choosing us for your panel upgrade. This is the job you and Ray agreed on at the estimate: a new 200 amp panel in the garage.",
+    "Marco is your electrician. The office has set your visit for Thursday, Jan 14. Marco will arrive between 8:00 and 10:00 AM.",
   ],
   whatToExpect: [
-    "A dependable weekly visit: same day each week, no need to be home.",
-    "A photo and quick service summary texted to you after every clean.",
-    "Balanced water and a healthy salt system, checked every single time.",
+    "We file the city permit. It covers the panel replacement and the city inspection after the work.",
+    "Power to the house will be off for about 6 to 8 hours that day. Please plan ahead for anything that needs power.",
+    "Please keep about 3 feet clear in front of the panel. Reply with your gate code and tell us about any pets.",
   ],
 };
 
 export const packet: PacketItem[] = [
   {
-    label: "Service agreement",
-    detail: "Weekly terms & auto-pay, one tap to sign",
-    status: "requested",
-  },
-  {
-    label: "Gate / pool access",
-    detail: "Gate code or access notes so Diego can reach the pool",
-    status: "requested",
-  },
-  {
-    label: "Equipment profile",
-    detail: "In-ground · ~18,000 gal · saltwater, pulled from your booking",
-    status: "ready",
-  },
-  {
-    label: "Billing on file",
-    detail: "Card saved at booking, weekly auto-pay ready",
+    label: "Signed estimate",
+    detail: "Scope and price agreed with Ray in person. Signed copy on file.",
     status: "collected",
   },
   {
-    label: "First-visit window",
-    detail: "Proposed and confirmed automatically",
+    label: "City permit",
+    detail: "Covers the panel replacement and the city inspection. Voltline files it.",
+    status: "ready",
+  },
+  {
+    label: "Power shutoff notice",
+    detail: "Power off for about 6 to 8 hours. Dana confirms she has read it.",
+    status: "requested",
+  },
+  {
+    label: "Panel access, pets, gate code",
+    detail: "3 feet clear at the garage panel, any pets at home, and the gate code for Marco",
+    status: "requested",
+  },
+  {
+    label: "Visit window",
+    detail: "Set by the office: Thursday, Jan 14, 8:00 to 10:00 AM",
     status: "ready",
   },
 ];
 
 export const delivery: Delivery = {
-  recipientName: "Marcus",
+  recipientName: "Dana",
   channel: "Text + email",
-  sentLabel: "Sat 4:14 PM",
+  sentLabel: "Tue 4:14 PM",
 };
 
 export const firstVisit: FirstVisit = {
-  slotLabel: "Thursday, Jul 17 · 8:00–9:30 AM",
-  tech: "Diego R.",
-  confirmation: "First visit booked: Thursday 8:00 AM.",
+  slotLabel: "Thursday, Jan 14 · 8:00 to 10:00 AM",
+  tech: "Marco D.",
+  confirmation: "Visit window confirmed with Dana: Thursday, 8:00 to 10:00 AM.",
   detail:
-    "Added to Diego's Aldercreek route. Marcus gets a reminder the day before, and you never touched the calendar.",
+    "The office set this window when Dana accepted the estimate. Dana replied with the gate code and a note about her dog. Both are on Marco's job sheet, and Dana gets a reminder the day before.",
 };
 
 export const results: ResultsSummary = {
-  customersOnboarded: 34,
-  avgTimeToFirstVisit: "3.5 days",
-  agreementsSigned: "94% same-day",
-  hoursSaved: "~11 hrs/mo",
+  customersOnboarded: 12,
+  welcomeSent: "Same day",
+  accessDetailsReceived: "10 of 12",
+  hoursSaved: "About 4 hrs",
   takeaway:
-    "Thirty-four new customers welcomed the moment they booked: agreements signed same-day, first visits on the calendar in under four days, and not one evening lost to welcome emails. Every pool starts on the right foot.",
+    "In this sample month, Voltline agreed 12 new jobs. Each customer got the approved welcome the same day. Ten sent their access details before the visit, and the office called the other two. At about 20 minutes a job, that is about 4 hours the office did not spend typing. Voltline Electric is a made-up company, and these are sample numbers, not a client result.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
   compose: {
     step: "compose",
-    title: "AI: composing Marcus's welcome",
+    title: "AI: filling in Dana's welcome",
     lines: [
-      "Pulling the booking: weekly service, in-ground saltwater pool, prefers mornings.",
-      "Greeting Marcus by name and confirming exactly what he signed up for.",
-      "Assigning a regular tech (Diego, Aldercreek route) so it feels personal, not corporate.",
-      "Setting three clear expectations for a recurring service he shouldn't have to think about.",
-      "Keeping it warm and under a 20-second read, in the voice of an owner who cares.",
+      "Reading the accepted estimate: panel upgrade, 100 amp to 200 amp, panel in the garage.",
+      "Starting from the welcome message Ray wrote and approved.",
+      "Adding Dana's name, the job, and her electrician, Marco.",
+      "Adding the visit window the office set: Thursday, Jan 14, 8:00 to 10:00 AM.",
+      "Leaving the price out. Ray and Dana already agreed it in person.",
     ],
   },
   packet: {
     step: "packet",
-    title: "AI: assembling the onboarding packet",
+    title: "AI: listing the permit and access details",
     lines: [
-      "Listing everything a new weekly customer needs before the first visit.",
-      "Auto-filling what the booking already gave us: equipment profile and card on file.",
-      "Flagging what only Marcus can provide: a signed agreement and gate/pool access.",
-      "Turning the agreement into a one-tap sign and requesting the gate code in the same message.",
-      "Tracking each item's status so nothing has to be chased by hand.",
+      "Listing what a panel upgrade needs before the electrician arrives.",
+      "Marking what the office already has: the signed estimate and the visit window.",
+      "Adding the permit note from the office: what it covers and who files it.",
+      "Flagging what only Dana can give: the shutoff notice read, panel access, pets, gate code.",
+      "Putting those questions in the same approved message, so the office does not chase them by hand.",
     ],
   },
 };

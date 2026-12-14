@@ -1,6 +1,6 @@
 import type {
-  Practice,
-  PatientRecord,
+  Company,
+  CustomerRecord,
   Segment,
   DroppedSummary,
   Offer,
@@ -13,8 +13,8 @@ import type {
   WorkflowProvider,
 } from "./types";
 import {
-  practice,
-  patients,
+  company,
+  customers,
   segments,
   droppedSummary,
   offer,
@@ -22,17 +22,17 @@ import {
   reply,
   booking,
   results,
-  featuredPatientId,
+  featuredCustomerId,
   aiReasoning,
 } from "./script";
 
 class ScriptedWorkflowProvider implements WorkflowProvider {
-  getPractice(): Practice {
-    return practice;
+  getCompany(): Company {
+    return company;
   }
 
-  getPatients(): PatientRecord[] {
-    return patients;
+  getCustomers(): CustomerRecord[] {
+    return customers;
   }
 
   getSegments(): Segment[] {
@@ -47,24 +47,24 @@ class ScriptedWorkflowProvider implements WorkflowProvider {
     return offer;
   }
 
-  getMessage(patientId: string): DraftMessage {
-    const found = messages.find((m) => m.patientId === patientId);
+  getMessage(customerId: string): DraftMessage {
+    const found = messages.find((m) => m.customerId === customerId);
     if (!found) {
-      throw new Error(`No message for patient ${patientId}`);
+      throw new Error(`No message for customer ${customerId}`);
     }
     return found;
   }
 
-  getReply(patientId: string): Reply {
-    if (reply.patientId !== patientId) {
-      throw new Error(`No reply for patient ${patientId}`);
+  getReply(customerId: string): Reply {
+    if (reply.customerId !== customerId) {
+      throw new Error(`No reply for customer ${customerId}`);
     }
     return reply;
   }
 
-  getBooking(patientId: string): Booking {
-    if (booking.patientId !== patientId) {
-      throw new Error(`No booking for patient ${patientId}`);
+  getBooking(customerId: string): Booking {
+    if (booking.customerId !== customerId) {
+      throw new Error(`No booking for customer ${customerId}`);
     }
     return booking;
   }
@@ -73,8 +73,8 @@ class ScriptedWorkflowProvider implements WorkflowProvider {
     return results;
   }
 
-  getFeaturedPatientId(): string {
-    return featuredPatientId;
+  getFeaturedCustomerId(): string {
+    return featuredCustomerId;
   }
 
   getAiReasoning(step: AiStep): AiReasoning {

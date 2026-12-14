@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { FaTag, FaCommentDots } from "react-icons/fa";
+import { FaSnowflake, FaCommentDots } from "react-icons/fa";
 import type { WorkflowProvider } from "../types";
 import { usePrefersReducedMotion } from "../../shared/usePrefersReducedMotion";
 import AiPanel from "../../shared/AiPanel";
 
 const CraftOfferStep = ({ provider }: { provider: WorkflowProvider }) => {
   const offer = provider.getOffer();
-  const featuredId = provider.getFeaturedPatientId();
+  const featuredId = provider.getFeaturedCustomerId();
   const message = provider.getMessage(featuredId);
   const reasoning = provider.getAiReasoning("offer");
   const reduced = usePrefersReducedMotion();
@@ -14,10 +14,10 @@ const CraftOfferStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="wb-step">
-      <h3 className="wb-heading">Craft the offer &amp; the message</h3>
+      <h3 className="wb-heading">The owner sets the offer. The AI drafts the message</h3>
       <p className="wb-sub">
-        The AI picks an offer worth booking and writes short, compliant copy,
-        personalized per patient.
+        The price and the end date come from the owner. The AI only writes
+        the words, with each customer&apos;s first name and last job.
       </p>
 
       <AiPanel
@@ -28,7 +28,7 @@ const CraftOfferStep = ({ provider }: { provider: WorkflowProvider }) => {
 
       <div className={"wb-reveal" + (revealed ? " is-shown" : "")}>
         <div className="wb-offer">
-          <FaTag className="wb-offer-icon" />
+          <FaSnowflake className="wb-offer-icon" />
           <div>
             <p className="wb-offer-headline">{offer.headline}</p>
             <p className="wb-offer-detail">{offer.detail}</p>
@@ -39,10 +39,14 @@ const CraftOfferStep = ({ provider }: { provider: WorkflowProvider }) => {
         <div className="wb-message">
           <div className="wb-message-head">
             <FaCommentDots />
-            <span>Drafted {message.channel}: featured patient</span>
+            <span>Draft {message.channel} for one customer</span>
           </div>
           <p className="wb-message-body">{message.body}</p>
         </div>
+        <p className="wb-note">
+          This is a draft. Nothing goes out until the owner reads it and
+          approves it.
+        </p>
       </div>
     </div>
   );

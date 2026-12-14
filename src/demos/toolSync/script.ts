@@ -11,136 +11,112 @@ import type {
 } from "./types";
 
 export const business: Business = {
-  name: "Guardian Pest Control",
-  service: "Residential pest control: quarterly plans & one-off treatments",
+  name: "Voltline Electric",
+  service: "Electrical contractor: panel upgrades, EV charger installs, outlet and lighting work",
   context:
-    "Every booked job used to get retyped into four apps by hand: ten minutes of double entry per job, and half-typed names quietly spawned duplicate customers.",
+    "The office entered every job in Housecall Pro, then typed the same customer and invoice into QuickBooks. About six minutes a job, and a name spelled two ways made the same customer twice.",
 };
 
 export const job: SourceJob = {
-  customer: "E. Vargas",
-  address: "512 Cypress Bend",
-  service: "Quarterly pest plan, initial visit",
-  price: "$149",
-  date: "Thu, Jul 17 · 9–11 AM",
+  customer: "R. Castillo",
+  address: "2214 Pecan Hollow Dr",
+  service: "EV charger install, 240V circuit",
+  price: "$1,150",
+  date: "Thu, Jul 16, 9 to 11 AM",
   phone: "(512) 555-0148",
 };
 
 export const tools: ToolTarget[] = [
-  { name: "Ledgerbook", kind: "Accounting & invoicing" },
-  { name: "Pipeline", kind: "CRM: contacts & deals" },
-  { name: "Calendar", kind: "Scheduling" },
-  { name: "CrewHQ", kind: "Field app: work orders" },
+  { name: "QuickBooks customer", kind: "Who gets the bill" },
+  { name: "QuickBooks invoice", kind: "What the job cost" },
 ];
 
 export const mappings: ToolMapping[] = [
   {
-    toolName: "Ledgerbook",
-    kind: "Accounting & invoicing",
+    toolName: "QuickBooks customer",
+    kind: "Who gets the bill",
     fields: [
-      { label: "Customer", value: "Elena Vargas" },
-      { label: "Billing address", value: "512 Cypress Bend" },
-      { label: "Item", value: "Quarterly pest plan – initial" },
-      { label: "Amount", value: "$149.00" },
-      { label: "Invoice", value: "Draft #1043" },
+      { label: "Name", value: "R. Castillo" },
+      { label: "Billing address", value: "2214 Pecan Hollow Dr" },
+      { label: "Phone", value: "(512) 555-0148" },
+      { label: "Job number", value: "#4127" },
     ],
   },
   {
-    toolName: "Pipeline",
-    kind: "CRM: contacts & deals",
+    toolName: "QuickBooks invoice",
+    kind: "What the job cost",
     fields: [
-      { label: "Contact", value: "Elena Vargas" },
-      { label: "Stage", value: "Won" },
-      { label: "Deal", value: "Quarterly plan" },
-      { label: "Value", value: "$149" },
-      { label: "Source", value: "Online booking" },
-    ],
-  },
-  {
-    toolName: "Calendar",
-    kind: "Scheduling",
-    fields: [
-      { label: "Title", value: "Guardian: initial pest visit (Vargas)" },
-      { label: "When", value: "Thu Jul 17 · 9:00–11:00 AM" },
-      { label: "Location", value: "512 Cypress Bend" },
-      { label: "Route", value: "Route 3" },
-    ],
-  },
-  {
-    toolName: "CrewHQ",
-    kind: "Field app: work orders",
-    fields: [
-      { label: "Work order", value: "Quarterly initial: Vargas" },
-      { label: "Address", value: "512 Cypress Bend" },
-      { label: "Window", value: "9–11 AM" },
-      { label: "Notes", value: "Gate code at booking; dog on site" },
+      { label: "Customer", value: "R. Castillo" },
+      { label: "Line", value: "EV charger install, 240V circuit" },
+      { label: "Amount", value: "$1,150.00" },
+      { label: "Job date", value: "Jul 16" },
+      { label: "Memo", value: "Job #4127. Electrician: Marcus" },
+      { label: "Status", value: "Draft. Not sent." },
     ],
   },
 ];
 
 export const reconciliation: Reconciliation = {
   duplicateFound: true,
-  existingLabel: "Existing account: Elena Vargas, last serviced 14 mo ago (lapsed)",
+  existingLabel: "Possible match in QuickBooks: Rosa Castillo, panel upgrade last year",
   matchReason:
-    "Same service address as the booking, and 'E. Vargas' lines up with Elena Vargas on file. It just came in looking like a brand-new customer.",
+    "Same address as the job. The name is spelled a different way and the phone number is new. That is not a sure match, so a person decides.",
   conflicts: [
     {
       field: "Name",
-      incoming: "E. Vargas",
-      existing: "Elena Vargas",
-      resolution: "Merged onto the existing full-name record.",
+      incoming: "R. Castillo",
+      existing: "Rosa Castillo",
+      resolution: "Flagged for the office. Dana picked the customer already in QuickBooks.",
     },
     {
       field: "Phone",
       incoming: "(512) 555-0148",
       existing: "(512) 555-0132",
-      resolution: "Updated to the new number; kept the old on file as history.",
+      resolution: "Flagged for the office. Dana kept the new number and left the old one in the notes.",
     },
   ],
-  note: "Instead of a second 'E. Vargas' customer, the job attached to the real Elena Vargas and reactivated her lapsed quarterly plan.",
+  note: "Nothing was saved until Dana chose. The job went onto Rosa Castillo, and QuickBooks did not get a second customer named R. Castillo.",
 };
 
 export const syncResult: SyncSummary = {
-  headline: "Written to all 4 tools",
+  headline: "Saved to QuickBooks",
   rows: [
-    { toolName: "Ledgerbook", detail: "Customer matched · draft invoice #1043" },
-    { toolName: "Pipeline", detail: "Deal marked Won on the existing contact" },
-    { toolName: "Calendar", detail: "Visit booked Thu 9–11 AM" },
-    { toolName: "CrewHQ", detail: "Work order created for Route 3" },
+    { toolName: "QuickBooks customer", detail: "Rosa Castillo updated. No second customer made." },
+    { toolName: "QuickBooks invoice", detail: "Draft invoice #1043 for $1,150.00. Not sent." },
   ],
-  note: "One entry became four correct records. No duplicate, no retyping.",
+  note: "One entry in Housecall Pro. Two correct records in QuickBooks. Nobody typed it twice, and the office still sends the invoice.",
 };
 
 export const results: ResultsSummary = {
-  toolsSynced: 4,
-  fieldsMapped: "18",
-  duplicatesPrevented: "1 (this job)",
-  timeSaved: "~9 min/job",
+  toolsSynced: 2,
+  fieldsMapped: "10",
+  duplicatesPrevented: "3",
+  timeSaved: "About 6 hours",
   takeaway:
-    "One booking flowed into accounting, CRM, calendar, and the crew app, correctly shaped for each, with a duplicate customer caught before it doubled up. The office stops retyping, the books stay clean, and nothing falls through the gap between tools.",
+    "This is a made-up month for a made-up shop. Voltline entered 64 jobs in Housecall Pro, and all 64 reached QuickBooks as a customer and a draft invoice. At about six minutes of retyping a job, that is about 6 hours back for the office. Three jobs looked like a customer already on file, so they waited for Dana to decide. The prices are the ones the office entered. The automation copies them and changes nothing.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
   map: {
     step: "map",
-    title: "AI: shaping the job for each tool",
+    title: "AI: copying the job for QuickBooks",
     lines: [
-      "Reading the one booking: customer, address, service, price, date, phone.",
-      "Translating those facts into each tool's own schema and field names.",
-      "Building a draft invoice, a CRM deal, a calendar event, and a work order.",
-      "Formatting the phone, price, and date the way each app expects them.",
-      "Pulling the booking notes through so the crew has what they need.",
+      "Reading the job the office entered: customer, address, work, price, date, phone.",
+      "Laying out a customer record from the name, address and phone.",
+      "Laying out a draft invoice with the same work and the same price.",
+      "Adding the job number and the electrician to the invoice memo.",
+      "Changing no price and no wording. Nothing is saved yet.",
     ],
   },
   reconcile: {
     step: "reconcile",
-    title: "AI: checking for duplicates",
+    title: "AI: checking for a customer already on file",
     lines: [
-      "Before writing anything, searching each tool for an existing match.",
-      "Matching on the service address even though the name came in abbreviated and the phone had changed.",
-      "Found it. This 'new' customer is a lapsed account, not a new one.",
-      "Merging onto the real record instead of creating a second customer.",
-      "Resolving the phone conflict, keeping history, and reactivating the plan.",
+      "Before saving anything, looking in QuickBooks for this customer.",
+      "No customer named R. Castillo. But Rosa Castillo has the same address.",
+      "The phone number is different, so this is not a sure match.",
+      "Not guessing. Holding the job and flagging both records for the office.",
+      "Dana decides which customer and which phone number to keep.",
     ],
   },
 };

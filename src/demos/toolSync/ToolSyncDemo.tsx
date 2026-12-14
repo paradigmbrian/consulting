@@ -38,8 +38,8 @@ const ToolSyncDemo = () => {
     <DemoProvider steps={steps}>
       <DemoShell
         eyebrow="Paradigm Shift: Automation Demo"
-        title={`Tool-to-tool sync for ${business.name}`}
-        lede="A click-through of how one booking flows into every tool, shaped for each app and de-duplicated on the way, instead of being retyped four times."
+        title={`Job software to QuickBooks for ${business.name}`}
+        lede="A click-through on a made-up electrical shop. The office enters a job once in Housecall Pro. It shows up in QuickBooks as the customer and the invoice, with no retyping."
         backTo={workflowPath("tool-sync")}
         renderStage={renderStage}
       />

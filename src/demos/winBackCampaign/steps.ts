@@ -1,7 +1,7 @@
 import {
   FaFileImport,
   FaFilter,
-  FaPenFancy,
+  FaFan,
   FaPaperPlane,
   FaInbox,
   FaChartLine,
@@ -9,10 +9,10 @@ import {
 import type { DemoStep } from "../shared/types";
 
 export const steps: DemoStep[] = [
-  { id: "import", label: "Import list", Icon: FaFileImport },
-  { id: "segment", label: "Segment", Icon: FaFilter, isAi: true },
-  { id: "offer", label: "Craft offer", Icon: FaPenFancy, isAi: true },
+  { id: "import", label: "Customer list", Icon: FaFileImport },
+  { id: "segment", label: "Who is overdue", Icon: FaFilter, isAi: true },
+  { id: "offer", label: "Offer and message", Icon: FaFan, isAi: true },
   { id: "send", label: "Send", Icon: FaPaperPlane },
-  { id: "replies", label: "Replies & bookings", Icon: FaInbox },
+  { id: "replies", label: "Replies to the office", Icon: FaInbox },
   { id: "results", label: "Results", Icon: FaChartLine },
 ];

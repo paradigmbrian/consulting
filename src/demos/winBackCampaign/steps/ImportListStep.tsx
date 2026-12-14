@@ -2,23 +2,23 @@ import { FaDatabase } from "react-icons/fa";
 import type { WorkflowProvider } from "../types";
 
 const ImportListStep = ({ provider }: { provider: WorkflowProvider }) => {
-  const practice = provider.getPractice();
-  const patients = provider.getPatients();
+  const company = provider.getCompany();
+  const customers = provider.getCustomers();
   return (
     <div className="wb-step">
-      <h3 className="wb-heading">Import the past-patient list</h3>
+      <h3 className="wb-heading">Load the past-customer list</h3>
       <p className="wb-sub">
-        Pull {practice.name}'s patient history straight from{" "}
-        {practice.listSource}. No manual export gymnastics.
+        Start with the customers {company.name} already has. The list comes
+        from one export. Nobody builds it by hand.
       </p>
 
       <div className="wb-source">
         <FaDatabase className="wb-source-icon" />
         <div>
-          <p className="wb-source-name">{practice.listSource}</p>
+          <p className="wb-source-name">{company.listSource}</p>
           <p className="wb-source-meta">
-            {practice.listSize.toLocaleString()} patient records · target:{" "}
-            {practice.winBackWindow.toLowerCase()}
+            {company.listSize.toLocaleString()} customer records · target:{" "}
+            {company.winBackWindow}
           </p>
         </div>
       </div>
@@ -26,24 +26,27 @@ const ImportListStep = ({ provider }: { provider: WorkflowProvider }) => {
       <table className="wb-table">
         <thead>
           <tr>
-            <th>Patient</th>
+            <th>Customer</th>
             <th>Last visit</th>
-            <th>Last service</th>
+            <th>Last job</th>
             <th>Contact</th>
           </tr>
         </thead>
         <tbody>
-          {patients.map((p) => (
-            <tr key={p.id}>
-              <td>{p.name}</td>
-              <td>{p.lastVisitLabel}</td>
-              <td>{p.lastService}</td>
-              <td className="wb-mono">{p.contact}</td>
+          {customers.map((c) => (
+            <tr key={c.id}>
+              <td>{c.name}</td>
+              <td>{c.lastVisitLabel}</td>
+              <td>{c.lastService}</td>
+              <td className="wb-mono">{c.contact}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="wb-note">Showing 4 of {practice.listSize.toLocaleString()} records.</p>
+      <p className="wb-note">
+        Showing {customers.length} of {company.listSize.toLocaleString()}{" "}
+        records.
+      </p>
     </div>
   );
 };

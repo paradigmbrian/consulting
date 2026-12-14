@@ -1,4 +1,4 @@
-import { FaUserPlus } from "react-icons/fa";
+import { FaBolt } from "react-icons/fa";
 import type { WorkflowProvider } from "../types";
 
 const SignupStep = ({ provider }: { provider: WorkflowProvider }) => {
@@ -8,18 +8,18 @@ const SignupStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="nco-step">
       <h3 className="nco-heading">
-        A new customer just booked. The clock starts now
+        A customer just agreed to a panel upgrade
       </h3>
       <p className="nco-sub">
-        {signup.customerName} signed up for {business.name} through the website.
-        It's a bare form submission: a name, an address, and a few facts.
-        Turning that into a welcomed, ready-to-serve customer used to cost the
-        owner 20 minutes.
+        {signup.customerName} accepted an estimate from {business.name}. The
+        owner agreed the price with her in person, and the office set the visit
+        day. All the office has is a name, an address and a few facts. Getting
+        her ready for the visit used to take about 20 minutes of typing.
       </p>
 
       <div className="nco-booking">
         <div className="nco-booking-head">
-          <FaUserPlus className="nco-booking-icon" aria-hidden="true" />
+          <FaBolt className="nco-booking-icon" aria-hidden="true" />
           <div className="nco-booking-headmeta">
             <p className="nco-booking-name">{signup.customerName}</p>
             <p className="nco-booking-address">{signup.address}</p>
@@ -28,7 +28,7 @@ const SignupStep = ({ provider }: { provider: WorkflowProvider }) => {
         </div>
 
         <div className="nco-booking-service">
-          <span className="nco-booking-label">Booked</span>
+          <span className="nco-booking-label">Job</span>
           <span className="nco-booking-value">{signup.serviceBooked}</span>
         </div>
 
@@ -42,7 +42,7 @@ const SignupStep = ({ provider }: { provider: WorkflowProvider }) => {
       </div>
 
       <p className="nco-note">
-        Raw and impersonal: exactly where onboarding usually stalls.
+        This is where a new job usually goes quiet until the day of the visit.
       </p>
     </div>
   );

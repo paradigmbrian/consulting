@@ -12,10 +12,11 @@ const AnalyzeStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="wr-step">
-      <h3 className="wr-heading">It reads the whole week in one pass</h3>
+      <h3 className="wr-heading">It reads all three tools in one pass</h3>
       <p className="wr-sub">
-        The AI pulls every tool's numbers into one place, compares them against
-        last week, and flags what actually moved, and what needs attention.
+        The AI reads the numbers from the phone system, the job software and
+        the invoicing tool. It checks that the totals agree and marks what the
+        owner should look at.
       </p>
 
       <AiPanel

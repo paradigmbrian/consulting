@@ -42,8 +42,8 @@ export interface FirstVisit {
 
 export interface ResultsSummary {
   customersOnboarded: number;
-  avgTimeToFirstVisit: string;
-  agreementsSigned: string;
+  welcomeSent: string;
+  accessDetailsReceived: string;
   hoursSaved: string;
   takeaway: string;
 }

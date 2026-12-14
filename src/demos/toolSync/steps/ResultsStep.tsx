@@ -3,18 +3,18 @@ import type { WorkflowProvider } from "../types";
 const ResultsStep = ({ provider }: { provider: WorkflowProvider }) => {
   const results = provider.getResults();
   const tally = [
-    { num: String(results.toolsSynced), label: "Tools in sync" },
-    { num: results.timeSaved, label: "Double-entry saved", hl: true },
-    { num: results.fieldsMapped, label: "Fields mapped" },
-    { num: results.duplicatesPrevented, label: "Duplicates prevented" },
+    { num: String(results.toolsSynced), label: "Tools kept in step" },
+    { num: results.timeSaved, label: "Retyping saved in the month", hl: true },
+    { num: results.fieldsMapped, label: "Fields copied per job" },
+    { num: results.duplicatesPrevented, label: "Double customers flagged" },
   ];
 
   return (
     <div className="tts-step">
-      <h3 className="tts-heading">One entry, four tools, zero retyping</h3>
+      <h3 className="tts-heading">A made-up month at Voltline: 64 jobs, typed once</h3>
       <p className="tts-sub">
-        Every booking flows into accounting, CRM, calendar, and the crew app,
-        correctly shaped for each, with duplicates caught before they land.
+        Each job the office enters goes into QuickBooks as the customer and a
+        draft invoice. A customer that may already be on file waits for a person.
       </p>
 
       <div className="tts-tally">

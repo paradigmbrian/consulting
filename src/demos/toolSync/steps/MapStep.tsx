@@ -11,11 +11,11 @@ const MapStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="tts-step">
-      <h3 className="tts-heading">It shapes the one job for every tool</h3>
+      <h3 className="tts-heading">It copies the job into the form QuickBooks needs</h3>
       <p className="tts-sub">
-        Each app wants the same facts in a different shape. The AI reads the
-        booking once and builds the right record for each: a draft invoice, a
-        CRM deal, a calendar event, and a work order.
+        The AI reads the job once and lays out two records: the customer and a
+        draft invoice. The work and the price are the ones the office entered.
+        It changes neither, and nothing is saved yet.
       </p>
 
       <AiPanel

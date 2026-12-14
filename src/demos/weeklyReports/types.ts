@@ -47,7 +47,7 @@ export interface ResultsSummary {
   reportsDelivered: number;
   avgReadTime: string;
   actionsTaken: number;
-  hoursSaved: string;
+  toolsRead: string;
   takeaway: string;
 }
 

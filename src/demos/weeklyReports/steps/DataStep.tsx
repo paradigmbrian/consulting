@@ -7,13 +7,12 @@ const DataStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="wr-step">
       <h3 className="wr-heading">
-        Sunday night: a week's worth of numbers, unread
+        Sunday night: last week's numbers sit in three tools
       </h3>
       <p className="wr-sub">
-        {business.name} ran the crews all week. The numbers piled up across five
-        different apps (revenue, jobs, leads, quotes, reviews, missed calls,
-        crew hours) and no one has time to log into five dashboards to read
-        them.
+        {business.name} was on jobs all week. The calls are in the phone
+        system. The jobs are in the job software. The invoices are in the
+        invoicing tool. Nobody has time to open all three and add them up.
       </p>
 
       <div className="wr-rawgrid">
@@ -27,8 +26,8 @@ const DataStep = ({ provider }: { provider: WorkflowProvider }) => {
       </div>
 
       <p className="wr-note">
-        Raw, scattered, and unglamorous: exactly the pile that never gets
-        looked at.
+        Every number here is already in a tool the shop pays for. It just
+        never gets read in one place.
       </p>
     </div>
   );

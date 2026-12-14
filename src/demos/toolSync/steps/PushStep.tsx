@@ -26,10 +26,10 @@ const PushStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="tts-step">
-      <h3 className="tts-heading">It writes the record to all four tools</h3>
+      <h3 className="tts-heading">It saves the customer and the invoice</h3>
       <p className="tts-sub">
-        With everything shaped and de-duplicated, the records go out to each app
-        at once. No copy-paste, no tab-switching.
+        Once Dana has chosen the customer, both records go into QuickBooks. The
+        invoice is a draft. The office checks it and sends it.
       </p>
 
       <div className="tts-sync">
@@ -49,10 +49,10 @@ const PushStep = ({ provider }: { provider: WorkflowProvider }) => {
                 <span className="tts-sync-status">
                   {isSynced ? (
                     <>
-                      <FaCheckCircle aria-hidden="true" /> Synced
+                      <FaCheckCircle aria-hidden="true" /> Saved
                     </>
                   ) : (
-                    "Writing…"
+                    "Saving…"
                   )}
                 </span>
               </div>

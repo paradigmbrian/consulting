@@ -1,4 +1,4 @@
-import { FaFileImport } from "react-icons/fa";
+import { FaBolt } from "react-icons/fa";
 import type { WorkflowProvider } from "../types";
 
 const IntakeStep = ({ provider }: { provider: WorkflowProvider }) => {
@@ -9,26 +9,26 @@ const IntakeStep = ({ provider }: { provider: WorkflowProvider }) => {
   const fields = [
     { label: "Customer", value: job.customer },
     { label: "Address", value: job.address },
-    { label: "Service", value: job.service },
-    { label: "Price", value: job.price },
+    { label: "Work", value: job.service },
+    { label: "Price (set by the office)", value: job.price },
     { label: "Date", value: job.date },
     { label: "Phone", value: job.phone },
   ];
 
   return (
     <div className="tts-step">
-      <h3 className="tts-heading">One job, four tools, and a lot of retyping</h3>
+      <h3 className="tts-heading">One job, typed in twice</h3>
       <p className="tts-sub">
-        A job just came into {business.name}'s booking tool. To actually run it,
-        the same details have to land in four other apps, normally typed in by
-        hand, four times over.
+        Dana in the office at {business.name} just entered this job in Housecall
+        Pro. The same customer and the same price also have to go into
+        QuickBooks. Today she types them a second time.
       </p>
 
       <div className="tts-intake">
         <div className="tts-intake-head">
-          <FaFileImport className="tts-intake-icon" aria-hidden="true" />
-          <span className="tts-intake-title">New booking</span>
-          <span className="tts-intake-source">from the scheduling tool</span>
+          <FaBolt className="tts-intake-icon" aria-hidden="true" />
+          <span className="tts-intake-title">New job</span>
+          <span className="tts-intake-source">entered in Housecall Pro</span>
         </div>
         <dl className="tts-fields">
           {fields.map((f) => (
@@ -40,7 +40,7 @@ const IntakeStep = ({ provider }: { provider: WorkflowProvider }) => {
         </dl>
       </div>
 
-      <p className="tts-flow-label">Needs to reach</p>
+      <p className="tts-flow-label">Also needed in the books</p>
       <div className="tts-tools">
         {tools.map((t) => (
           <div key={t.name} className="tts-tool-chip">
@@ -51,8 +51,8 @@ const IntakeStep = ({ provider }: { provider: WorkflowProvider }) => {
       </div>
 
       <p className="tts-note">
-        Four apps, none of them talking: where double entry and duplicate
-        customers creep in.
+        Two tools that do not talk to each other. That is where the retyping
+        and the double customers come from. A shop on Jobber has the same gap.
       </p>
     </div>
   );
