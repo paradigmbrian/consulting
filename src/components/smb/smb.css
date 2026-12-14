@@ -237,3 +237,37 @@
   font-size: 1.08rem;
   color: var(--color-text);
 }
+
+/* ---- Offer pages: "What happens after you pay" / "How to start" ---- */
+.smb-start {
+  list-style: none;
+  max-width: 78ch;
+}
+
+.smb-start li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.smb-start li:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Amber is a fill on dark grounds only: on this light one the number is ink. */
+.smb-start .su-num {
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.smb-start p {
+  font-size: 1.08rem;
+  color: var(--color-text);
+}
+
+/* The hero's button sits in a .su-pay block; the note follows it. */
+.su-hero-text .su-pay {
+  align-items: flex-start;
+}

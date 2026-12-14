@@ -3,6 +3,7 @@ import { BLOG_AUTHOR_NAME, BLOG_RSS_PATH, BLOG_TITLE, blogPostPath } from "../da
 import { activeCampaign, campaigns, type Campaign } from "../data/campaign";
 import { servicePath, type Service } from "../data/services";
 import { smallBusiness } from "../data/smallBusiness";
+import type { SmbOffer } from "../data/smbOffers";
 import {
   COMPANY_LINKEDIN_URL,
   OWNER_NAME,
@@ -180,6 +181,35 @@ export const smallBusinessJsonLd = (): JsonLd => ({
   audience: {
     "@type": "Audience",
     audienceType: smallBusiness.eyebrow.replace(/^For /, ""),
+  },
+});
+
+/** One small business offer page: a priced service. The Watch Plan is priced by the month. */
+export const smbOfferJsonLd = (offer: SmbOffer): JsonLd => ({
+  "@context": CONTEXT,
+  "@type": "Service",
+  name: offer.name,
+  description: offer.metaDescription,
+  url: absoluteUrl(offer.path),
+  provider: { "@id": ORGANIZATION_ID },
+  audience: {
+    "@type": "Audience",
+    audienceType: smallBusiness.eyebrow.replace(/^For /, ""),
+  },
+  offers: {
+    "@type": "Offer",
+    price: offer.price,
+    priceCurrency: "USD",
+    ...(offer.priceUnit === "/month"
+      ? {
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: offer.price,
+            priceCurrency: "USD",
+            unitCode: "MON",
+          },
+        }
+      : {}),
   },
 });
 

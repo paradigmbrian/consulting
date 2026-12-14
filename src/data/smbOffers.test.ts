@@ -6,6 +6,7 @@ import {
   setupBuyEnabled,
   smbCta,
   smbOffers,
+  smbStart,
   teamSessionLine,
   watchPlan,
   watchPlanBuyEnabled,
@@ -95,5 +96,39 @@ describe("the buy flags", () => {
       label: "Start the Watch Plan ($297/mo)",
       href: watchPlan.checkoutUrl,
     });
+  });
+});
+
+describe("what happens after you pay", () => {
+  it("starts the Lead Leak Check with the kickoff booking", () => {
+    expect(smbStart(leakCheck)).toEqual({
+      title: "What happens after you pay",
+      steps: expect.arrayContaining([]),
+    });
+    expect(smbStart(leakCheck).steps[0]).toBe(
+      "After you pay, you'll pick a time for a 30-minute kickoff.",
+    );
+  });
+
+  it("explains how to start while an offer is not sold online", () => {
+    expect(smbStart(catchSetup, false).title).toBe("How to start");
+    expect(smbStart(catchSetup, false).steps[0]).toContain("free 20-minute call");
+    expect(smbStart(watchPlan, false).title).toBe("How to start");
+  });
+
+  it("switches to the after-payment text when the flag is on", () => {
+    expect(smbStart(catchSetup, true).title).toBe("What happens after you pay");
+    expect(smbStart(catchSetup, true).steps[0]).toMatch(/^After you pay/);
+    expect(smbStart(watchPlan, true).steps[0]).toMatch(/^After you pay/);
+  });
+
+  it("stays in the house voice in every state", () => {
+    for (const offer of smbOffers) {
+      for (const enabled of [true, false]) {
+        const { steps } = smbStart(offer, enabled);
+        expect(steps.length).toBeGreaterThanOrEqual(3);
+        expect(steps.join(" ")).not.toMatch(FORBIDDEN);
+      }
+    }
   });
 });

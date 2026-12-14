@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { requireService } from "../data/services";
+import { leakCheck, watchPlan } from "../data/smbOffers";
 import { HOME_DESCRIPTION, SITE_SHORT_NAME } from "../data/site";
 import { publishedWorkflows } from "./routes";
 import {
@@ -16,6 +17,7 @@ import {
   personJsonLd,
   serviceJsonLd,
   smallBusinessJsonLd,
+  smbOfferJsonLd,
   websiteJsonLd,
   workflowBreadcrumb,
   workflowJsonLd,
@@ -289,5 +291,25 @@ describe("the three home routes", () => {
     const hidden = pageMetadata({ title: "T", description: "D", path: "/startups", noindex: true });
     expect(hidden.alternates?.canonical).toBe("/startups");
     expect(hidden.robots).toEqual({ index: false, follow: true });
+  });
+});
+
+describe("small business offer JSON-LD", () => {
+  it("prices the Lead Leak Check as a one-time service", () => {
+    expect(smbOfferJsonLd(leakCheck)).toMatchObject({
+      "@type": "Service",
+      name: "Lead Leak Check",
+      url: "https://paradigmshiftdev.io/lead-leak-check",
+      offers: { "@type": "Offer", price: 495, priceCurrency: "USD" },
+    });
+    expect(
+      (smbOfferJsonLd(leakCheck).offers as Record<string, unknown>).priceSpecification,
+    ).toBeUndefined();
+  });
+
+  it("prices the Watch Plan by the month", () => {
+    expect(smbOfferJsonLd(watchPlan)).toMatchObject({
+      offers: { price: 297, priceSpecification: { unitCode: "MON", price: 297 } },
+    });
   });
 });
