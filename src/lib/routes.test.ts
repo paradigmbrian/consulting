@@ -43,12 +43,14 @@ describe("routes", () => {
       expect(routes).toContain("/");
       expect(routes).not.toContain("/small-business");
       expect(routes).not.toContain("/startups");
-      // Everything else stays listed under both values.
-      expect(routes).toContain("/small-business/missed-call-text-back");
-      expect(routes).toContain("/services/ai-strategy-sprint");
-      expect(routes).toContain("/scorecard");
-      expect(routes).toContain("/lead-leak-check");
-      expect(routes).toHaveLength(allRoutes().length - 2);
+      // The sitemap lists the active campaign's pages only (Brian, 14 Dec 2026).
+      const smbPages = ["/small-business/missed-call-text-back", "/lead-leak-check"];
+      const startupPages = ["/services/ai-strategy-sprint", "/scorecard"];
+      for (const path of active === "smb" ? smbPages : startupPages) expect(routes).toContain(path);
+      for (const path of active === "smb" ? startupPages : smbPages) expect(routes).not.toContain(path);
+      // Shared pages are always listed.
+      expect(routes).toContain("/terms");
+      expect(routes).toContain("/privacy");
     },
   );
 });

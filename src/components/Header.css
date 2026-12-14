@@ -207,3 +207,20 @@
     white-space: nowrap;
   }
 }
+
+/* Phone tap targets: every small business header link is at least 44px tall. */
+@media (max-width: 740px) {
+  .site-header--smb .site-header-brand,
+  .site-header--smb .site-header-link,
+  .site-header--smb .site-header-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .site-header--smb .site-header-inner {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    row-gap: 0;
+  }
+}

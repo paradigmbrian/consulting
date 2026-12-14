@@ -9,7 +9,7 @@ import { TERMS_PATH } from "../data/terms";
 import { workflows, type PublishedWorkflow } from "../data/workflows";
 import { workflowDemoPath, workflowPath } from "../data/workflowPaths";
 import { visiblePosts } from "./blog/posts";
-import { homeRouteSeo } from "./seo";
+import { routeSeo } from "./seo";
 
 export const publishedWorkflows = (): PublishedWorkflow[] =>
   workflows.filter((w): w is PublishedWorkflow => w.published);
@@ -51,7 +51,7 @@ export const allRoutes = (): string[] => [...pageRoutes(), ...demoRoutes()];
 /**
  * What sitemap.xml lists: every route except the two campaign home routes,
  * /small-business and /startups. One of them is a copy of "/" and the other is
- * noindex (see homeRouteSeo).
+ * noindex (see routeSeo).
  */
 export const sitemapRoutes = (active: Campaign = activeCampaign): string[] =>
-  allRoutes().filter((path) => homeRouteSeo(path, active).inSitemap);
+  allRoutes().filter((path) => routeSeo(path, active).inSitemap);

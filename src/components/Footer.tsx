@@ -13,7 +13,7 @@ const Footer = ({ campaign }: { campaign: Campaign }) => {
     campaigns[campaign];
   const showBlog = campaign === "startup" && publishedPosts().length > 0;
   return (
-    <footer className="footer">
+    <footer className={`footer footer--${campaign}`}>
       <div className="container">
         <div className="footer-content">
           <div className="footer-about">

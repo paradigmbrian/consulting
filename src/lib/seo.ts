@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { BLOG_AUTHOR_NAME, BLOG_RSS_PATH, BLOG_TITLE, blogPostPath } from "../data/blog";
 import { activeCampaign, campaigns, type Campaign } from "../data/campaign";
 import { servicePath, type Service } from "../data/services";
-import { smallBusiness } from "../data/smallBusiness";
-import type { SmbOffer } from "../data/smbOffers";
+import { SCORECARD_PATH } from "../data/scorecard";
+import { SMALL_BUSINESS_PATH, smallBusiness } from "../data/smallBusiness";
+import {
+  LEAD_CATCH_SETUP_PATH,
+  LEAD_LEAK_CHECK_PATH,
+  WATCH_PLAN_PATH,
+  type SmbOffer,
+} from "../data/smbOffers";
 import {
   COMPANY_LINKEDIN_URL,
   OWNER_NAME,
@@ -55,14 +61,36 @@ export interface HomeRouteSeo {
  * home. That campaign's own route (/small-business or /startups) is the same
  * page, so it names "/" as its canonical. The other campaign's home stays
  * live but is noindex while it is inactive. Neither is in the sitemap. Every
- * other path is an ordinary page. `active` exists so a test can check both.
+ * page of the campaign that is not active (its offer or service pages, its
+ * use cases and demos, its scorecard) is also noindex and out of the sitemap
+ * (Brian, 14 Dec 2026). Pages stay live either way. `active` exists so a test
+ * can check both.
  */
-export const homeRouteSeo = (path: string, active: Campaign = activeCampaign): HomeRouteSeo => {
+/**
+ * The pages that belong to one campaign, by path prefix. The blog, /terms,
+ * /privacy and "/" belong to neither and are always indexed.
+ */
+const CAMPAIGN_PATHS: Record<Campaign, string[]> = {
+  startup: ["/services/", SCORECARD_PATH],
+  smb: [LEAD_LEAK_CHECK_PATH, LEAD_CATCH_SETUP_PATH, WATCH_PLAN_PATH, `${SMALL_BUSINESS_PATH}/`],
+};
+
+const ownerOf = (path: string): Campaign | undefined =>
+  (Object.keys(CAMPAIGN_PATHS) as Campaign[]).find((campaign) =>
+    CAMPAIGN_PATHS[campaign].some((p) => (p.endsWith("/") ? path.startsWith(p) : path === p)),
+  );
+
+export const routeSeo = (path: string, active: Campaign = activeCampaign): HomeRouteSeo => {
   const home = Object.values(campaigns).find((c) => c.homePath === path);
-  if (!home) return { canonical: path, noindex: false, inSitemap: true };
-  return home.key === active
-    ? { canonical: "/", noindex: false, inSitemap: false }
-    : { canonical: path, noindex: true, inSitemap: false };
+  if (home) {
+    return home.key === active
+      ? { canonical: "/", noindex: false, inSitemap: false }
+      : { canonical: path, noindex: true, inSitemap: false };
+  }
+  // A page of the campaign that is not active: live, but out of search.
+  const owner = ownerOf(path);
+  const hidden = owner !== undefined && owner !== active;
+  return { canonical: path, noindex: hidden, inSitemap: !hidden };
 };
 
 export function pageMetadata({
@@ -74,12 +102,14 @@ export function pageMetadata({
   noindex = false,
 }: PageMeta): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_SHORT_NAME}`;
+  // The campaign switch decides indexing; a page can only add noindex, not remove it.
+  const hidden = noindex || routeSeo(path).noindex;
   const image = { url: ogImagePath(path), width: 1200, height: 630, alt: title };
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: canonicalPath ?? path },
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    ...(hidden ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "website",
       locale: "en_US",

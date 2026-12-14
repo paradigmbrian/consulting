@@ -55,14 +55,33 @@ test.describe("content", () => {
       await expect(main.locator("#demos .smb-demo-title")).toHaveText(DEMOS);
       await expect(main.locator("#demos").getByRole("link", { name: "Try the demo" })).toHaveCount(2);
       await expect(main.locator("#demos")).toContainText("Asks every customer how the job went");
-      await expect(main.locator("a[href='/small-business/automated-quoting']")).toHaveCount(0);
+      // The other seven are a plain list of add-ons, not cards.
+      const later = main.locator("#demos .smb-later");
+      await expect(later.locator("h3")).toHaveText("Later, once the basics work");
+      await expect(later).toContainText(
+        "Add-ons we can scope after your Setup is running. You approve every step.",
+      );
+      await expect(later.locator("li a")).toHaveText([
+        "Bring back past customers",
+        "Invoice & Payment Reminders",
+        "New customer welcome",
+        "Weekly Owner Reports",
+        "Stop typing jobs in twice",
+        "Automated Quoting",
+        "Job Scheduling & Dispatch",
+      ]);
+      await expect(main.locator(".aw-example-card")).toHaveCount(0);
 
       const about = main.locator("#about");
       await expect(about).toContainText("I'm Brian");
       await expect(about.locator("img")).toHaveCount(0);
-      await expect(about.getByRole("link", { name: "Read the case study" })).toHaveAttribute(
-        "href",
-        "/startups#case-study",
+      // Contractors are not sent to the startup case study (Brian, 14 Dec 2026).
+      await expect(about).toContainText(
+        "I track every call an AI makes. On one build, that found a change that cut cost per question by 76%.",
+      );
+      await expect(main.locator("a[href*='case-study']")).toHaveCount(0);
+      await expect(main.locator(".smb-wont")).toContainText(
+        "On calls and texts, the AI never quotes a price or books a job. You or your office do.",
       );
       await expect(page.locator("a[href*='linkedin.com/in/']")).toHaveCount(0);
 
@@ -116,6 +135,37 @@ test.describe("content", () => {
     }
     await page.goto("/small-business/missed-call-text-back");
     await expect(page.getByRole("main")).not.toContainText(/\$189|books the job|Booked:/);
+  });
+
+  test("every use-case page ends with the three offers, not the old pitch", async ({ page }) => {
+    for (const route of demoRoutes) {
+      const path = route.replace(/\/demo$/, "");
+      await page.goto(path);
+      const main = page.getByRole("main");
+      const steps = main.locator(".smb-step");
+      await expect(steps, path).toHaveCount(3);
+      await expect(steps.nth(0)).toContainText("Lead Leak Check · $500");
+      await expect(steps.nth(1)).toContainText("Lead Catch Setup · $1,500");
+      await expect(steps.nth(2)).toContainText("Watch Plan · $300");
+      await expect(main).not.toContainText(
+        /Why work with us|Discovery call|Handoff or hands-off|brittle no-code|Fixed scope/,
+      );
+    }
+  });
+
+  test("the reviews page has no draft, no gating and no statistics", async ({ page }) => {
+    await page.goto("/small-business/review-generation");
+    const main = page.getByRole("main");
+    await expect(main).not.toContainText(/draft|97%|74%/i);
+    await expect(main).toContainText("Every customer gets the same one-tap review link.");
+  });
+
+  test("no page shows an old price or the old Check link", async ({ page }) => {
+    for (const path of ["/", ...OFFER_PAGES, "/terms", "/small-business/missed-call-text-back"]) {
+      await page.goto(path);
+      const html = await page.content();
+      expect(html, path).not.toMatch(/\$495|\$297|28EcN46bRb0615365zbsc09|8x26oG7fV3xE7tr65zbsc0b/);
+    }
   });
 
   test("a use-case page books the lead call", async ({ page }) => {
@@ -172,6 +222,19 @@ test.describe("on a phone", () => {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  for (const path of ["/", "/lead-leak-check", "/small-business/missed-call-text-back"]) {
+    test(`header and footer links are at least 44px tall: ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const heights = await page
+        .locator("header a, footer a")
+        .evaluateAll((links) =>
+          links.map((a) => ({ text: a.textContent, h: Math.round(a.getBoundingClientRect().height) })),
+        );
+      expect(heights.length).toBeGreaterThan(8);
+      for (const link of heights) expect(link.h, String(link.text)).toBeGreaterThanOrEqual(44);
     });
   }
 

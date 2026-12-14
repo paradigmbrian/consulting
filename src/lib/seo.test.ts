@@ -9,7 +9,7 @@ import {
   demoBreadcrumb,
   demoMeta,
   faqJsonLd,
-  homeRouteSeo,
+  routeSeo,
   ogImagePath,
   ogName,
   organizationJsonLd,
@@ -241,13 +241,13 @@ describe("requireService", () => {
 
 describe("the three home routes", () => {
   it("while small business is active", () => {
-    expect(homeRouteSeo("/", "smb")).toEqual({ canonical: "/", noindex: false, inSitemap: true });
-    expect(homeRouteSeo("/small-business", "smb")).toEqual({
+    expect(routeSeo("/", "smb")).toEqual({ canonical: "/", noindex: false, inSitemap: true });
+    expect(routeSeo("/small-business", "smb")).toEqual({
       canonical: "/",
       noindex: false,
       inSitemap: false,
     });
-    expect(homeRouteSeo("/startups", "smb")).toEqual({
+    expect(routeSeo("/startups", "smb")).toEqual({
       canonical: "/startups",
       noindex: true,
       inSitemap: false,
@@ -255,21 +255,57 @@ describe("the three home routes", () => {
   });
 
   it("while startup is active", () => {
-    expect(homeRouteSeo("/", "startup")).toEqual({ canonical: "/", noindex: false, inSitemap: true });
-    expect(homeRouteSeo("/startups", "startup")).toEqual({
+    expect(routeSeo("/", "startup")).toEqual({ canonical: "/", noindex: false, inSitemap: true });
+    expect(routeSeo("/startups", "startup")).toEqual({
       canonical: "/",
       noindex: false,
       inSitemap: false,
     });
-    expect(homeRouteSeo("/small-business", "startup")).toEqual({
+    expect(routeSeo("/small-business", "startup")).toEqual({
       canonical: "/small-business",
       noindex: true,
       inSitemap: false,
     });
   });
 
+  // Brian, 14 Dec 2026: the switch also controls indexing. The other
+  // campaign's pages stay live but are noindex and out of the sitemap.
+  it("takes the startup pages out of search while small business is active", () => {
+    for (const path of ["/services/ai-strategy-sprint", "/services/fractional-ai-lead", "/scorecard"]) {
+      expect(routeSeo(path, "smb"), path).toEqual({ canonical: path, noindex: true, inSitemap: false });
+      expect(routeSeo(path, "startup"), path).toEqual({ canonical: path, noindex: false, inSitemap: true });
+    }
+  });
+
+  it("takes the small business pages out of search while startup is active", () => {
+    for (const path of [
+      "/lead-leak-check",
+      "/lead-catch-setup",
+      "/watch-plan",
+      "/small-business/missed-call-text-back",
+      "/small-business/missed-call-text-back/demo",
+    ]) {
+      expect(routeSeo(path, "startup"), path).toEqual({ canonical: path, noindex: true, inSitemap: false });
+      expect(routeSeo(path, "smb"), path).toEqual({ canonical: path, noindex: false, inSitemap: true });
+    }
+  });
+
+  it("keeps the blog and the legal pages indexed under both campaigns", () => {
+    for (const active of ["smb", "startup"] as const) {
+      for (const path of ["/blog", "/blog/some-post", "/terms", "/privacy"]) {
+        expect(routeSeo(path, active).noindex, path).toBe(false);
+      }
+    }
+  });
+
+  it("applies the rule in pageMetadata without the page asking", () => {
+    const inactive = routeSeo("/scorecard").noindex;
+    const meta = pageMetadata({ title: "T", description: "D", path: "/scorecard" });
+    expect(meta.robots).toEqual(inactive ? { index: false, follow: true } : undefined);
+  });
+
   it("leaves every other page alone", () => {
-    expect(homeRouteSeo("/terms", "smb")).toEqual({
+    expect(routeSeo("/terms", "smb")).toEqual({
       canonical: "/terms",
       noindex: false,
       inSitemap: true,

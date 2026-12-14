@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { homeRouteSeo } from "../src/lib/seo";
+import { routeSeo } from "../src/lib/seo";
 import { demoRoutes, pageRoutes } from "./routes";
 
 test.skip(({ viewport }) => viewport?.width !== 1280, "desktop project only");
@@ -10,7 +10,7 @@ for (const route of [...pageRoutes, ...demoRoutes]) {
   test(`head metadata: ${route}`, async ({ page }) => {
     await page.goto(route);
     // The active campaign's own URL is a copy of "/"; the other home is noindex.
-    const { canonical: canonicalPath, noindex } = homeRouteSeo(route);
+    const { canonical: canonicalPath, noindex } = routeSeo(route);
     const canonical = canonicalPath === "/" ? ORIGIN : `${ORIGIN}${canonicalPath}`;
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(noindex ? 1 : 0);

@@ -81,3 +81,12 @@
   font-weight: 500;
   color: var(--on-ink-label);
 }
+
+/* Phone tap targets: every small business footer link is at least 44px tall. */
+@media (max-width: 640px) {
+  .footer--smb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

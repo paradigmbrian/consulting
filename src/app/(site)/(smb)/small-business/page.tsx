@@ -2,14 +2,14 @@ import SmbHome from "@/components/smb/SmbHome";
 import JsonLd from "@/components/JsonLd";
 import { campaigns } from "@/data/campaign";
 import { smbFaq } from "@/data/smbHome";
-import { faqJsonLd, homeRouteSeo, pageMetadata, personJsonLd, smallBusinessJsonLd } from "@/lib/seo";
+import { faqJsonLd, routeSeo, pageMetadata, personJsonLd, smallBusinessJsonLd } from "@/lib/seo";
 
 /**
  * The small business home under its own URL. It is here whichever campaign is
  * active; while small business is active, "/" shows the same page.
  */
 const config = campaigns.smb;
-const seo = homeRouteSeo(config.homePath);
+const seo = routeSeo(config.homePath);
 
 export const metadata = pageMetadata({
   title: config.homeTitle,

@@ -105,9 +105,16 @@ any statistic.
 
 ## Key Details
 - **The campaign switch.** `/` renders the active campaign's home. Both homes always
-  exist at `/small-business` and `/startups`. `homeRouteSeo()` in `lib/seo.ts` is the one
+  exist at `/small-business` and `/startups`. `routeSeo()` in `lib/seo.ts` is the one
   rule: the active campaign's own URL is a copy (canonical `/`, not in the sitemap); the
-  other campaign's home is `noindex` and not in the sitemap. The SEO gate knows "copies".
+  other campaign's home is `noindex` and not in the sitemap. The switch also controls
+  indexing of the rest (Brian, 14 Dec 2026): every page of the inactive campaign
+  (startup: `/services/*`, `/scorecard`; small business: the offer pages, use cases and
+  demos) is `noindex` and out of the sitemap but stays live. `pageMetadata()` applies
+  this from the path, so a page does not ask. The blog, `/terms` and `/privacy` are
+  always indexed. Links into a campaign's home (`#demos`, `#about`) go to `/` while it is
+  active (`navFor`, `footerLinksFor`). `showOtherCampaignLink` in `data/campaign.ts`
+  hides the small footer link to the other campaign when `false`. The SEO gate knows "copies".
   `/terms`, `/privacy` and the 404 wear the active campaign's header; every other page
   wears its own campaign's, whichever is active. `Header`, `Footer` and `BookCallButton`
   take a `campaign` prop. `llms.txt` lists both campaigns, the active one first.
@@ -128,14 +135,18 @@ any statistic.
 - **Two featured demos, capture only** (Brian, 14 Dec 2026, after an audit against the
   vault research `Consulting/marketing/smb-research/smb-ai-automation-research.md`). The
   home page links two use cases in `smb/DemoList.tsx` (rows, not cards):
-  `FEATURED_SLUGS` in `data/workflows.ts`. The other seven pages and demos stay live at
-  their URLs but nothing links to them, and `llms.txt` omits them. The missed-call demo
+  `FEATURED_SLUGS` in `data/workflows.ts`. The other seven are add-ons: a plain text list
+  under "Later, once the basics work" (`laterWorkflows()`), never cards and never part of
+  the Setup; `llms.txt` omits them. Three have owner-word names: "Bring back past
+  customers", "New customer welcome", "Stop typing jobs in twice". The missed-call demo
   only captures the lead and hands it to a person: it never quotes a price, books a time
   or claims revenue (`demos/missedCallTextBack/script.test.ts`), which matches "What we
   won't do". Demo results must stay near the research figures (about 15 to 26 reviews
   per 100 requests).
 - **Reviews are never gated** (Brian, 14 Dec 2026): in the review use case and its demo
-  every customer gets the Google review link; an unhappy reply ALSO alerts the owner.
+  every customer gets the same Google review link; an unhappy reply ALSO alerts the owner.
+  Nothing is written for the customer: no draft review, on the page or in the demo. The
+  review page carries no statistics.
   `demos/reviewGeneration/script.test.ts` pins this. Never write copy that steers an
   unhappy customer away from a public review.
 - **Server components by default.** Only the nine demo entry components,
@@ -248,6 +259,10 @@ any statistic.
   the hero so it is in the first screen (a test enforces that on desktop and phone);
   Tally draws dark text on a transparent ground, so it must stay on a light surface. The home hero, the Sprint page and
   the footer link to it.
+- **The small business About proof line has no link** (Brian, 14 Dec 2026): contractors
+  are never sent to `/startups#case-study`. Its 76% figure is the case study's.
+- **Phone tap targets.** Small business header and footer links are at least 44px tall
+  on phones; `e2e/smb.spec.ts` measures them.
 - **No testimonials yet.** Never add a quote, a name or a result that a client did not give.
 - **Terms of Service (`/terms`, `components/Terms.tsx`) is a draft pending lawyer review.**
   It summarizes the agreement templates in the vault (`Consulting/contracts/`), which

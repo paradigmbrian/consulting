@@ -340,7 +340,7 @@ export const workflows: Workflow[] = [
       },
       {
         q: "How long does it take to build?",
-        a: "Longer than the missed-call one. Most of the time goes into your list rather than the automation: getting the export right, agreeing what counts as overdue, and settling on what's worth offering. Typically a few weeks from the discovery call to the first campaign going out.",
+        a: "Longer than the missed-call one. Most of the time goes into your list rather than the automation: getting the export right, agreeing what counts as overdue, and settling on what's worth offering. Typically a few weeks from the free call to the first campaign going out.",
       },
     ],
     showcase: {
@@ -459,7 +459,7 @@ export const workflows: Workflow[] = [
       },
       {
         q: "How long does it take to build?",
-        a: "It depends on how many stages of follow-up you want and what your invoicing tool lets us read. We scope it on the discovery call and agree it up front: real, robust engineering, and no surprise bills.",
+        a: "It depends on how many stages of follow-up you want and what your invoicing tool lets us read. We scope it on the free call and agree the price up front, with no surprise bills.",
       },
     ],
     showcase: {
@@ -655,11 +655,11 @@ export const workflows: Workflow[] = [
       },
       {
         q: "What if my numbers are a mess to begin with?",
-        a: "Then the report will show you that, which is usually the useful part. We look at what your tools actually hold during the discovery call and tell you straight if the data isn't there yet. Sometimes the honest answer is to fix how work gets logged first.",
+        a: "Then the report will show you that, which is usually the useful part. We look at what your tools actually hold during the free call and tell you straight if the data isn't there yet. Sometimes the honest answer is to fix how work gets logged first.",
       },
       {
         q: "Does this work with the software I already have?",
-        a: "Usually. Job-management, invoicing, and calendar tools generally have a way to read data out of them, and this is real, robust engineering rather than brittle no-code that breaks when a vendor changes something. If one of your tools genuinely can't be read, we'll tell you before you commit to anything.",
+        a: "Usually. Job-management, invoicing, and calendar tools generally have a way to read data out of them, and we build it to keep working when a vendor changes something. If one of your tools genuinely can't be read, we'll tell you before you commit to anything.",
       },
       {
         q: "Can I change what's in it?",
@@ -862,7 +862,7 @@ export const workflows: Workflow[] = [
       },
       {
         q: "How long does it take to build?",
-        a: "That depends less on the software than on your pricing. If the rules are already clear, it moves quickly; if they need untangling first, that's the longer part of the job. We work it out on the discovery call rather than guess at it here, and the scope we agree up front is the scope you get.",
+        a: "That depends less on the software than on your pricing. If the rules are already clear, it moves quickly; if they need untangling first, that's the longer part of the job. We work it out on the free call rather than guess at it here, and the scope we agree up front is the scope you get.",
       },
     ],
     showcase: {

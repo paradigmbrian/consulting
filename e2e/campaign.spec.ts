@@ -69,9 +69,23 @@ test("the two homes: one is indexed at '/', the copies are not in the way", asyn
   expect(sitemap).toContain(`<loc>${ORIGIN}</loc>`);
   expect(sitemap).not.toContain(`<loc>${ORIGIN}/startups</loc>`);
   expect(sitemap).not.toContain(`<loc>${ORIGIN}/small-business</loc>`);
-  for (const path of ["/lead-leak-check", "/lead-catch-setup", "/watch-plan", "/services/ai-strategy-sprint", "/scorecard"]) {
+  for (const path of ["/lead-leak-check", "/lead-catch-setup", "/watch-plan", "/small-business/tool-sync", "/terms"]) {
     expect(sitemap).toContain(`<loc>${ORIGIN}${path}</loc>`);
   }
+  // The switch controls indexing: the startup pages stay live, out of search.
+  for (const path of ["/services/ai-strategy-sprint", "/services/fractional-ai-lead", "/scorecard"]) {
+    expect(sitemap).not.toContain(`<loc>${ORIGIN}${path}</loc>`);
+    await page.route("https://tally.so/**", (r) => r.abort());
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(200);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  }
+  for (const path of ["/lead-leak-check", "/small-business/tool-sync", "/terms", "/privacy"]) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  }
+  await page.goto("/");
+  await expect(page.getByRole("banner").getByRole("link", { name: "Demos" })).toHaveAttribute("href", "/#demos");
 });
 
 test("the footer crosses to the other campaign without a reload", async ({ page }) => {

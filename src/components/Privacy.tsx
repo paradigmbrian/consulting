@@ -21,10 +21,10 @@ const Email = () => <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 
 const collected: { when: ReactNode; collect: string; use: string }[] = [
   {
-    when: <strong>Take the Startup AI Scorecard</strong>,
+    when: <strong>Take a scorecard or quiz</strong>,
     collect:
-      "First name, work email, company, role, company stage, and your answers and score",
-    use: "Show and email your results, send a short follow-up email series and occasional emails about AI for startups, and understand which areas startups struggle with",
+      "First name, email, the business details the form asks for, and your answers and score",
+    use: "Show and email your results, send a short follow-up email series and occasional emails about AI and automation for your business",
   },
   {
     when: (
@@ -33,8 +33,24 @@ const collected: { when: ReactNode; collect: string; use: string }[] = [
       </>
     ),
     collect:
-      "Name, email, company, stage, your answers about your AI challenges, and the time you pick",
+      "Name, email, your answers to the booking questions, and the time you pick",
     use: "Schedule and prepare for the call",
+  },
+  {
+    when: (
+      <>
+        <strong>Book the free lead call</strong> (via Calendly)
+      </>
+    ),
+    collect:
+      "Name, email, business type, the tools you use, and where leads slip through the cracks",
+    use: "Prepare for the call",
+  },
+  {
+    when: <strong>Buy a Lead Leak Check</strong>,
+    collect:
+      "Call history from your phone carrier or system, exports from your job software, or data from a temporary tracking number set up in your own account. These records may include your customers' phone numbers",
+    use: "Do the Check and write your report. Used only for the Check, never to contact your customers, and deleted within 30 days after your report unless you start a Setup",
   },
   {
     when: (
@@ -103,7 +119,8 @@ const Privacy = () => (
           </li>
           <li>
             We use it to send you what you asked for, run calls, deliver our
-            services and occasionally email you about AI for startups.
+            services and occasionally email you about AI and automation for
+            your business.
           </li>
           <li>
             We <strong>don&apos;t sell</strong> your personal information, and we
@@ -217,7 +234,7 @@ const Privacy = () => (
         <p>
           If you take the scorecard or sign up for our emails, we&apos;ll send
           your results, a short follow-up series and occasional emails about AI
-          for startups. Every email has an <strong>unsubscribe</strong> link.
+          and automation for your business. Every email has an <strong>unsubscribe</strong> link.
           You can also email us to be removed. We&apos;ll stop marketing emails
           promptly but may still send messages about a purchase or engagement.
         </p>

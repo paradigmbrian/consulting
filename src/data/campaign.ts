@@ -14,10 +14,14 @@
  *      in the JSON-LD of every page, and the social card of "/".
  *   4. Search engines: the active home's own route (/small-business or
  *      /startups) points its canonical at "/"; the inactive home is `noindex`.
- *      Both are left out of sitemap.xml. See homeRouteSeo() in lib/seo.ts.
+ *      Both are left out of sitemap.xml. The other pages of the inactive
+ *      campaign (startup: /services/*, /scorecard; small business: the three
+ *      offer pages, the use cases and their demos) are `noindex` and out of
+ *      the sitemap too. They stay live. The blog, /terms and /privacy are
+ *      always indexed. See routeSeo() in lib/seo.ts.
  *   5. llms.txt: the active campaign is listed first.
- *   6. Where a campaign's logo and "About" links go: "/" while it is active,
- *      its own route while it is not.
+ *   6. Where a campaign's logo and its home links ("About", "Demos") go: "/"
+ *      while it is active, its own route while it is not.
  *
  * It does NOT change: any page's URL, the small business pages (always the
  * small business header) or the startup pages (/startups, /services/*,
