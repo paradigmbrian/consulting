@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const CALL = "https://calendly.com/brian-paradigmshiftdev/ai-strategy-call-20-min";
 const SESSION = "https://buy.stripe.com/fZu3cugQv6JQ4hf9hLbsc06";
 
-for (const path of ["/", "/services/ai-strategy-sprint"]) {
+for (const path of ["/startups", "/services/ai-strategy-sprint"]) {
   test(`the 90-minute session on ${path} is paid first on Stripe`, async ({ page }) => {
     await page.goto(path);
     const session = page.locator(".su-extra", { hasText: "90-minute AI Strategy Session, $750" });
@@ -18,7 +18,7 @@ for (const path of ["/", "/services/ai-strategy-sprint"]) {
   });
 }
 
-for (const path of ["/", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"]) {
+for (const path of ["/startups", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"]) {
   test(`every call link on ${path} goes to the 20-minute call`, async ({ page }) => {
     await page.goto(path);
     const hrefs = await page

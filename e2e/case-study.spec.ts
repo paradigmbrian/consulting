@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // The case study is the one piece of proof on the site. Its numbers come from
 // Brian's own report; these tests pin the wording so no claim drifts.
-const PAGES = ["/", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"];
+const PAGES = ["/startups", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"];
 
 for (const path of PAGES) {
   test(`the case study on ${path} gives the measured result`, async ({ page }) => {

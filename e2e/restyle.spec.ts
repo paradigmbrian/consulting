@@ -5,31 +5,31 @@ import { test, expect } from "@playwright/test";
 test("the home page asks no other host for anything", async ({ page }) => {
   const hosts = new Set<string>();
   page.on("request", (r) => hosts.add(new URL(r.url()).host));
-  await page.goto("/");
+  await page.goto("/startups");
   await page.waitForLoadState("networkidle");
   expect([...hosts]).toEqual([new URL(page.url()).host]);
 });
 
 test("headings use the display face and body text uses Inter", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   const family = (sel: string) =>
     page.locator(sel).first().evaluate((el) => getComputedStyle(el).fontFamily);
   expect(await family("h1")).toMatch(/Space Grotesk/i);
   expect(await family("main p")).toMatch(/Inter/i);
 });
 
-const STARTUP = ["/", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"];
+const STARTUP = ["/startups", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"];
 const INK = "rgb(11, 18, 32)";
 const AMBER = "rgb(245, 158, 11)";
 
 test("the header is dark and its button is amber", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   await expect(page.locator("header")).toHaveCSS("background-color", INK);
   await expect(page.locator("header a[href*='calendly']")).toHaveCSS("background-color", AMBER);
 });
 
 test("keyboard focus shows a ring on the dark header", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   await page.keyboard.press("Tab");
   const outline = await page.evaluate(
     () => getComputedStyle(document.activeElement!).outlineStyle,
@@ -57,7 +57,7 @@ for (const route of STARTUP) {
 test("the home hero card lists the six Sprint deliverables and the fact strip has four facts", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   await expect(page.locator(".su-hero-card li")).toHaveCount(6);
   await expect(page.locator(".su-facts > *")).toHaveCount(4);
   await expect(page.locator("h1")).toHaveText(
@@ -66,7 +66,7 @@ test("the home hero card lists the six Sprint deliverables and the fact strip ha
 });
 
 test("the four pains are numbered icon cards", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   const cards = page.locator(".su-problems .su-icon-card");
   await expect(cards).toHaveCount(4);
   await expect(cards.first().locator("svg")).toHaveCount(1);
@@ -76,7 +76,7 @@ test("the four pains are numbered icon cards", async ({ page }) => {
 test("the path is a four-step timeline with the Sprint as the dark feature panel", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   await expect(page.locator(".su-path > li")).toHaveCount(4);
   const sprintPanel = page.locator(".su-step-feature");
   await expect(sprintPanel).toHaveCSS("background-color", INK);
@@ -85,7 +85,7 @@ test("the path is a four-step timeline with the Sprint as the dark feature panel
 });
 
 test("dark bands: the case study and the final call", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   for (const sel of [".su-case-band", ".su-cta"]) {
     await expect(page.locator(sel)).toHaveCSS("background-color", INK);
   }
@@ -94,7 +94,7 @@ test("dark bands: the case study and the final call", async ({ page }) => {
 });
 
 test("about has no career path and the page has no job title", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   await expect(page.locator("#about .su-roles")).toHaveCount(0);
   await expect(page.locator("body")).not.toContainText(/staff/i);
 });

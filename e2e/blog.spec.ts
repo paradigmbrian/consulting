@@ -32,7 +32,7 @@ test("a draft leaves nothing in a production build", async ({ page, request }) =
   expect(await (await request.get("/llms.txt")).text()).not.toContain("/blog");
 
   // No "Blog" in the header or footer until a post is live.
-  await page.goto("/");
+  await page.goto("/startups");
   await expect(page.locator('header a[href="/blog"], footer a[href="/blog"]')).toHaveCount(0);
 });
 

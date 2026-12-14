@@ -48,7 +48,7 @@ test("the scorecard page has no sideways scroll on a phone", async ({ page }) =>
 });
 
 test("the home hero, the Sprint page and the footer link to the scorecard", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   await expect(
     page.locator(".su-hero").getByRole("link", {
       name: "Not ready for a call? Score your startup's AI in 5 minutes →",
@@ -94,6 +94,6 @@ test("the scorecard hero says what the result contains and names no person", asy
   await expect(hero).not.toContainText(/Brian|Flannery/);
   await expect(hero.getByRole("link", { name: "About Paradigm Shift" })).toHaveAttribute(
     "href",
-    "/#about",
+    "/startups#about",
   );
 });

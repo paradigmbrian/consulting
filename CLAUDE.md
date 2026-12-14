@@ -1,11 +1,13 @@
 # Paradigm Shift Software Development — Consulting Website
 
 ## Overview
-Consulting website for Paradigm Shift Software Development (PDS). It targets **startups first**: non-technical founders and stretched-thin CTOs at pre-seed to Series B startups who need their AI strategy in line. The site sells one path: a free 20-minute AI strategy call → the **AI Cost and Observability Check** ($2,000) → the **14-Day AI Strategy Sprint** ($4,500) → the **Fractional AI Lead** retainer in two tiers (Lead $3,000/month, Lead Plus $5,000/month), with AI Build Projects (from $10,000) for Sprint and retainer clients and a 90-minute session ($750) as the small option. There is no founding offer (removed 5 Dec 2026). Startup pages are written in first person ("I"); no visible page names Brian except the blog byline.
+Consulting website for Paradigm Shift Software Development (PDS). The site holds **two campaigns** and one setting chooses which one owns the home page: `activeCampaign` in `src/data/campaign.ts` (`"smb"` or `"startup"`; today `"smb"`). The comment at the top of that file lists everything a flip changes. Nothing of either campaign is ever deleted for a flip.
 
-**Small-business automations** (trades owners — HVAC, plumbing, cleaning) are kept whole at `/small-business`, off the home page and the header, linked from the footer and the free ebook kit. Each of the nine workflows has its own page with an interactive demo nested inside it. Those pages keep the firm voice ("we") and their own "automation consult" button.
+**Small business ("smb", active since 14 Dec 2026):** Texas trades contractors (HVAC, plumbing, electrical). One path: a free 20-minute call → the **Lead Leak Check** ($495) → the **Lead Catch Setup** ($1,500 fixed) → the **Watch Plan** ($297/month), plus a Team AI Session ($1,200, on request, by invoice). Pages: the home (`/small-business`, and `/` while active), `/lead-leak-check`, `/lead-catch-setup`, `/watch-plan`, and the nine use-case pages under `/small-business/<slug>`, each with an interactive demo. Company voice ("we"); "I" only in the About section, which names Brian (his decision for this page, 14 Dec 2026) with no photo.
 
-The audience is approved in the vault doc `Consulting/marketing/ideal-customer-and-offers.md`; offers and prices in `Consulting/marketing/offers-and-pricing.md` (5 Dec 2026), which replaces the older doc's price ladder. Never invent a testimonial, a client name, a metric or a scarcity claim.
+**Startup:** non-technical founders and stretched-thin CTOs at pre-seed to Series B startups. One path: a free 20-minute AI strategy call → the **AI Cost and Observability Check** ($2,000) → the **14-Day AI Strategy Sprint** ($4,500) → the **Fractional AI Lead** retainer in two tiers (Lead $3,000/month, Lead Plus $5,000/month), with AI Build Projects (from $10,000) for Sprint and retainer clients and a 90-minute session ($750) as the small option. There is no founding offer (removed 5 Dec 2026). Pages: the home (`/startups`, and `/` when active), the two service pages, `/scorecard`, `/blog`. Written in first person ("I"); no startup page names Brian except the blog byline.
+
+The startup audience is approved in the vault doc `Consulting/marketing/ideal-customer-and-offers.md`; offers and prices in `Consulting/marketing/offers-and-pricing.md`. The small business campaign comes from `Consulting/marketing/site-smb-campaign-handoff-prompt.md` (14 Dec 2026); design: `docs/superpowers/specs/2026-12-14-smb-campaign-switch-design.md`. Never invent a testimonial, a client name, a metric or a scarcity claim.
 
 **Live site:** https://paradigmshiftdev.io/
 **Hosting:** Netlify (auto-deploys from build)
@@ -24,14 +26,19 @@ src/
   app/              # Routes only — thin files that import components
     layout.tsx        # <html>, index.css, root metadata, Organization/WebSite JSON-LD
     not-found.tsx     # → out/404.html
-    (site)/           # Pages wrapped in Header + <main> + Footer
-      page.tsx          # "/" — the startup home page
-      services/…        # ai-strategy-sprint, fractional-ai-lead
-      small-business/…  # the automations index + [slug] workflow pages
-      terms/            # /terms — public Terms of Service (Stripe checkout links to it)
-      privacy/          # /privacy — public Privacy Policy (MailerLite, the scorecard form)
-      scorecard/        # /scorecard — the free Startup AI Scorecard (an embedded Tally form)
-      blog/             # /blog (list), /blog/[slug] (post), /blog/rss.xml
+    (site)/           # Three page families; each layout picks the Header + Footer
+      (active)/         # Wears the ACTIVE campaign's header and footer
+        page.tsx          # "/" — the active campaign's home (SmbHome or Home)
+        terms/            # /terms — public Terms of Service (Stripe checkout links to it)
+        privacy/          # /privacy — public Privacy Policy
+      (smb)/            # Always the small business header and footer
+        small-business/…  # the small business home + [slug] use-case pages
+        lead-leak-check/, lead-catch-setup/, watch-plan/   # the three offer pages
+      (startup)/        # Always the startup header and footer
+        startups/         # /startups — the startup home
+        services/…        # ai-strategy-sprint, fractional-ai-lead
+        scorecard/        # /scorecard — the free Startup AI Scorecard (an embedded Tally form)
+        blog/             # /blog (list), /blog/[slug] (post), /blog/rss.xml
     small-business/[slug]/demo/page.tsx
                       # OUTSIDE (site) on purpose — demos are full-bleed
     og/[name]/route.tsx   # build-time Open Graph PNGs (out/og/<name>.png)
@@ -40,27 +47,34 @@ src/
   components/       # Each section is a component with paired .tsx + .css
     startup/        # Sections of the startup pages (home, Sprint, Fractional AI
                     # Lead) + one startup.css. PageHero is the hero for all three.
+    smb/            # Sections of the small business home (SmbHome), OfferPage for
+                    # the three offer pages, + smb.css. They reuse the su-* classes.
     BookCallButton.tsx  # THE call to action. Label and URL come from data/site.ts
-    workflows/      # WorkflowPage template + its sections + one WorkflowPage.css
-                    # AwHowItWorks / AwWhyWorkWithMe / AwFinalCta are SHARED with
-                    # the small-business index page. AwHowItWorks takes a required
-                    # `title` prop so it cannot collide with a page's own
-                    # "How it works" section.
+    workflows/      # WorkflowPage template + its sections + one WorkflowPage.css.
+                    # AwHowItWorks takes a required `title` prop so it cannot
+                    # collide with a page's own "How it works" section.
   data/
+    campaign.ts     # THE SWITCH: activeCampaign + each campaign's nav, call link,
+                    # footer tagline, home title/description. Helpers take an
+                    # `active` argument so tests check both states.
+    smbOffers.ts    # The three small business offers: prices, Stripe links, the
+                    # buy flags (setupBuyEnabled, watchPlanBuyEnabled), page copy
+    smbHome.ts      # Small business home copy: hero, pains, won't-do, About, FAQ
+    voiceRules.ts   # FORBIDDEN_IN_SMB_COPY, used by the data tests
     offers.ts       # Prices, Stripe payment links, capacity, deliverables, the
                     # retainer tier table, `leadPlusAvailable` — SOURCE OF TRUTH
                     # for every figure on the startup pages and in llms.txt
     services.ts     # The two startup offer pages (header, metadata, JSON-LD)
-    smallBusiness.ts  # Path, name and metadata of the small-business index
+    smallBusiness.ts  # Path, name and eyebrow of the small business home
     objections.ts   # The home-page objections; also FAQPage JSON-LD
-    workflows.ts    # The 9 automated workflows — SOURCE OF TRUTH for cards and pages
+    workflows.ts    # The 9 use cases, in card order — SOURCE OF TRUTH for cards and pages
     workflowPaths.ts  # workflowPath / workflowDemoPath. Demos import THIS, not
                       # workflows.ts, so page copy stays out of demo bundles
-    faq.ts          # The automations-index FAQ
     terms.ts        # /terms path, title, last-updated date, legal name, contact email
     privacy.ts      # /privacy path, title, last-updated date, hosting provider
     scorecard.ts    # /scorecard path, title, description, the Tally form id and URLs
-    site.ts         # SITE_URL, names, home title/description, CALENDLY_URL, CTA_LABEL
+    site.ts         # SITE_URL, names, CALENDLY_URL + CTA_LABEL (startup call),
+                    # LEAD_CALL_URL + SMB_CTA_LABEL (small business call)
     blog.ts         # /blog path, intro, the byline, the scorecard-box wording
   lib/
     routes.ts       # Every URL the build emits — one list for sitemap, OG, tests
@@ -91,6 +105,31 @@ survive vetting; the section omits itself. See `docs/superpowers/research/` befo
 any statistic.
 
 ## Key Details
+- **The campaign switch.** `/` renders the active campaign's home. Both homes always
+  exist at `/small-business` and `/startups`. `homeRouteSeo()` in `lib/seo.ts` is the one
+  rule: the active campaign's own URL is a copy (canonical `/`, not in the sitemap); the
+  other campaign's home is `noindex` and not in the sitemap. The SEO gate knows "copies".
+  `/terms`, `/privacy` and the 404 wear the active campaign's header; every other page
+  wears its own campaign's, whichever is active. `Header`, `Footer` and `BookCallButton`
+  take a `campaign` prop. `llms.txt` lists both campaigns, the active one first.
+  `e2e/campaign.spec.ts` pins all of this for `"smb"`; unit tests cover both states.
+  A flip needs new visual baselines for `/` only.
+- **Small business buy buttons.** The Lead Leak Check always sells through its Stripe
+  link. The Setup and the Watch Plan show a call button until `setupBuyEnabled` /
+  `watchPlanBuyEnabled` in `data/smbOffers.ts` are `true`; `smbCta()` and `smbStart()`
+  hold the logic ("How to start" vs "What happens after you pay"). Every small business
+  call button goes to `LEAD_CALL_URL`
+  (https://calendly.com/brian-paradigmshiftdev/free-20-minute-lead-call).
+- **Small business copy rules** (Brian, 14 Dec 2026): no em dashes, no emoji, "10 years"
+  never "10+ years", never "AI employee", "never miss a call" or "24/7", and none of the
+  startup words (founder, CTO, board, Series, staff). Unit tests (`data/smbHome.test.ts`,
+  `data/data.test.ts`, `demos/voice.test.ts`) and `e2e/smb.spec.ts` enforce them on the
+  pages, the nine use cases, the demos and the showcases. The wording of the offers, the
+  pains, "What we won't do", the About paragraph and the FAQ is Brian's.
+- **Reviews are never gated** (Brian, 14 Dec 2026): in the review use case and its demo
+  every customer gets the Google review link; an unhappy reply ALSO alerts the owner.
+  `demos/reviewGeneration/script.test.ts` pins this. Never write copy that steers an
+  unhappy customer away from a public review.
 - **Server components by default.** Only the nine demo entry components,
   `startup/TallyEmbed.tsx` (the scorecard form) and four small blog pieces
   (`blog/CopyButton`, `YouTube`, `ChartLazy`, `ChartPlot`) carry `"use client"`. A marketing component that needs a hook or an event handler is a design
@@ -108,8 +147,8 @@ any statistic.
   old `/services/automated-workflows` index plus one splat for everything under it, and the
   two retired service pages. Every rule points at the final URL (no chains). There is no
   SPA catch-all; unknown URLs get `out/404.html`. `src/lib/netlify.test.ts` enforces this.
-- **One CTA for the free call.** Startup pages and the header use `BookCallButton` /
-  `CTA_LABEL` only. The button is amber on dark grounds (`tone="amber"`) and blue on light ones.
+- **One CTA for the free call, per campaign.** Startup pages and the startup header use
+  `BookCallButton` / `CTA_LABEL` only; small business pages use `campaigns.smb.callLabel`. The button is amber on dark grounds (`tone="amber"`) and blue on light ones.
   Two exceptions carry their own label on the same Calendly link (Brian, 5 Dec 2026): the
   Build Project's "Talk to me first" and a booked Lead Plus's "Join the waitlist".
 - **Buy buttons are Stripe payment links** (Brian, 5 Dec 2026). `startup/PayButton.tsx`
@@ -133,8 +172,9 @@ any statistic.
   becomes a marker stroke there). Dark-surface tokens (`--ink*`, `--on-ink-*`) and radii
   live in `index.css`; section rules in `startup/startup.css`. Design:
   `docs/superpowers/specs/2026-12-03-site-restyle-design.md`; mockup source:
-  `docs/design/restyle-mockup-home.dc.html`. Small-business pages, demos and legal pages
-  share only the fonts, the dark header and the footer.
+  `docs/design/restyle-mockup-home.dc.html`. The small business home and its three offer
+  pages use the same look and classes. Use-case pages, demos and legal pages share only
+  the fonts, the dark header and the footer.
 - **Fonts are self-hosted.** `app/layout.tsx` loads Inter and Space Grotesk through
   `next/font/google`, which downloads them at build time and serves them from our domain.
   Never add a `<link>` to a font host: `e2e/restyle.spec.ts` fails if the home page asks
@@ -174,13 +214,14 @@ any statistic.
     the first LIVE post with a video.
   - *Every post page must pass the SEO gate:* `description` 70–160 characters, card-safe
     title. `posts.ts` checks both early with a clear message.
-- **The About section names no person** (Brian, 3 Dec 2026): first person ("I") like the
+- **The startup About section names no person** (Brian, 3 Dec 2026): first person ("I") like the
   other startup sections, but no name, no photo, no personal career path, and never a link
   to a personal LinkedIn profile. The mark is the header's logo. The only profile links are
   the company LinkedIn page, X and YouTube (`PROFILE_LINKS` in `data/site.ts`), under the About text
   and in the footer. `e2e/about.spec.ts` pins the copy and these rules. Brian's name is on
-  no visible page except the blog byline (first name; see the blog entry above); otherwise
-  it stays only in the home page's JSON-LD (founder).
+  no visible startup page except the blog byline (first name; see the blog entry above).
+  The small business About names him by first name (14 Dec 2026), still with no photo, job
+  title, employer or personal profile link. His name is also in the home JSON-LD (founder).
 - **Voice** (Brian, 3 Dec 2026): "I" where the site speaks personally, because a founder
   hires one person's judgment and "we" reads like an agency. Company voice ("Paradigm
   Shift …") is fine for headlines, services and pricing.
@@ -201,8 +242,9 @@ any statistic.
   the footer link to it.
 - **No testimonials yet.** Never add a quote, a name or a result that a client did not give.
 - **Terms of Service (`/terms`, `components/Terms.tsx`) is a draft pending lawyer review.**
-  It summarizes the two agreement templates in the vault (`Consulting/contracts/`), which
-  are the source of truth: never add a term that is not in them or given by Brian. Change `TERMS_LAST_UPDATED` whenever the text changes.
+  It summarizes the agreement templates in the vault (`Consulting/contracts/`), which
+  are the source of truth: never add a term that is not in them or given by Brian. Its
+  "Small business services" section is Brian's wording of 14 Dec 2026. Change `TERMS_LAST_UPDATED` whenever the text changes.
 - **Privacy Policy (`/privacy`, `components/Privacy.tsx`) is also a draft pending lawyer
   review.** Its text is the vault doc `Consulting/contracts/privacy-policy.md`; add no data
   use, tool or legal claim that is not in it. The policy says the site has **no analytics
@@ -221,8 +263,9 @@ any statistic.
 - **OG cards render Inter** from `src/app/og/fonts/` (SIL OFL, Latin subset) because
   `next/og` bundles one regular weight; the hex colours in the route mirror `index.css`.
 - **No CMS** — content is hardcoded in components or `data/`; blog posts are MDX files.
-- **Calendly integration** — every call link reads `CALENDLY_URL` in `data/site.ts`:
-  https://calendly.com/brian-paradigmshiftdev/ai-strategy-call-20-min (the 20-minute event).
+- **Calendly integration** — startup call links read `CALENDLY_URL` in `data/site.ts`
+  (https://calendly.com/brian-paradigmshiftdev/ai-strategy-call-20-min); small business
+  ones read `LEAD_CALL_URL` through `campaigns.smb.callUrl`.
 - **Responsive** — mobile-first CSS with breakpoints at 768px and 968px
 - `src/demos/commercialCleaning/` is retained but has no route.
 

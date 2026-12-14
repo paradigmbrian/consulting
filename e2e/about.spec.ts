@@ -12,7 +12,7 @@ const PROFILES = [
 ] as const;
 
 test("about shows the logo mark, not a photo or initials", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   const about = page.locator("#about");
   await expect(about.getByRole("img", { name: "Paradigm Shift", exact: true })).toHaveCount(1);
   await expect(about.locator("img, .su-about-photo")).toHaveCount(0);
@@ -23,7 +23,7 @@ test("about shows the logo mark, not a photo or initials", async ({ page }) => {
 });
 
 test("about speaks in first person and names no person", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   const about = page.locator("#about");
   await expect(about.locator("h2")).toHaveText("Who you’ll work with");
   await expect(about).toContainText("10 years at startups. Shipping AI in production today.");
@@ -52,7 +52,7 @@ test("about speaks in first person and names no person", async ({ page }) => {
 });
 
 test("about has the three 'how we'd work together' items", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   const about = page.locator("#about");
   await expect(about.getByRole("heading", { name: "How we’d work together" })).toBeVisible();
   await expect(about.locator(".su-work > li")).toHaveText([
@@ -63,7 +63,7 @@ test("about has the three 'how we'd work together' items", async ({ page }) => {
 });
 
 test("profile links are under the About text", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   const about = page.locator("#about");
   for (const [name, href] of PROFILES) {
     const link = about.getByRole("link", { name, exact: true });
@@ -73,7 +73,7 @@ test("profile links are under the About text", async ({ page }) => {
   }
 });
 
-for (const path of ["/", "/scorecard", "/services/ai-strategy-sprint", "/small-business", "/privacy"]) {
+for (const path of ["/", "/startups", "/lead-leak-check", "/scorecard", "/services/ai-strategy-sprint", "/small-business", "/privacy"]) {
   test(`the footer on ${path} has the profile links and no personal profile`, async ({ page }) => {
     await page.goto(path);
     const footer = page.getByRole("contentinfo");
@@ -89,7 +89,7 @@ for (const path of ["/", "/scorecard", "/services/ai-strategy-sprint", "/small-b
 
 test("the home page has no sideways scroll at 375px", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/");
+  await page.goto("/startups");
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );
@@ -100,7 +100,7 @@ test("on a desktop the About text and the work items use the full content width"
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/");
+  await page.goto("/startups");
   const inner = (await page.locator("#about .su-about").boundingBox())!;
   const right = inner.x + inner.width;
   // The paragraphs run in two columns that reach the right edge.

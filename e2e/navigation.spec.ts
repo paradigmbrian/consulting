@@ -15,7 +15,7 @@ test("next/link navigates in the browser, without reloading the document", async
   });
   page.on("pageerror", (error) => errors.push(error.message));
 
-  await page.goto("/");
+  await page.goto("/startups");
   await waitForHydration(page);
 
   // Survives a client-side navigation; a full document load would wipe it.
@@ -32,15 +32,15 @@ test("next/link navigates in the browser, without reloading the document", async
     await page.evaluate(() => (window as unknown as { __clientNavMarker?: string }).__clientNavMarker),
   ).toBe("alive");
 
-  // The small-business section is off the header; the footer still reaches it.
+  // The other campaign is off the header; the footer still reaches it.
   await waitForHydration(page);
   await page
     .getByRole("contentinfo")
-    .getByRole("link", { name: "Small business automations" })
+    .getByRole("link", { name: "For small businesses" })
     .click();
   await expect(page).toHaveURL("/small-business");
   await expect(page.locator("h1")).toHaveText(
-    "Put AI to work on the busywork your business runs on",
+    "Catch the calls and leads you miss while you're on a job",
   );
   expect(
     await page.evaluate(() => (window as unknown as { __clientNavMarker?: string }).__clientNavMarker),
@@ -56,7 +56,7 @@ test("next/link navigates in the browser, without reloading the document", async
 
 test("the header and every startup page carry the one call to action", async ({ page }) => {
   const label = "Book a 20-minute AI strategy call";
-  for (const route of ["/", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"]) {
+  for (const route of ["/startups", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"]) {
     await page.goto(route);
     const header = page.getByRole("banner").getByRole("link", { name: label });
     await expect(header).toHaveAttribute("href", /^https:\/\/calendly\.com\//);
@@ -68,12 +68,12 @@ test("the header and every startup page carry the one call to action", async ({ 
 test("the home page has an About section and no form", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   await expect(page.locator("#about")).toContainText("Who you’ll work with");
   await expect(page.locator("#about")).toContainText("10 years at startups");
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.getByRole("banner").getByRole("link", { name: "About" })).toHaveAttribute(
     "href",
-    "/#about",
+    "/startups#about",
   );
 });

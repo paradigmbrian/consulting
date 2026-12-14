@@ -17,7 +17,7 @@ const LABEL: Record<string, string> = {
   [BUY.leadPlus]: "Pay & start Lead Plus ($5,000/month)",
   [BUY.check]: "Pay & start the Check ($2,000)",
 };
-const STARTUP = ["/", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"];
+const STARTUP = ["/startups", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"];
 const ALL = [...STARTUP, "/terms"];
 
 const stripeLinks = (page: Page) =>
@@ -33,7 +33,7 @@ const stripeLinks = (page: Page) =>
 
 test("each page has its buy buttons, and each one names its own price", async ({ page }) => {
   const expected: Record<string, string[]> = {
-    "/": [BUY.check, BUY.sprint, BUY.lead, BUY.leadPlus, BUY.session],
+    "/startups": [BUY.check, BUY.sprint, BUY.lead, BUY.leadPlus, BUY.session],
     "/services/ai-strategy-sprint": [BUY.sprint, BUY.check, BUY.session],
     "/services/fractional-ai-lead": [BUY.lead, BUY.leadPlus],
   };
@@ -64,7 +64,7 @@ for (const path of ALL) {
 }
 
 test("the home path has the Check between the free call and the Sprint", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   const steps = page.locator(".su-path > li");
   await expect(steps.nth(0)).toContainText("Free 20-minute AI strategy call");
   const check = steps.nth(1);
@@ -86,7 +86,7 @@ test("the home path has the Check between the free call and the Sprint", async (
 });
 
 test("the home stats row has the four figures of 7 Dec 2026", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   const facts = page.locator(".su-facts > li");
   await expect(facts).toHaveText([
     "76%lower AI cost per question on a shipped agent",
@@ -105,7 +105,7 @@ test("the home stats row has the four figures of 7 Dec 2026", async ({ page }) =
 test("the home Sprint step has its buy button above the link to the Sprint page", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/startups");
   const panel = page.locator(".su-step-feature");
   const button = panel.getByRole("link", { name: "Pay & start the Sprint ($4,500)" });
   await expect(button).toHaveAttribute("href", BUY.sprint);
@@ -140,7 +140,7 @@ test("the Sprint page leads with cost against value", async ({ page }) => {
   await expect(page.locator(".su-check h2")).toHaveText("AI Cost and Observability Check");
 });
 
-for (const path of ["/", "/services/fractional-ai-lead"]) {
+for (const path of ["/startups", "/services/fractional-ai-lead"]) {
   test(`the two retainer tiers on ${path}`, async ({ page }) => {
     await page.goto(path);
     const tiers = page.locator(".su-tier");
@@ -251,7 +251,7 @@ test("the terms state the new prices and tiers", async ({ page }) => {
   await expect(page.locator("#refunds")).toContainText(
     "Full refund if you ask in writing within 7 days after the walkthrough.",
   );
-  for (const path of ["/terms", "/", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"]) {
+  for (const path of ["/terms", "/startups", "/services/ai-strategy-sprint", "/services/fractional-ai-lead"]) {
     await page.goto(path);
     await expect(page.locator("main")).toContainText(
       "Your Sprint fee takes $3,000 off your first retainer month if you start within 30 days.",

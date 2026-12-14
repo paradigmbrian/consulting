@@ -157,3 +157,53 @@
     white-space: nowrap;
   }
 }
+
+/* Five links and the button on a tablet: keep every label on one line. */
+@media (min-width: 741px) and (max-width: 968px) {
+  .site-header--smb .site-header-brand-text,
+  .site-header--smb .site-header-link,
+  .site-header--smb .site-header-cta {
+    white-space: nowrap;
+  }
+
+  .site-header--smb .site-header-nav {
+    gap: 0.85rem;
+  }
+
+  .site-header--smb .site-header-link {
+    font-size: 0.85rem;
+  }
+}
+
+/* Between a phone and a tablet one row is too narrow: use the two-row phone
+   layout, with the links at their tablet size. */
+@media (min-width: 641px) and (max-width: 740px) {
+  .site-header--smb .site-header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    row-gap: 0.55rem;
+  }
+
+  .site-header--smb .site-header-nav {
+    display: contents;
+  }
+
+  .site-header--smb .site-header-cta {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .site-header--smb .site-header-links {
+    order: 3;
+    flex: 0 0 100%;
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .site-header--smb .site-header-link {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}

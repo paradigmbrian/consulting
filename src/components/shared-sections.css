@@ -82,7 +82,7 @@
 @media (max-width: 768px) {
   .wf-hero-split,
   .wf-feature-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-md);
   }
 
