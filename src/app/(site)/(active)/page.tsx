@@ -1,8 +1,8 @@
-import AutomatedWorkflows from "@/components/AutomatedWorkflows";
+import SmbHome from "@/components/smb/SmbHome";
 import Home from "@/components/Home";
 import JsonLd from "@/components/JsonLd";
 import { activeCampaign, campaigns } from "@/data/campaign";
-import { automationsFaq } from "@/data/faq";
+import { smbFaq } from "@/data/smbHome";
 import { objections } from "@/data/objections";
 import { faqJsonLd, pageMetadata, personJsonLd, smallBusinessJsonLd } from "@/lib/seo";
 
@@ -19,10 +19,10 @@ export const metadata = pageMetadata({
 export default function Page() {
   return activeCampaign === "smb" ? (
     <>
-      <AutomatedWorkflows />
+      <SmbHome />
       <JsonLd data={personJsonLd()} />
       <JsonLd data={smallBusinessJsonLd()} />
-      <JsonLd data={faqJsonLd(automationsFaq)} />
+      <JsonLd data={faqJsonLd(smbFaq)} />
     </>
   ) : (
     <>

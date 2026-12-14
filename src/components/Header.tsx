@@ -13,24 +13,28 @@ import "./Header.css";
 const Header = ({ campaign }: { campaign: Campaign }) => {
   const { callUrl, callLabel, callShortLabel } = campaigns[campaign];
   return (
-    <header className="site-header">
+    <header className={`site-header site-header--${campaign}`}>
       <div className="container site-header-inner">
         <Link href={campaignHome(campaign)} className="site-header-brand">
           <HiLightBulb className="site-header-brand-icon" />
           <span className="site-header-brand-text">Paradigm Shift</span>
         </Link>
         <nav className="site-header-nav">
-          {navFor(campaign).map((item) => (
-            <Link key={item.href} href={item.href} className="site-header-link">
-              {item.label}
-            </Link>
-          ))}
-          {/* Startup only, and only once a post is live: a draft never puts "Blog" in the nav. */}
-          {campaign === "startup" && publishedPosts().length > 0 && (
-            <Link href={BLOG_PATH} className="site-header-link">
-              {BLOG_TITLE}
-            </Link>
-          )}
+          {/* The wrapper has no box of its own (display: contents), except in the
+              small business header on a phone, where the links get their own row. */}
+          <span className="site-header-links">
+            {navFor(campaign).map((item) => (
+              <Link key={item.href} href={item.href} className="site-header-link">
+                {item.label}
+              </Link>
+            ))}
+            {/* Startup only, and only once a post is live: a draft never puts "Blog" in the nav. */}
+            {campaign === "startup" && publishedPosts().length > 0 && (
+              <Link href={BLOG_PATH} className="site-header-link">
+                {BLOG_TITLE}
+              </Link>
+            )}
+          </span>
           {/* One CTA. Narrow screens show the short label; the accessible name
               is always the full one. */}
           <a

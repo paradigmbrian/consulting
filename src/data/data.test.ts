@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { campaigns } from "./campaign";
 import { demoRegistry } from "../demos/registry";
 import { showcaseRegistry } from "../showcases/registry";
 import { objections } from "./objections";
@@ -16,7 +17,6 @@ import {
   usd,
 } from "./offers";
 import { getService, publishedServices, servicePath, services } from "./services";
-import { smallBusiness } from "./smallBusiness";
 import { CALENDLY_URL, SITE_SHORT_NAME } from "./site";
 import { workflows } from "./workflows";
 
@@ -34,10 +34,11 @@ describe("services", () => {
   });
 
   it("has unique, non-empty meta titles and descriptions of sane length", () => {
-    const titles = [...services.map((s) => s.metaTitle), smallBusiness.metaTitle];
+    // The small business home's title and description are the campaign's.
+    const titles = [...services.map((s) => s.metaTitle), campaigns.smb.homeTitle];
     const descriptions = [
       ...services.map((s) => s.metaDescription),
-      smallBusiness.metaDescription,
+      campaigns.smb.homeDescription,
     ];
     expect(new Set(titles).size).toBe(titles.length);
     expect(new Set(descriptions).size).toBe(descriptions.length);
@@ -48,9 +49,11 @@ describe("services", () => {
   });
 
   it("keeps every meta title, with the site suffix, within 60 characters", () => {
-    for (const title of [...services.map((s) => s.metaTitle), smallBusiness.metaTitle]) {
+    for (const title of services.map((s) => s.metaTitle)) {
       expect(`${title} | ${SITE_SHORT_NAME}`.length, title).toBeLessThanOrEqual(60);
     }
+    // An absolute title: it carries the site name itself.
+    expect(campaigns.smb.homeTitle.length).toBeLessThanOrEqual(60);
   });
 
   it("resolves paths and lookups", () => {

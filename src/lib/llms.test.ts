@@ -30,7 +30,7 @@ describe("buildLlmsTxt", () => {
     expect(text).toContain(
       "- [14-Day AI Strategy Sprint](https://paradigmshiftdev.io/services/ai-strategy-sprint): ",
     );
-    expect(text).toContain("- [AI Automations](https://paradigmshiftdev.io/small-business): ");
+    expect(text).toContain("- [Lead capture for contractors](https://paradigmshiftdev.io/small-business): ");
     expect(text).not.toMatch(/\]\(\//);
   });
 

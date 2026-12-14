@@ -169,12 +169,12 @@ export const serviceJsonLd = (s: Service): JsonLd => ({
   },
 });
 
-/** The small-business automations index. Priced per project, so no Offer. */
+/** The small business home. Each offer page carries its own priced Offer. */
 export const smallBusinessJsonLd = (): JsonLd => ({
   "@context": CONTEXT,
   "@type": "Service",
   name: smallBusiness.name,
-  description: smallBusiness.metaDescription,
+  description: campaigns.smb.homeDescription,
   url: absoluteUrl(smallBusiness.path),
   provider: { "@id": ORGANIZATION_ID },
   audience: {

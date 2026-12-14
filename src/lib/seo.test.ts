@@ -167,13 +167,13 @@ describe("JSON-LD", () => {
     });
   });
 
-  it("describes the small-business index as a service with no price", () => {
+  it("describes the small business home as a service with no price of its own", () => {
     const data = smallBusinessJsonLd();
     expect(data).toMatchObject({
       "@type": "Service",
-      name: "AI Automations",
+      name: "Lead capture for contractors",
       url: "https://paradigmshiftdev.io/small-business",
-      audience: { audienceType: "small-business owners" },
+      audience: { audienceType: "Texas HVAC, plumbing and electrical contractors" },
     });
     expect(data.offers).toBeUndefined();
   });

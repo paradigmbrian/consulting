@@ -1,0 +1,239 @@
+/* The small business home and offer pages. They are built from the startup
+   design system (startup/startup.css): this file holds only what that one
+   does not cover. Tokens come from index.css. */
+
+/* ---- Hero card: the Lead Leak Check ---- */
+.smb-hero-card .su-hero-card-figure {
+  margin: 0;
+}
+
+.smb-hero-card-body {
+  color: var(--on-ink);
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink-line);
+}
+
+.smb-hero-card .su-pay,
+.smb-hero-card .su-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---- "Sound familiar?": a card with no title, so the sentence carries it ---- */
+.su-icon-card.smb-pain p {
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+/* ---- How it works: three steps in a row, stacked on a phone ---- */
+.smb-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.smb-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.smb-step h3 {
+  font-size: 1.35rem;
+}
+
+.smb-step-offer {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.smb-step .su-text-link {
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+/* ---- Offers: three cards side by side, stacked on a phone ---- */
+.smb-offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.su-section-alt .smb-offer {
+  background: var(--color-bg);
+}
+
+/* The button sits on the card's bottom edge, whatever the list's length. */
+.smb-offer .su-pay {
+  margin-top: auto;
+}
+
+.smb-offer .su-btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.smb-team-line {
+  margin-top: 1.75rem;
+  font-size: 0.98rem;
+  color: var(--color-text-light);
+  max-width: 62ch;
+}
+
+/* ---- What we won't do: a dark band ---- */
+.smb-wont {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem 2rem;
+  margin-top: 1.75rem;
+}
+
+.smb-wont li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--ink-line);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--on-ink-strong);
+}
+
+.smb-wont svg {
+  flex: 0 0 auto;
+  color: var(--color-warm);
+  font-size: 0.9rem;
+  transform: translateY(1px);
+}
+
+/* ---- Use cases: the nine cards (moved here from the old automations page) ---- */
+.aw-examples-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .aw-examples-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Nine cards: three rows of three, with no card left alone on a row. */
+@media (min-width: 968px) {
+  .aw-examples-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.aw-example-card {
+  display: block;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-bg);
+  color: inherit;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.aw-example-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-sm);
+}
+
+.aw-example-icon {
+  font-size: 1.75rem;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.aw-example-title {
+  margin-bottom: var(--spacing-xs);
+}
+
+.aw-example-description {
+  margin: 0;
+}
+
+.aw-example-card-link::after {
+  content: "See how it works →";
+  display: block;
+  margin-top: var(--spacing-sm);
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-example-card {
+    transition: none;
+  }
+
+  .aw-example-card:hover {
+    transform: none;
+  }
+}
+
+/* ---- About: the paragraph beside the proof line; stacked on a phone ---- */
+.smb-about-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 968px) {
+  .smb-about-body {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+.smb-about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.smb-about-text p {
+  font-size: 1.08rem;
+}
+
+.smb-proof {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.smb-proof h3 {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.smb-proof p {
+  font-size: 1.08rem;
+  color: var(--color-text);
+}

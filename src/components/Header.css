@@ -47,6 +47,10 @@
   gap: var(--spacing-md);
 }
 
+.site-header-links {
+  display: contents;
+}
+
 .site-header-link {
   color: var(--on-ink-soft);
   font-weight: 600;
@@ -117,5 +121,39 @@
   .site-header-cta {
     font-size: 0.85rem;
     padding: 0.4rem 0.75rem;
+  }
+}
+
+/* The small business header has five links. On a phone the button moves up
+   beside the logo and the links take one row of their own, so the sticky
+   header stays two rows high. The startup header is unchanged. */
+@media (max-width: 640px) {
+  .site-header--smb .site-header-inner {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    row-gap: 0.55rem;
+  }
+
+  .site-header--smb .site-header-nav {
+    display: contents;
+  }
+
+  .site-header--smb .site-header-cta {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .site-header--smb .site-header-links {
+    order: 3;
+    flex: 0 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .site-header--smb .site-header-link {
+    font-size: 0.75rem;
+    white-space: nowrap;
   }
 }
