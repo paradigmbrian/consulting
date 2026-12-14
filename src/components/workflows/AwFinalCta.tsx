@@ -1,5 +1,6 @@
 import { FaCalendarAlt } from "react-icons/fa";
 import { campaigns } from "../../data/campaign";
+import { finalCta } from "../../data/smbHome";
 import "./AwFinalCta.css";
 
 const AwFinalCta = () => {
@@ -8,7 +9,7 @@ const AwFinalCta = () => {
       <div className="container">
         <div className="aw-cta-content">
           <h2 className="aw-cta-title">
-            Curious what's automatable in your business?
+            {finalCta.title}
           </h2>
           <a
             href={campaigns.smb.callUrl}

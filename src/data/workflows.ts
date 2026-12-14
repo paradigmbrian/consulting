@@ -695,7 +695,7 @@ export const workflows: Workflow[] = [
     slug: "tool-sync",
     label: "Stop typing jobs in twice",
     icon: FaSyncAlt,
-    cardSummary: "Stop retyping the same data twice",
+    cardSummary: "Your job software and your books stay in step",
     hasDemo: true,
     published: true,
     hero: {
@@ -1000,13 +1000,20 @@ export { workflowPath, workflowDemoPath } from "./workflowPaths";
 /**
  * The use cases linked from the small business home (Brian, 14 Dec 2026). An
  * audit against the small business research kept the two that match what is
- * sold. The other seven pages and demos stay live at their URLs, unlinked.
+ * sold. The other seven are add-ons: a plain list under "Later, once the
+ * basics work" (laterWorkflows), never cards.
  */
 export const FEATURED_SLUGS: string[] = ["missed-call-text-back", "review-generation"];
 
 export const featuredWorkflows = (): PublishedWorkflow[] =>
   FEATURED_SLUGS.map((slug) => workflows.find((w) => w.slug === slug)).filter(
     (w): w is PublishedWorkflow => Boolean(w?.published),
+  );
+
+/** Everything that is not featured, in the order of the list above. */
+export const laterWorkflows = (): PublishedWorkflow[] =>
+  workflows.filter(
+    (w): w is PublishedWorkflow => w.published && !FEATURED_SLUGS.includes(w.slug),
   );
 
 export const getWorkflow = (slug: string): Workflow | undefined =>

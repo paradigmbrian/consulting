@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { featuredWorkflows, workflowDemoPath, workflowPath } from "../../data/workflows";
+import {
+  featuredWorkflows,
+  laterWorkflows,
+  workflowDemoPath,
+  workflowPath,
+} from "../../data/workflows";
 import "../startup/startup.css";
 import "./smb.css";
 
@@ -37,6 +42,20 @@ const DemoList = () => (
             );
           })}
         </ul>
+
+        {/* Add-ons: a plain list, not cards. Wording: Brian, 14 Dec 2026. */}
+        <div className="smb-later">
+          <h3 className="smb-later-title">Later, once the basics work</h3>
+          <p>Add-ons we can scope after your Setup is running. You approve every step.</p>
+          <ul className="smb-later-list">
+            {laterWorkflows().map((workflow) => (
+              <li key={workflow.slug}>
+                <Link href={workflowPath(workflow.slug)}>{workflow.label}</Link>
+                <span>{workflow.cardSummary}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   </section>

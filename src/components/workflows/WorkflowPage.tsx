@@ -7,8 +7,7 @@ import WorkflowFeatureRow from "./WorkflowFeatureRow";
 import WorkflowProblemSolution from "./WorkflowProblemSolution";
 import WorkflowDemoCta from "./WorkflowDemoCta";
 import WorkflowFaq from "./WorkflowFaq";
-import AwWhyWorkWithMe from "./AwWhyWorkWithMe";
-import AwHowItWorks from "./AwHowItWorks";
+import SmbSteps from "../smb/SmbSteps";
 import AwFinalCta from "./AwFinalCta";
 import "../shared-sections.css";
 import "./WorkflowPage.css";
@@ -20,14 +19,8 @@ interface WorkflowPageProps {
 const WorkflowPage = ({ workflow }: WorkflowPageProps) => {
   const tail = (
     <>
-      <section className="wf-tail">
-        <div className="container">
-          <div className="wf-tail-grid">
-            <AwWhyWorkWithMe as="bare" />
-            <AwHowItWorks title="How we'd work together" as="bare" />
-          </div>
-        </div>
-      </section>
+      {/* The same three steps as the home page: count it, catch it, watch it. */}
+      <SmbSteps title="How we'd work together" />
       <WorkflowFaq faq={workflow.faq} />
       <AwFinalCta />
     </>

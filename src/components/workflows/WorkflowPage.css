@@ -224,27 +224,6 @@
   margin: var(--spacing-sm) 0 var(--spacing-lg);
 }
 
-/* 7. Tail band (why + how) */
-.wf-tail {
-  padding: var(--spacing-lg) 0;
-  background: var(--color-bg-light);
-}
-
-.wf-tail-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-lg);
-  align-items: start;
-}
-
-@media (max-width: 768px) {
-  .wf-tail-grid {
-    /* minmax(0, …): a plain 1fr track grows to its content and scrolls the page. */
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-md);
-  }
-}
-
 /* 8. FAQ — styles now shared in shared-sections.css (used by the homepage too) */
 
 @media (max-width: 640px) {
@@ -261,33 +240,6 @@
 .wf-features {
   padding: var(--spacing-lg) 0;
   background: var(--color-bg-light);
-}
-
-/* Tail band: the shared "How we'd work" steps render 3-across by default, which
-   overflows the half-width tail column — stack them and rein in the headings. */
-.wf-tail .section-title {
-  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
-}
-
-.wf-tail .aw-steps {
-  grid-template-columns: 1fr;
-  gap: var(--spacing-md);
-  margin-top: var(--spacing-md);
-  max-width: none;
-}
-
-.wf-tail .aw-step {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-sm);
-  text-align: left;
-}
-
-.wf-tail .aw-step-number {
-  flex: 0 0 auto;
-  width: 3rem;
-  height: 3rem;
-  margin-bottom: 0;
 }
 
 /* "See it run" band: framed preview above the CTA */

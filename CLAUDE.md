@@ -51,8 +51,7 @@ src/
                     # the three offer pages, + smb.css. They reuse the su-* classes.
     BookCallButton.tsx  # THE call to action. Label and URL come from data/site.ts
     workflows/      # WorkflowPage template + its sections + one WorkflowPage.css.
-                    # AwHowItWorks takes a required `title` prop so it cannot
-                    # collide with a page's own "How it works" section.
+                    # Its foot is smb/SmbSteps (the three offers) and AwFinalCta.
   data/
     campaign.ts     # THE SWITCH: activeCampaign + each campaign's nav, call link,
                     # footer tagline, home title/description. Helpers take an

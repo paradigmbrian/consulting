@@ -18,7 +18,7 @@ import {
 } from "./offers";
 import { getService, publishedServices, servicePath, services } from "./services";
 import { CALENDLY_URL, SITE_SHORT_NAME } from "./site";
-import { featuredWorkflows, workflows } from "./workflows";
+import { featuredWorkflows, laterWorkflows, workflows } from "./workflows";
 
 describe("services", () => {
   it("lists the startup path in order: the Sprint, then the retainer", () => {
@@ -235,5 +235,17 @@ describe("the demos shown on the small business home (Brian, 14 Dec 2026)", () =
       "review-generation",
     ]);
     expect(featuredWorkflows().every((w) => w.hasDemo)).toBe(true);
+  });
+
+  it("lists the other seven as add-ons, under owner-word names", () => {
+    expect(laterWorkflows().map((w) => w.label)).toEqual([
+      "Bring back past customers",
+      "Invoice & Payment Reminders",
+      "New customer welcome",
+      "Weekly Owner Reports",
+      "Stop typing jobs in twice",
+      "Automated Quoting",
+      "Job Scheduling & Dispatch",
+    ]);
   });
 });

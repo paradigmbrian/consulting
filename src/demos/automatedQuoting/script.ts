@@ -10,56 +10,55 @@ import type {
   AiReasoning,
 } from "./types";
 
+// A made-up plumber, and the same water heater quote that the use-case page
+// shows (showcases/automatedQuoting.tsx). Keep the two in step.
 export const business: Business = {
-  name: "Anchor Moving Co.",
-  service: "Local & long-distance moving",
-  context: "Owner + a few crews. Quotes are the bottleneck.",
+  name: "Rapid Flow Plumbing",
+  service: "Residential plumbing",
+  context: "Owner plus two techs. Quotes get written at night.",
 };
 
 export const intake: Intake = {
-  customerName: "Devin Marsh",
+  customerName: "Marcus Webb",
   channel: "website form",
   rawText:
-    "Need to move end of the month. 3-bed house on Oak St to a 2nd-floor apartment across town on Delmar. Got a piano and a big fridge, maybe 30 boxes.",
-  receivedLabel: "Today 9:04 AM",
+    "Need a quote for a water heater swap. Ours is 14 years old and just started leaking from the bottom. 50-gallon, gas. Also curious what a tankless upgrade would run.",
+  receivedLabel: "Today 8:14 AM",
 };
 
 export const scope: ScopeField[] = [
-  { label: "Move size", value: "3-bedroom house" },
-  { label: "From", value: "House, ground floor (Oak St)" },
-  { label: "To", value: "Apartment, 2nd floor, stairs (Delmar)" },
-  { label: "Distance", value: "~12 mi, cross-town" },
-  { label: "Special items", value: "Upright piano, full-size fridge" },
-  { label: "Boxes", value: "~30" },
-  { label: "Target date", value: "End of month" },
+  { label: "Job", value: "Water heater replacement" },
+  { label: "Current unit", value: "50-gallon gas, 14 years old" },
+  { label: "Problem", value: "Leaking from the bottom" },
+  { label: "Urgency", value: "Soon: an active leak" },
+  { label: "Also asked", value: "Price of a tankless upgrade" },
+  { label: "To confirm on site", value: "Venting and gas line size" },
 ];
 
 export const quote: Quote = {
   lineItems: [
-    { label: "Crew", detail: "3 movers × ~5 hrs", amount: "$720" },
-    { label: "Truck & mileage", detail: "26' truck, ~12 mi", amount: "$180" },
-    { label: "Stairs surcharge", detail: "2nd-floor carry", amount: "$90" },
-    { label: "Piano handling", detail: "specialty item", amount: "$150" },
     {
-      label: "Packing materials",
-      detail: "blankets, tape, wardrobe boxes",
-      amount: "$60",
+      label: "50-gal gas water heater",
+      detail: "Unit, venting, and code-required parts",
+      amount: "$1,180",
     },
+    { label: "Installation labor", detail: "2 techs · approx. 3 hours", amount: "$360" },
+    { label: "Old unit haul-away", detail: "Disposal and permit filing", amount: "$85" },
   ],
-  total: "$1,200",
-  validityNote: "Estimate valid 14 days · final subject to on-site confirmation.",
+  total: "$1,625",
+  validityNote: "Valid for 14 days · pricing locked at approval.",
 };
 
 export const approval: Approval = {
-  summary: "Itemized quote ready for Devin's move",
+  summary: "Itemized quote ready for Marcus's water heater",
   ownerAction: "Owner taps Approve & send, or tweaks a line first.",
 };
 
 export const acceptance: Acceptance = {
-  customerName: "Devin Marsh",
-  replyBody: "Looks good, let's book it for the 28th.",
-  bookedDate: "Sat, the 28th",
-  jobValue: "$1,200 booked",
+  customerName: "Marcus Webb",
+  replyBody: "Looks good. Can you do Thursday?",
+  bookedDate: "Thursday",
+  jobValue: "$1,625 accepted",
 };
 
 export const results: ResultsSummary = {
@@ -78,10 +77,10 @@ export const aiReasoning: Record<AiStep, AiReasoning> = {
     step: "understand",
     title: "AI: reading the request",
     lines: [
-      "Reading Devin's message the way a customer actually wrote it.",
-      "Pulling the essentials: 3-bed house → 2nd-floor apartment, ~12 mi cross-town.",
-      "Flagging the hard parts: stairs at the destination, a piano and a full-size fridge.",
-      "Estimating volume: ~30 boxes, end-of-month target date.",
+      "Reading Marcus's message the way a customer actually wrote it.",
+      "Pulling the essentials: a 50-gallon gas water heater, 14 years old, leaking.",
+      "Flagging the urgency: an active leak, so this one should not wait.",
+      "Noting the side question: what a tankless upgrade would cost.",
       "Marking what needs on-site confirmation before it's final.",
     ],
   },
@@ -89,10 +88,10 @@ export const aiReasoning: Record<AiStep, AiReasoning> = {
     step: "build",
     title: "AI: building the quote",
     lines: [
-      "Pricing each line from Anchor's own rate card, not a guess.",
-      "Sizing crew and truck to a 3-bedroom, ~12-mile move.",
-      "Adding the surcharges this job actually needs: 2nd-floor stairs, piano handling.",
-      "Totaling it, itemized, so Devin sees exactly what he's paying for.",
+      "Pricing each line from Rapid Flow's own rate card, not a guess.",
+      "Sizing labor to a like-for-like swap: two techs, about three hours.",
+      "Adding what this job actually needs: haul-away and the permit filing.",
+      "Totaling it, itemized, then holding it for the owner. Nothing goes out unapproved.",
     ],
   },
 };

@@ -165,7 +165,51 @@
   gap: 1.25rem;
 }
 
+/* The add-ons under the demos: small text, two columns on a wide screen. */
+.smb-later {
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
+}
+
+.smb-later-title {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.smb-later > p {
+  margin: 0 0 1rem;
+  color: var(--color-text-light);
+}
+
+.smb-later-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 3rem;
+}
+
+.smb-later-list li {
+  break-inside: avoid;
+  padding: 0.4rem 0;
+}
+
+.smb-later-list a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.smb-later-list span {
+  display: block;
+  color: var(--color-text-light);
+}
+
 @media (max-width: 640px) {
+  .smb-later-list {
+    columns: 1;
+  }
+
   .smb-demo {
     flex-wrap: wrap;
     gap: 0.85rem 1rem;
