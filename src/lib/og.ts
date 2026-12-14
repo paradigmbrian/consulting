@@ -2,7 +2,7 @@ import { BLOG_PATH, BLOG_TITLE, blogPostPath } from "../data/blog";
 import { activeCampaign, campaigns } from "../data/campaign";
 import { publishedServices, servicePath } from "../data/services";
 import { smallBusiness } from "../data/smallBusiness";
-import { LEAD_CATCH_SETUP_PATH, LEAD_LEAK_CHECK_PATH, WATCH_PLAN_PATH } from "../data/smbOffers";
+import { smbOffers, smbPrice } from "../data/smbOffers";
 import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
 import { SCORECARD_PATH } from "../data/scorecard";
 import { SITE_SHORT_NAME } from "../data/site";
@@ -36,9 +36,7 @@ export function ogCards(): OgCard[] {
     ...publishedServices.map((s) => card(servicePath(s.slug), s.eyebrow, s.name)),
     card(SCORECARD_PATH, "Free · 5 minutes", "Is your startup's AI helping, or just costing money?"),
     card(smallBusiness.path, "For Texas contractors", campaigns.smb.ogHomeTitle),
-    card(LEAD_LEAK_CHECK_PATH, "$495", "Lead Leak Check"),
-    card(LEAD_CATCH_SETUP_PATH, "$1,500 fixed", "Lead Catch Setup"),
-    card(WATCH_PLAN_PATH, "$297 a month", "Watch Plan"),
+    ...smbOffers.map((o) => card(o.path, smbPrice(o), o.name)),
     ...publishedWorkflows().map((w) => card(workflowPath(w.slug), automations, w.label)),
     ...demoWorkflows().map((w) => card(workflowDemoPath(w.slug), "Interactive demo", w.label)),
     card(TERMS_PATH, SITE_SHORT_NAME, TERMS_TITLE),
