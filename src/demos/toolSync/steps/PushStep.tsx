@@ -29,7 +29,7 @@ const PushStep = ({ provider }: { provider: WorkflowProvider }) => {
       <h3 className="tts-heading">It writes the record to all four tools</h3>
       <p className="tts-sub">
         With everything shaped and de-duplicated, the records go out to each app
-        at once — no copy-paste, no tab-switching.
+        at once. No copy-paste, no tab-switching.
       </p>
 
       <div className="tts-sync">

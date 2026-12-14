@@ -30,10 +30,10 @@ const ActStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="wr-step">
-      <h3 className="wr-heading">One tap — and the report drives a decision</h3>
+      <h3 className="wr-heading">One tap, and the report drives a decision</h3>
       <p className="wr-sub">
         The report doesn't just inform. Its recommended action is a single tap,
-        right from the text — so the week's one real risk gets handled on the
+        right from the text, so the week's one real risk gets handled on the
         spot.
       </p>
 

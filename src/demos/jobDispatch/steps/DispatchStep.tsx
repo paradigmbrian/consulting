@@ -30,7 +30,7 @@ const DispatchStep = ({ provider }: { provider: WorkflowProvider }) => {
     <div className="jd-step">
       <h3 className="jd-heading">It pushes every route to the crew</h3>
       <p className="jd-sub">
-        Each tech gets their stops, addresses, and job notes on their phone — and
+        Each tech gets their stops, addresses, and job notes on their phone and
         taps to accept. No radio calls, no paper run sheets.
       </p>
 

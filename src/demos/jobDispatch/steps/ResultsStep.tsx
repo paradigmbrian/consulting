@@ -13,7 +13,7 @@ const ResultsStep = ({ provider }: { provider: WorkflowProvider }) => {
     <div className="jd-step">
       <h3 className="jd-heading">A full day, dispatched in under a minute</h3>
       <p className="jd-sub">
-        Eight jobs matched, four vans routed, and every customer notified —
+        Eight jobs matched, four vans routed, and every customer notified
         before the dispatcher would've finished their first coffee.
       </p>
 

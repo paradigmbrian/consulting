@@ -8,11 +8,11 @@ const SignupStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="nco-step">
       <h3 className="nco-heading">
-        A new customer just booked — the clock starts now
+        A new customer just booked. The clock starts now
       </h3>
       <p className="nco-sub">
         {signup.customerName} signed up for {business.name} through the website.
-        It's a bare form submission — a name, an address, and a few facts.
+        It's a bare form submission: a name, an address, and a few facts.
         Turning that into a welcomed, ready-to-serve customer used to cost the
         owner 20 minutes.
       </p>
@@ -42,7 +42,7 @@ const SignupStep = ({ provider }: { provider: WorkflowProvider }) => {
       </div>
 
       <p className="nco-note">
-        Raw and impersonal — exactly where onboarding usually stalls.
+        Raw and impersonal: exactly where onboarding usually stalls.
       </p>
     </div>
   );

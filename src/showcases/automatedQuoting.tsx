@@ -26,7 +26,7 @@ const Intake = () => (
       </div>
     </div>
     <p className="qt-intake-body">
-      "Need a quote for a water heater swap — ours is 14 years old and just
+      "Need a quote for a water heater swap. Ours is 14 years old and just
       started leaking from the bottom. 50-gallon, gas. Also curious what a
       tankless upgrade would run."
     </p>
@@ -78,7 +78,7 @@ const Approve = () => (
   <div>
     <div className="qt-approve-banner">
       <FaUserCheck className="qt-approve-banner-icon" />
-      <span>Quote ready — one line flagged for confirmation on site</span>
+      <span>Quote ready: one line flagged for confirmation on site</span>
     </div>
     <div className="qt-approve-actions">
       <span className="qt-approve-btn qt-approve-btn-primary">

@@ -14,7 +14,7 @@ export const business: Business = {
   name: "Evergreen Lawn & Landscape",
   service: "Lawn care, landscaping & seasonal cleanups",
   context:
-    "Owner runs the crews all week — the numbers pile up in five different apps and never get looked at.",
+    "Owner runs the crews all week. The numbers pile up in five different apps and never get looked at.",
 };
 
 export const rawData: RawMetric[] = [
@@ -51,27 +51,27 @@ export const findings: Finding[] = [
   {
     label: "Missed calls",
     value: "12",
-    delta: "4 fewer — all auto-answered",
+    delta: "4 fewer, all auto-answered",
     trend: "good",
   },
   {
     label: "Open quotes aging",
     value: "3 of 6",
-    delta: "cold >7 days — needs a nudge",
+    delta: "cold >7 days, needs a nudge",
     trend: "watch",
   },
 ];
 
 export const digest: Digest = {
   headline:
-    "Strong week — revenue up 14% and reviews climbing. One thing to fix: 3 quotes are going cold.",
+    "Strong week: revenue up 14% and reviews climbing. One thing to fix: 3 quotes are going cold.",
   highlights: [
-    "Revenue hit $14,200 — your best week this month, up 14%.",
-    "38 jobs done and 9 fresh reviews (4.8★ avg) — the crews are firing.",
+    "Revenue hit $14,200, your best week this month, up 14%.",
+    "38 jobs done and 9 fresh reviews (4.8★ avg). The crews are firing.",
     "23 new leads in, and every missed call got answered automatically.",
   ],
   watchOut:
-    "3 of your 6 open quotes haven't been touched in over a week — roughly $4k that could quietly walk.",
+    "3 of your 6 open quotes haven't been touched in over a week. That's roughly $4k that could quietly walk.",
   recommendedAction: {
     summary:
       "Send a friendly follow-up to the 3 cold quotes before they slip away.",
@@ -86,7 +86,7 @@ export const delivery: Delivery = {
 };
 
 export const actionResult: ActionResult = {
-  confirmation: "Done — follow-ups sent to all 3.",
+  confirmation: "Done. Follow-ups sent to all 3.",
   detail:
     "Each got a warm, personalized nudge with a link to accept. Any replies land back in your inbox.",
 };
@@ -97,28 +97,28 @@ export const results: ResultsSummary = {
   actionsTaken: 27,
   hoursSaved: "~5 hrs/mo",
   takeaway:
-    "Twelve Sunday-night digests, each read in about 30 seconds — 27 quick actions taken straight off them, and zero evenings lost to spreadsheets. The owner finally knows the numbers without chasing them.",
+    "Twelve Sunday-night digests, each read in about 30 seconds. 27 quick actions taken straight off them, and zero evenings lost to spreadsheets. The owner finally knows the numbers without chasing them.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
   analyze: {
     step: "analyze",
-    title: "AI — reading the week",
+    title: "AI: reading the week",
     lines: [
-      "Pulling every tool's numbers into one place — jobs, revenue, leads, quotes, reviews, calls, crew hours.",
+      "Pulling every tool's numbers into one place: jobs, revenue, leads, quotes, reviews, calls, crew hours.",
       "Comparing each against last week to see what actually moved.",
-      "Revenue, jobs, leads, and reviews are all up — the crews had a strong week.",
+      "Revenue, jobs, leads, and reviews are all up. The crews had a strong week.",
       "Flagging the outlier: 3 of 6 open quotes have gone cold, over a week untouched.",
-      "Deciding what's worth the owner's 30 seconds — the wins, and the one real risk.",
+      "Deciding what's worth the owner's 30 seconds: the wins, and the one real risk.",
     ],
   },
   write: {
     step: "write",
-    title: "AI — writing the digest",
+    title: "AI: writing the digest",
     lines: [
       "Leading with the headline: a strong week, with one thing to fix.",
       "Backing each win with the number that proves it.",
-      "Naming the one risk plainly — and the dollars quietly at stake.",
+      "Naming the one risk plainly, and the dollars quietly at stake.",
       "Ending with a single clear action the owner can take in one tap.",
       "Keeping it a 30-second read, in the owner's own voice.",
     ],

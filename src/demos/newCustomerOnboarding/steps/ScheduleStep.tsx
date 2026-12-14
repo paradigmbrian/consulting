@@ -22,7 +22,7 @@ const ScheduleStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="nco-step">
       <h3 className="nco-heading">
-        And it books the first visit — automatically
+        And it books the first visit automatically
       </h3>
       <p className="nco-sub">
         The last step handles itself: the automation finds the first open slot

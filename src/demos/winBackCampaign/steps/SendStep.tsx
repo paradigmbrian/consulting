@@ -66,7 +66,7 @@ const SendStep = ({ provider }: { provider: WorkflowProvider }) => {
 
         {status === "opened" && (
           <p className="wb-done-note">
-            Opened — when a lapsed patient engages, that's your booking signal.
+            Opened. When a lapsed patient engages, that's your booking signal.
             Continue to see what comes back.
           </p>
         )}

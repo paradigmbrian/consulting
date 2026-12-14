@@ -13,7 +13,7 @@ const ResultsStep = ({ provider }: { provider: WorkflowProvider }) => {
     <div className="tts-step">
       <h3 className="tts-heading">One entry, four tools, zero retyping</h3>
       <p className="tts-sub">
-        Every booking flows into accounting, CRM, calendar, and the crew app —
+        Every booking flows into accounting, CRM, calendar, and the crew app,
         correctly shaped for each, with duplicates caught before they land.
       </p>
 

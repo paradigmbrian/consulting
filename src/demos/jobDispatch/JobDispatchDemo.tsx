@@ -42,9 +42,9 @@ const JobDispatchDemo = () => {
     <DemoProvider steps={steps}>
       <SendLifecycleProvider>
         <DemoShell
-          eyebrow="Paradigm Shift — Automation Demo"
+          eyebrow="Paradigm Shift: Automation Demo"
           title={`Job scheduling & dispatch for ${business.name}`}
-          lede="A click-through of how a messy morning pile becomes an optimized dispatch board — every job matched to the right tech, every van routed to cut the drive, and every customer texted an ETA."
+          lede="A click-through of how a messy morning pile becomes an optimized dispatch board: every job matched to the right tech, every van routed to cut the drive, and every customer texted an ETA."
           backTo={workflowPath("job-dispatch")}
           renderStage={renderStage}
         />

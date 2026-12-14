@@ -8,10 +8,10 @@ const ReviewStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="qt-step">
-      <h3 className="qt-heading">You stay in control — one tap to send</h3>
+      <h3 className="qt-heading">You stay in control: one tap to send</h3>
       <p className="qt-sub">
-        The AI did the grunt work. The quote lands in your queue ready to go —
-        you approve it, or tweak a line first.
+        The AI did the grunt work. The quote lands in your queue ready to go.
+        You approve it, or tweak a line first.
       </p>
 
       <div className="qt-approve-banner">

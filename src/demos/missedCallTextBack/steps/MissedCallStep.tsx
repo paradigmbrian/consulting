@@ -7,7 +7,7 @@ const MissedCallStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="mc-step">
-      <h3 className="mc-heading">A call comes in — and nobody's free</h3>
+      <h3 className="mc-heading">A call comes in, and nobody's free</h3>
       <p className="mc-sub">
         {business.name}: {business.context}. The phone rings while the crew is
         out on a job, so it goes to voicemail.

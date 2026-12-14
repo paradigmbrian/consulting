@@ -42,9 +42,9 @@ const MissedCallTextBackDemo = () => {
     <DemoProvider steps={steps}>
       <SendLifecycleProvider>
         <DemoShell
-          eyebrow="Paradigm Shift — Automation Demo"
+          eyebrow="Paradigm Shift: Automation Demo"
           title={`Missed-call text-back for ${business.name}`}
-          lede="A click-through of how one missed call becomes a booked job — instant text-back, an AI-qualified SMS thread, and a dispatched tech, all hands-off."
+          lede="A click-through of how one missed call becomes a booked job: instant text-back, an AI-qualified SMS thread, and a dispatched tech, all hands-off."
           backTo={workflowPath("missed-call-text-back")}
           renderStage={renderStage}
         />

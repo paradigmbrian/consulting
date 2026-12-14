@@ -12,7 +12,7 @@ const ResultsStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="wr-step">
       <h3 className="wr-heading">
-        A quarter of Sundays — the numbers, finally read
+        A quarter of Sundays: the numbers, finally read
       </h3>
       <p className="wr-sub">
         Every week compiled into a 30-second digest, with one clear action the

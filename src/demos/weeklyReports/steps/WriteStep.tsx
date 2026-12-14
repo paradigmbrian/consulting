@@ -12,7 +12,7 @@ const WriteStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="wr-step">
-      <h3 className="wr-heading">It writes the report — a 30-second read</h3>
+      <h3 className="wr-heading">It writes the report: a 30-second read</h3>
       <p className="wr-sub">
         Not a dashboard. A plain-English digest that reads like a sharp ops
         manager wrote it: the headline, the wins, the one thing to watch, and a

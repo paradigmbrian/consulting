@@ -21,7 +21,7 @@ const ConversationStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="mc-step">
       <h3 className="mc-heading">
-        The automation qualifies the lead — in plain text
+        The automation qualifies the lead, in plain text
       </h3>
       <p className="mc-sub">
         The AI handles the back-and-forth over SMS, pulling out exactly what the

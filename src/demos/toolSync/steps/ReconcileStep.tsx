@@ -17,7 +17,7 @@ const ReconcileStep = ({ provider }: { provider: WorkflowProvider }) => {
       </h3>
       <p className="tts-sub">
         Before writing anything, the AI checks each tool for a match. This "new"
-        customer is actually an existing account under a shortened name — so the
+        customer is actually an existing account under a shortened name, so the
         job merges onto the real record instead of spawning a second one.
       </p>
 

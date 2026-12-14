@@ -35,7 +35,7 @@ const TextBackStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="mc-step">
-      <h3 className="mc-heading">An instant text goes back — automatically</h3>
+      <h3 className="mc-heading">An instant text goes back, automatically</h3>
       <p className="mc-sub">
         No one lifted a finger. Seconds after the missed call, {call.callerName}{" "}
         gets a text from the shop's number.
@@ -69,7 +69,7 @@ const TextBackStep = ({ provider }: { provider: WorkflowProvider }) => {
 
         {status === "opened" && (
           <p className="mc-done-note">
-            Read — the lead is still yours. Now the automation actually talks to
+            Read. The lead is still yours. Now the automation actually talks to
             them.
           </p>
         )}

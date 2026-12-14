@@ -13,7 +13,7 @@ import type {
 export const business: Business = {
   name: "Anchor Moving Co.",
   service: "Local & long-distance moving",
-  context: "Owner + a few crews — quotes are the bottleneck.",
+  context: "Owner + a few crews. Quotes are the bottleneck.",
 };
 
 export const intake: Intake = {
@@ -27,7 +27,7 @@ export const intake: Intake = {
 export const scope: ScopeField[] = [
   { label: "Move size", value: "3-bedroom house" },
   { label: "From", value: "House, ground floor (Oak St)" },
-  { label: "To", value: "Apartment, 2nd floor — stairs (Delmar)" },
+  { label: "To", value: "Apartment, 2nd floor, stairs (Delmar)" },
   { label: "Distance", value: "~12 mi, cross-town" },
   { label: "Special items", value: "Upright piano, full-size fridge" },
   { label: "Boxes", value: "~30" },
@@ -52,12 +52,12 @@ export const quote: Quote = {
 
 export const approval: Approval = {
   summary: "Itemized quote ready for Devin's move",
-  ownerAction: "Owner taps Approve & send — or tweaks a line first.",
+  ownerAction: "Owner taps Approve & send, or tweaks a line first.",
 };
 
 export const acceptance: Acceptance = {
   customerName: "Devin Marsh",
-  replyBody: "Looks good — let's book it for the 28th.",
+  replyBody: "Looks good, let's book it for the 28th.",
   bookedDate: "Sat, the 28th",
   jobValue: "$1,200 booked",
 };
@@ -70,13 +70,13 @@ export const results: ResultsSummary = {
   winRate: "56%",
   revenueQuoted: "$38k quoted",
   takeaway:
-    "34 quote requests, 34 itemized quotes out the door in minutes — 19 booked jobs and $38k quoted, without a single evening spent hand-figuring estimates.",
+    "34 quote requests, 34 itemized quotes out the door in minutes. 19 booked jobs and $38k quoted, without a single evening spent hand-figuring estimates.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
   understand: {
     step: "understand",
-    title: "AI — reading the request",
+    title: "AI: reading the request",
     lines: [
       "Reading Devin's message the way a customer actually wrote it.",
       "Pulling the essentials: 3-bed house → 2nd-floor apartment, ~12 mi cross-town.",
@@ -87,9 +87,9 @@ export const aiReasoning: Record<AiStep, AiReasoning> = {
   },
   build: {
     step: "build",
-    title: "AI — building the quote",
+    title: "AI: building the quote",
     lines: [
-      "Pricing each line from Anchor's own rate card — not a guess.",
+      "Pricing each line from Anchor's own rate card, not a guess.",
       "Sizing crew and truck to a 3-bedroom, ~12-mile move.",
       "Adding the surcharges this job actually needs: 2nd-floor stairs, piano handling.",
       "Totaling it, itemized, so Devin sees exactly what he's paying for.",

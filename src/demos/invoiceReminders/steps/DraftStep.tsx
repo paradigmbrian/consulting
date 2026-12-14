@@ -13,7 +13,7 @@ const DraftStep = ({ provider }: { provider: WorkflowProvider }) => {
     <div className="inv-step">
       <h3 className="inv-heading">It writes each reminder in the right tone</h3>
       <p className="inv-sub">
-        Same customer, three different tones — warm, then friendly, then clearly
+        Same customer, three different tones: warm, then friendly, then clearly
         professional. Never a template, never rude.
       </p>
 

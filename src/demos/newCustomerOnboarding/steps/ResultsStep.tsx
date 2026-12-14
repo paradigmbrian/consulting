@@ -20,7 +20,7 @@ const ResultsStep = ({ provider }: { provider: WorkflowProvider }) => {
       </h3>
       <p className="nco-sub">
         A personal welcome, the right paperwork, and a first visit on the
-        calendar — all handled before the owner would've even opened their
+        calendar, all handled before the owner would've even opened their
         laptop.
       </p>
 

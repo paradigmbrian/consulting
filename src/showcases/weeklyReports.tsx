@@ -38,18 +38,18 @@ const RawData = () => (
 const Report = () => (
   <div className="wr-report">
     <p className="wr-report-headline">
-      Strong week — revenue up 14% and reviews climbing. One thing to fix: 3
+      Strong week: revenue up 14% and reviews climbing. One thing to fix: 3
       quotes are going cold.
     </p>
 
     <ul className="wr-highlights">
       <li className="wr-highlight">
         <FaCheck className="wr-highlight-icon" aria-hidden="true" />
-        <span>Revenue hit $14,200 — your best week this month, up 14%.</span>
+        <span>Revenue hit $14,200, your best week this month, up 14%.</span>
       </li>
       <li className="wr-highlight">
         <FaCheck className="wr-highlight-icon" aria-hidden="true" />
-        <span>38 jobs done and 9 fresh reviews (4.8★ avg) — the crews are firing.</span>
+        <span>38 jobs done and 9 fresh reviews (4.8★ avg). The crews are firing.</span>
       </li>
     </ul>
 
@@ -58,8 +58,8 @@ const Report = () => (
       <div>
         <p className="wr-watchout-label">One thing to watch</p>
         <p className="wr-watchout-text">
-          3 of your 6 open quotes haven't been touched in over a week —
-          roughly $4k that could quietly walk.
+          3 of your 6 open quotes haven't been touched in over a week.
+          That's roughly $4k that could quietly walk.
         </p>
       </div>
     </div>
@@ -106,7 +106,7 @@ const Deliver = () => (
     </ol>
 
     <p className="wr-deliver-note">
-      Read in 32 seconds. The owner knows the week — without chasing it.
+      Read in 32 seconds. The owner knows the week without chasing it.
     </p>
   </div>
 );
@@ -121,7 +121,7 @@ const Act = () => (
     <div className="wr-act-confirm is-shown">
       <FaCheckCircle className="wr-act-confirm-icon" aria-hidden="true" />
       <div>
-        <p className="wr-act-confirm-title">Done — follow-ups sent to all 3.</p>
+        <p className="wr-act-confirm-title">Done. Follow-ups sent to all 3.</p>
         <p className="wr-act-confirm-detail">
           Each got a warm, personalized nudge with a link to accept. Any
           replies land back in your inbox.

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { useDemo } from "./DemoController";
 import FlowMap from "./FlowMap";
-import { CALENDLY_URL } from "../../data/site";
+import { LEAD_CALL_URL } from "../../data/site";
 import "./DemoShell.css";
 
 interface DemoShellProps {
@@ -75,7 +75,7 @@ const DemoShell = ({ eyebrow, title, backTo, renderStage }: DemoShellProps) => {
             <FaMagic aria-hidden="true" /> Powered by real AI
           </span>
           <a
-            href={CALENDLY_URL}
+            href={LEAD_CALL_URL}
             className="demo-cta"
             target="_blank"
             rel="noopener noreferrer"

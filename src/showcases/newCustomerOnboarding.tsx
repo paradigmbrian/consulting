@@ -30,7 +30,7 @@ const Booking = () => (
 
     <div className="nco-booking-service">
       <span className="nco-booking-label">Booked</span>
-      <span className="nco-booking-value">Weekly pool service — in-ground</span>
+      <span className="nco-booking-value">Weekly pool service, in-ground</span>
     </div>
 
     <ul className="nco-facts">
@@ -46,7 +46,7 @@ const Welcome = () => (
   <div className="nco-welcome">
     <p className="nco-welcome-greeting">Welcome to Clearwater, Marcus!</p>
     <p className="nco-welcome-body">
-      Thanks for choosing Clearwater Pool Care — your weekly service is all
+      Thanks for choosing Clearwater Pool Care. Your weekly service is all
       set, and we'll keep your water clear and balanced so you never have to
       think about it.
     </p>
@@ -60,7 +60,7 @@ const Welcome = () => (
       <ul className="nco-expect-list">
         <li className="nco-expect-item">
           <FaCheck className="nco-expect-icon" aria-hidden="true" />
-          <span>A dependable weekly visit — same day each week, no need to be home.</span>
+          <span>A dependable weekly visit: same day each week, no need to be home.</span>
         </li>
         <li className="nco-expect-item">
           <FaCheck className="nco-expect-icon" aria-hidden="true" />
@@ -80,7 +80,7 @@ const Packet = () => (
     <div className="nco-packet-item">
       <div className="nco-packet-main">
         <span className="nco-packet-label">Service agreement</span>
-        <span className="nco-packet-detail">Weekly terms &amp; auto-pay — one tap to sign</span>
+        <span className="nco-packet-detail">Weekly terms &amp; auto-pay, one tap to sign</span>
       </div>
       <span className="nco-pill nco-pill-requested">
         <FaClock aria-hidden="true" /> Requested
@@ -98,7 +98,7 @@ const Packet = () => (
     <div className="nco-packet-item">
       <div className="nco-packet-main">
         <span className="nco-packet-label">Equipment profile</span>
-        <span className="nco-packet-detail">In-ground · ~18,000 gal · saltwater — pulled from your booking</span>
+        <span className="nco-packet-detail">In-ground · ~18,000 gal · saltwater, pulled from your booking</span>
       </div>
       <span className="nco-pill nco-pill-ready">
         <FaCheck aria-hidden="true" /> Ready
@@ -107,7 +107,7 @@ const Packet = () => (
     <div className="nco-packet-item">
       <div className="nco-packet-main">
         <span className="nco-packet-label">Billing on file</span>
-        <span className="nco-packet-detail">Card saved at booking — weekly auto-pay ready</span>
+        <span className="nco-packet-detail">Card saved at booking, weekly auto-pay ready</span>
       </div>
       <span className="nco-pill nco-pill-collected">
         <FaCheck aria-hidden="true" /> On file
@@ -132,7 +132,7 @@ const Schedule = () => (
     <div className="nco-confirm is-shown">
       <FaCheckCircle className="nco-confirm-icon" aria-hidden="true" />
       <div>
-        <p className="nco-confirm-title">First visit booked — Thursday 8:00 AM.</p>
+        <p className="nco-confirm-title">First visit booked: Thursday 8:00 AM.</p>
         <p className="nco-confirm-detail">
           Added to Diego's Aldercreek route. Marcus gets a reminder the day
           before, and you never touched the calendar.

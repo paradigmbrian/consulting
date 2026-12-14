@@ -37,9 +37,9 @@ const ToolSyncDemo = () => {
   return (
     <DemoProvider steps={steps}>
       <DemoShell
-        eyebrow="Paradigm Shift — Automation Demo"
+        eyebrow="Paradigm Shift: Automation Demo"
         title={`Tool-to-tool sync for ${business.name}`}
-        lede="A click-through of how one booking flows into every tool — shaped for each app and de-duplicated on the way — instead of being retyped four times."
+        lede="A click-through of how one booking flows into every tool, shaped for each app and de-duplicated on the way, instead of being retyped four times."
         backTo={workflowPath("tool-sync")}
         renderStage={renderStage}
       />

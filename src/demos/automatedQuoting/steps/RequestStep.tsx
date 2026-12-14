@@ -7,10 +7,10 @@ const RequestStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="qt-step">
-      <h3 className="qt-heading">A lead asks for a price — in their own words</h3>
+      <h3 className="qt-heading">A lead asks for a price, in their own words</h3>
       <p className="qt-sub">
         {business.name} lives and dies on fast, accurate quotes. Here's one
-        coming in — messy and conversational, the way real customers write.
+        coming in: messy and conversational, the way real customers write.
       </p>
 
       <div className="qt-intake">

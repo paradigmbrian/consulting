@@ -34,10 +34,10 @@ const DeliverStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="wr-step">
-      <h3 className="wr-heading">It lands Sunday evening — and gets read</h3>
+      <h3 className="wr-heading">It lands Sunday evening, and gets read</h3>
       <p className="wr-sub">
         The digest goes out as a text and email to {delivery.recipientName}. No
-        login, no dashboard — just the week, in about 30 seconds.
+        login, no dashboard, just the week, in about 30 seconds.
       </p>
 
       <div className="wr-deliver">
@@ -66,7 +66,7 @@ const DeliverStep = ({ provider }: { provider: WorkflowProvider }) => {
 
         {status === "opened" && (
           <p className="wr-deliver-note">
-            Read in 32 seconds. The owner knows the week — without chasing it.
+            Read in 32 seconds. The owner knows the week without chasing it.
           </p>
         )}
       </div>

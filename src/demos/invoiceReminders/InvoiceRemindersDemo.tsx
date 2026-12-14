@@ -42,9 +42,9 @@ const InvoiceRemindersDemo = () => {
     <DemoProvider steps={steps}>
       <SendLifecycleProvider>
         <DemoShell
-          eyebrow="Paradigm Shift — Automation Demo"
+          eyebrow="Paradigm Shift: Automation Demo"
           title={`Invoice & payment reminders for ${business.name}`}
-          lede="A click-through of how every invoice follows itself up — in the right tone, at the right time — so you get paid without chasing."
+          lede="A click-through of how every invoice follows itself up, in the right tone, at the right time, so you get paid without chasing."
           backTo={workflowPath("invoice-reminders")}
           renderStage={renderStage}
         />

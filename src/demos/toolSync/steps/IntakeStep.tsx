@@ -17,10 +17,10 @@ const IntakeStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="tts-step">
-      <h3 className="tts-heading">One job, four tools — and a lot of retyping</h3>
+      <h3 className="tts-heading">One job, four tools, and a lot of retyping</h3>
       <p className="tts-sub">
         A job just came into {business.name}'s booking tool. To actually run it,
-        the same details have to land in four other apps — normally typed in by
+        the same details have to land in four other apps, normally typed in by
         hand, four times over.
       </p>
 
@@ -51,7 +51,7 @@ const IntakeStep = ({ provider }: { provider: WorkflowProvider }) => {
       </div>
 
       <p className="tts-note">
-        Four apps, none of them talking — where double entry and duplicate
+        Four apps, none of them talking: where double entry and duplicate
         customers creep in.
       </p>
     </div>

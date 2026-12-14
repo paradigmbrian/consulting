@@ -87,7 +87,7 @@ const Mapping = () => (
       <dl className="tts-map-fields">
         <div className="tts-map-field">
           <dt className="tts-map-label">Work order</dt>
-          <dd className="tts-map-value">Drain — Ortega</dd>
+          <dd className="tts-map-value">Drain: Ortega</dd>
         </div>
         <div className="tts-map-field">
           <dt className="tts-map-label">Address</dt>
@@ -137,7 +137,7 @@ const Sync = () => (
         </span>
       </div>
     </div>
-    <p className="tts-sync-note">One entry became four correct records — no duplicate, no retyping.</p>
+    <p className="tts-sync-note">One entry became four correct records. No duplicate, no retyping.</p>
   </div>
 );
 
@@ -162,7 +162,7 @@ const Results = () => (
       </div>
     </div>
     <p className="tts-takeaway">
-      One booking flowed into accounting, CRM, calendar, and the crew app —
+      One booking flowed into accounting, CRM, calendar, and the crew app,
       correctly shaped for each, with a duplicate customer caught before it
       doubled up.
     </p>

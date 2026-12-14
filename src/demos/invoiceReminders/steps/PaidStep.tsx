@@ -33,7 +33,7 @@ const PaidStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="inv-step">
-      <h3 className="inv-heading">Paid — without a single awkward call</h3>
+      <h3 className="inv-heading">Paid, without a single awkward call</h3>
       <p className="inv-sub">
         {payment.customerName} tapped the link and paid right after the firm
         reminder. The invoice closes itself out.

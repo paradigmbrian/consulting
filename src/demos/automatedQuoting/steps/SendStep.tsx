@@ -61,10 +61,10 @@ const SendStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="qt-step">
-      <h3 className="qt-heading">Sent — and the job books itself</h3>
+      <h3 className="qt-heading">Sent, and the job books itself</h3>
       <p className="qt-sub">
         The quote goes out the moment you approve it. {acceptance.customerName}{" "}
-        sees a fast, professional estimate — and says yes.
+        sees a fast, professional estimate and says yes.
       </p>
 
       <div className="qt-outbox">
@@ -98,7 +98,7 @@ const SendStep = ({ provider }: { provider: WorkflowProvider }) => {
             <FaCalendarCheck className="qt-accept-booking-icon" />
             <div>
               <p className="qt-accept-booking-title">
-                Booked — {acceptance.bookedDate}
+                Booked: {acceptance.bookedDate}
               </p>
               <p className="qt-accept-booking-meta">{acceptance.jobValue}</p>
             </div>

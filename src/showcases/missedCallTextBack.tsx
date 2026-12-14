@@ -42,7 +42,7 @@ const TextBack = () => (
     <div className="mc-outbox">
       <div className="mc-bubble mc-bubble-business">
         <p className="mc-bubble-body">
-          Hi, this is Summit Air &amp; Plumbing — sorry we missed your call!
+          Hi, this is Summit Air &amp; Plumbing. Sorry we missed your call!
           What can we help with?
         </p>
       </div>
@@ -123,7 +123,7 @@ const Booked = () => (
     <div className="mc-booking">
       <FaCalendarCheck className="mc-booking-icon" />
       <div>
-        <p className="mc-booking-title">Booked — AC diagnostic</p>
+        <p className="mc-booking-title">Booked: AC diagnostic</p>
         <p className="mc-booking-meta">
           Today 4:30 PM · $189 diagnostic (repair likely to follow)
         </p>

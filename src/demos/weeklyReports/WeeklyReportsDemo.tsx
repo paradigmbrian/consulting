@@ -42,9 +42,9 @@ const WeeklyReportsDemo = () => {
     <DemoProvider steps={steps}>
       <SendLifecycleProvider>
         <DemoShell
-          eyebrow="Paradigm Shift — Automation Demo"
+          eyebrow="Paradigm Shift: Automation Demo"
           title={`Weekly owner reports for ${business.name}`}
-          lede="A click-through of how a week scattered across five tools becomes a 30-second digest — with one action the owner takes on the spot."
+          lede="A click-through of how a week scattered across five tools becomes a 30-second digest, with one action the owner takes on the spot."
           backTo={workflowPath("weekly-owner-reports")}
           renderStage={renderStage}
         />

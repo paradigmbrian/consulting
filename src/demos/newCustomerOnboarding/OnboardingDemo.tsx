@@ -42,9 +42,9 @@ const OnboardingDemo = () => {
     <DemoProvider steps={steps}>
       <SendLifecycleProvider>
         <DemoShell
-          eyebrow="Paradigm Shift — Automation Demo"
+          eyebrow="Paradigm Shift: Automation Demo"
           title={`New-customer onboarding for ${business.name}`}
-          lede="A click-through of how a bare booking becomes a welcomed customer — a personal welcome written, the right paperwork assembled, and the first visit booked, all on its own."
+          lede="A click-through of how a bare booking becomes a welcomed customer: a personal welcome written, the right paperwork assembled, and the first visit booked, all on its own."
           backTo={workflowPath("new-customer-onboarding")}
           renderStage={renderStage}
         />

@@ -42,9 +42,9 @@ const AutomatedQuotingDemo = () => {
     <DemoProvider steps={steps}>
       <SendLifecycleProvider>
         <DemoShell
-          eyebrow="Paradigm Shift — Automation Demo"
+          eyebrow="Paradigm Shift: Automation Demo"
           title={`Automated quoting for ${business.name}`}
-          lede="A click-through of how a messy request becomes an itemized, ready-to-send quote — with you still in control of the send."
+          lede="A click-through of how a messy request becomes an itemized, ready-to-send quote, with you still in control of the send."
           backTo={workflowPath("automated-quoting")}
           renderStage={renderStage}
         />

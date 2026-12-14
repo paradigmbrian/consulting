@@ -9,14 +9,14 @@ const OverdueStep = ({ provider }: { provider: WorkflowProvider }) => {
     <div className="inv-step">
       <h3 className="inv-heading">An invoice quietly slips past due</h3>
       <p className="inv-sub">
-        {business.name} does the work and sends the invoice — but follow-up
+        {business.name} does the work and sends the invoice, but follow-up
         slips, and this is exactly where money leaks. Here's one starting to age.
       </p>
 
       <InvoiceCard invoice={invoice} />
 
       <p className="inv-note">
-        {invoice.customerName} is a good customer who's just late — he needs a
+        {invoice.customerName} is a good customer who's just late. He needs a
         nudge, not a lecture.
       </p>
     </div>

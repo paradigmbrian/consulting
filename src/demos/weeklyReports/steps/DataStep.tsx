@@ -7,12 +7,12 @@ const DataStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="wr-step">
       <h3 className="wr-heading">
-        Sunday night — a week's worth of numbers, unread
+        Sunday night: a week's worth of numbers, unread
       </h3>
       <p className="wr-sub">
         {business.name} ran the crews all week. The numbers piled up across five
-        different apps — revenue, jobs, leads, quotes, reviews, missed calls,
-        crew hours — and no one has time to log into five dashboards to read
+        different apps (revenue, jobs, leads, quotes, reviews, missed calls,
+        crew hours) and no one has time to log into five dashboards to read
         them.
       </p>
 
@@ -27,7 +27,7 @@ const DataStep = ({ provider }: { provider: WorkflowProvider }) => {
       </div>
 
       <p className="wr-note">
-        Raw, scattered, and unglamorous — exactly the pile that never gets
+        Raw, scattered, and unglamorous: exactly the pile that never gets
         looked at.
       </p>
     </div>

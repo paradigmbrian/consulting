@@ -26,7 +26,7 @@ const RouteStep = ({ provider }: { provider: WorkflowProvider }) => {
       <h3 className="jd-heading">It routes each van to cut the drive</h3>
       <p className="jd-sub">
         The AI sequences each tech's stops into the tightest route that still
-        honors every time window — and keeps the emergency locked as the first
+        honors every time window and keeps the emergency locked as the first
         stop.
       </p>
 

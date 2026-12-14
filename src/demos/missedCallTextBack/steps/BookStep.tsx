@@ -28,7 +28,7 @@ const BookStep = ({ provider }: { provider: WorkflowProvider }) => {
         <div className="mc-booking">
           <FaCalendarCheck className="mc-booking-icon" />
           <div>
-            <p className="mc-booking-title">Booked — {booking.service}</p>
+            <p className="mc-booking-title">Booked: {booking.service}</p>
             <p className="mc-booking-meta">
               {booking.when} · {booking.value}
             </p>

@@ -12,7 +12,7 @@ const PlanStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="inv-step">
-      <h3 className="inv-heading">It plans the follow-up — tone and timing</h3>
+      <h3 className="inv-heading">It plans the follow-up: tone and timing</h3>
       <p className="inv-sub">
         The AI doesn't just blast one reminder. It lays out a schedule that gets
         firmer over time, and knows when to hand the tough one to you.

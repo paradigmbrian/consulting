@@ -43,7 +43,7 @@ const SendStep = ({ provider }: { provider: WorkflowProvider }) => {
     <div className="inv-step">
       <h3 className="inv-heading">The reminders go out on schedule</h3>
       <p className="inv-sub">
-        No one lifts a finger. Each reminder fires on its day, in its tone —
+        No one lifts a finger. Each reminder fires on its day, in its tone,
         until the invoice is paid or it's time to loop you in.
       </p>
 
@@ -80,7 +80,7 @@ const SendStep = ({ provider }: { provider: WorkflowProvider }) => {
 
         {status === "opened" && (
           <p className="inv-done-note">
-            Read. Now watch what happens next — no third-party collections, no
+            Read. Now watch what happens next: no third-party collections, no
             awkward phone call.
           </p>
         )}

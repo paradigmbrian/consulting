@@ -9,7 +9,7 @@ const ImportListStep = ({ provider }: { provider: WorkflowProvider }) => {
       <h3 className="wb-heading">Import the past-patient list</h3>
       <p className="wb-sub">
         Pull {practice.name}'s patient history straight from{" "}
-        {practice.listSource} — no manual export gymnastics.
+        {practice.listSource}. No manual export gymnastics.
       </p>
 
       <div className="wb-source">

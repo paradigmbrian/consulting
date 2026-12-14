@@ -13,9 +13,9 @@ import type {
 
 export const business: Business = {
   name: "Rapid Flow Plumbing",
-  service: "Residential plumbing — repairs, installs & drain cleaning",
+  service: "Residential plumbing: repairs, installs & drain cleaning",
   context:
-    "Eight jobs, four vans, one emergency — and a dispatcher who spends the first hour every morning playing Tetris with the schedule.",
+    "Eight jobs, four vans, one emergency, and a dispatcher who spends the first hour every morning playing Tetris with the schedule.",
 };
 
 export const techs: Tech[] = [
@@ -57,14 +57,14 @@ export const jobs: Job[] = [
   {
     customer: "Brennan",
     location: "540 Lakeview Dr",
-    type: "Burst pipe — water everywhere",
+    type: "Burst pipe, water everywhere",
     window: "ASAP",
     priority: "emergency",
   },
   {
     customer: "Okafor",
     location: "9 Sunset Blvd",
-    type: "Water heater — no hot water",
+    type: "Water heater, no hot water",
     window: "afternoon",
     priority: "standard",
   },
@@ -90,7 +90,7 @@ export const assignments: Assignment[] = [
     customer: "Brennan",
     techName: "Priya N.",
     reason:
-      "Emergency — Priya's certified for leaks and closest to Lakeview. Bumped to her first stop.",
+      "Emergency. Priya's certified for leaks and closest to Lakeview. Bumped to her first stop.",
   },
   {
     jobLabel: "Water heater replacement",
@@ -100,72 +100,72 @@ export const assignments: Assignment[] = [
       "Marco's the water-heater specialist; Oak Hill sits on his north loop.",
   },
   {
-    jobLabel: "Water heater — no hot water",
+    jobLabel: "Water heater, no hot water",
     customer: "Okafor",
     techName: "Marco D.",
     reason:
-      "Second heater call — same specialist, batched to save a return trip.",
+      "Second heater call. Same specialist, batched to save a return trip.",
   },
   {
     jobLabel: "Under-sink leak",
     customer: "Nguyen",
     techName: "Priya N.",
     reason:
-      "Leak work in Central — fits Priya's route right after the emergency.",
+      "Leak work in Central. Fits Priya's route right after the emergency.",
   },
   {
     jobLabel: "Main drain clog",
     customer: "Alvarez",
     techName: "Sam K.",
-    reason: "Drain specialty, East zone — squarely Sam's wheelhouse.",
+    reason: "Drain specialty, East zone: squarely Sam's wheelhouse.",
   },
   {
     jobLabel: "Slow shower drain",
     customer: "Reyes",
     techName: "Sam K.",
-    reason: "Another east-side drain — batched onto Sam's run.",
+    reason: "Another east-side drain, batched onto Sam's run.",
   },
   {
     jobLabel: "Sump pump check",
     customer: "Whitaker",
     techName: "Luis R.",
-    reason: "Quick general check, South — keeps Luis's morning tight.",
+    reason: "Quick general check, South. Keeps Luis's morning tight.",
   },
   {
     jobLabel: "Running toilet + faucet",
     customer: "Foster",
     techName: "Luis R.",
     reason:
-      "General repair, afternoon window — pairs with Luis's south route.",
+      "General repair, afternoon window. Pairs with Luis's south route.",
   },
 ];
 
 export const routes: TechRoute[] = [
   {
     techName: "Priya N.",
-    stops: ["1. Brennan — burst pipe (ASAP)", "2. Nguyen — under-sink leak"],
-    driveNote: "Emergency first, then the Central leak — 12 min between stops.",
+    stops: ["1. Brennan: burst pipe (ASAP)", "2. Nguyen: under-sink leak"],
+    driveNote: "Emergency first, then the Central leak. 12 min between stops.",
   },
   {
     techName: "Marco D.",
     stops: [
-      "1. Kessler — water heater (8–11 AM)",
-      "2. Okafor — water heater (PM)",
+      "1. Kessler: water heater (8–11 AM)",
+      "2. Okafor: water heater (PM)",
     ],
-    driveNote: "Both installs batched north-to-south — one trip, no backtrack.",
+    driveNote: "Both installs batched north-to-south: one trip, no backtrack.",
   },
   {
     techName: "Sam K.",
-    stops: ["1. Alvarez — main drain", "2. Reyes — shower drain"],
-    driveNote: "Two east-side drains back to back — 9 min apart.",
+    stops: ["1. Alvarez: main drain", "2. Reyes: shower drain"],
+    driveNote: "Two east-side drains back to back, 9 min apart.",
   },
   {
     techName: "Luis R.",
     stops: [
-      "1. Whitaker — sump pump (AM)",
-      "2. Foster — toilet + faucet (1–4 PM)",
+      "1. Whitaker: sump pump (AM)",
+      "2. Foster: toilet + faucet (1–4 PM)",
     ],
-    driveNote: "Morning check, afternoon repair — honors both windows.",
+    driveNote: "Morning check, afternoon repair. Honors both windows.",
   },
 ];
 
@@ -177,7 +177,7 @@ export const dispatch: DispatchSummary = {
     { techName: "Sam K.", stops: "2 stops" },
     { techName: "Luis R.", stops: "2 stops" },
   ],
-  note: "All four vans accept within seconds — the whole crew is rolling before the dispatcher's coffee is poured.",
+  note: "All four vans accept within seconds. The whole crew is rolling before the dispatcher's coffee is poured.",
 };
 
 export const notify: Notification = {
@@ -185,7 +185,7 @@ export const notify: Notification = {
   channel: "Text",
   sentLabel: "7:42 AM",
   message:
-    "Hi Brennan — Priya from Rapid Flow is on her way for the burst pipe. ETA 7:55 AM. You'll get a text when she's close.",
+    "Hi Brennan, Priya from Rapid Flow is on her way for the burst pipe. ETA 7:55 AM. You'll get a text when she's close.",
 };
 
 export const results: ResultsSummary = {
@@ -194,24 +194,24 @@ export const results: ResultsSummary = {
   onTimeRate: "96%",
   dispatchTime: "under 1 min",
   takeaway:
-    "Eight jobs, four vans, one emergency — sorted and routed in under a minute instead of an hour of morning Tetris. Techs drive less, every customer knows when someone's coming, and the dispatcher gets their morning back.",
+    "Eight jobs, four vans, one emergency: sorted and routed in under a minute instead of an hour of morning Tetris. Techs drive less, every customer knows when someone's coming, and the dispatcher gets their morning back.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
   assign: {
     step: "assign",
-    title: "AI — assigning the day",
+    title: "AI: assigning the day",
     lines: [
       "Reading every job's skill need and flagging the burst-pipe emergency.",
       "Matching each job to the tech whose specialty and zone fit best.",
-      "Bumping the burst pipe to the front of the day — everything else flexes around it.",
+      "Bumping the burst pipe to the front of the day. Everything else flexes around it.",
       "Balancing the load so no van is overloaded and no one's idle.",
       "Keeping each tech near their home zone to cut cross-town drives.",
     ],
   },
   route: {
     step: "route",
-    title: "AI — routing each van",
+    title: "AI: routing each van",
     lines: [
       "Ordering each tech's stops to cut total drive time.",
       "Honoring the ASAP emergency and every fixed time window.",

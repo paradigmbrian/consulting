@@ -90,7 +90,7 @@ export const messages: DraftMessage[] = [
   {
     patientId: "wb1",
     channel: "SMS",
-    body: "Hi Marcus, it's Riverbend Family Dental — it's been a while! We'd love to get you back in. Book a $59 cleaning + exam this month: rvbd.co/book. Reply STOP to opt out.",
+    body: "Hi Marcus, it's Riverbend Family Dental. It's been a while! We'd love to get you back in. Book a $59 cleaning + exam this month: rvbd.co/book. Reply STOP to opt out.",
   },
 ];
 
@@ -116,13 +116,13 @@ export const results: ResultsSummary = {
   booked: 41,
   revenueRecovered: "$9,020 booked",
   takeaway:
-    "41 lapsed patients rebooked from one campaign — off a list the practice already owned, with no ad spend.",
+    "41 lapsed patients rebooked from one campaign, off a list the practice already owned, with no ad spend.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
   segment: {
     step: "segment",
-    title: "AI — segmenting the list",
+    title: "AI: segmenting the list",
     lines: [
       "Scanning 1,420 patient records for recall gaps…",
       "Flagging visits older than 9 months with valid contact info.",
@@ -133,10 +133,10 @@ export const aiReasoning: Record<AiStep, AiReasoning> = {
   },
   offer: {
     step: "offer",
-    title: "AI — drafting the offer & copy",
+    title: "AI: drafting the offer & copy",
     lines: [
       "Picking an offer that clears the 'worth booking' bar: $59 cleaning + exam.",
-      "Writing a short, personal SMS — first name, practice name, one link.",
+      "Writing a short, personal SMS: first name, practice name, one link.",
       "Keeping it compliant: clear sender, easy opt-out.",
       "Tailoring tone per segment; drafting the featured message.",
     ],

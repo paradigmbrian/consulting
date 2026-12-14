@@ -12,10 +12,10 @@ const ComposeStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="nco-step">
-      <h3 className="nco-heading">It writes a real welcome — not a template</h3>
+      <h3 className="nco-heading">It writes a real welcome, not a template</h3>
       <p className="nco-sub">
         The AI reads what the customer actually booked, then writes a warm,
-        personal welcome and a tailored "what to expect" — the kind of message
+        personal welcome and a tailored "what to expect": the kind of message
         an owner wishes they had time to send every time.
       </p>
 

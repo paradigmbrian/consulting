@@ -26,7 +26,7 @@ export const missedCall: MissedCall = {
 };
 
 export const autoText: AutoText = {
-  body: "Hi, this is Summit Air & Plumbing — sorry we missed your call! What can we help with?",
+  body: "Hi, this is Summit Air & Plumbing. Sorry we missed your call! What can we help with?",
   responseSeconds: 14,
 };
 
@@ -40,7 +40,7 @@ export const conversation: SmsTurn[] = [
   {
     id: "t2",
     from: "business",
-    body: "Sorry to hear that — we can help. What's the service address, and are you the homeowner?",
+    body: "Sorry to hear that. We can help. What's the service address, and are you the homeowner?",
     timeLabel: "2:15 PM",
   },
   {
@@ -80,10 +80,10 @@ export const booking: Booking = {
 export const ownerAlert: OwnerAlert = {
   title: "New job booked",
   lines: [
-    "AC diagnostic — Marcus Bell",
+    "AC diagnostic: Marcus Bell",
     "Today 4:30 PM · Diego R.",
     "$189 diagnostic, repair likely",
-    "Captured from a missed call — you did nothing.",
+    "Captured from a missed call. You did nothing.",
   ],
 };
 
@@ -93,13 +93,13 @@ export const results: ResultsSummary = {
   booked: 9,
   revenueRecovered: "$4,300+ in jobs recovered this week",
   takeaway:
-    "9 booked jobs off calls that would have gone to voicemail — and to the next shop on Google. All from an instant text nobody had to send.",
+    "9 booked jobs off calls that would have gone to voicemail, and to the next shop on Google. All from an instant text nobody had to send.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
   conversation: {
     step: "conversation",
-    title: "AI — working the conversation",
+    title: "AI: working the conversation",
     lines: [
       "Reading the caller's first text: 'AC quit, house is 84.'",
       "Flagging this as a same-day emergency, not a routine request.",
@@ -110,10 +110,10 @@ export const aiReasoning: Record<AiStep, AiReasoning> = {
   },
   book: {
     step: "book",
-    title: "AI — booking & dispatch",
+    title: "AI: booking & dispatch",
     lines: [
       "Checking today's schedule for an open emergency slot.",
-      "Next opening: 4:30 PM — within the same-day window.",
+      "Next opening: 4:30 PM, within the same-day window.",
       "Matching the nearest available tech: Diego R.",
       "Confirming the time with the caller over text.",
       "Writing the job to the board and dispatching Diego.",

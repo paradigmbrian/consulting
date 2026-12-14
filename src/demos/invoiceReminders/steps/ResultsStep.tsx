@@ -13,7 +13,7 @@ const ResultsStep = ({ provider }: { provider: WorkflowProvider }) => {
     <div className="inv-step">
       <h3 className="inv-heading">One month, invoices chasing themselves</h3>
       <p className="inv-sub">
-        Every invoice followed up on time and in the right tone — the owner stays
+        Every invoice followed up on time and in the right tone. The owner stays
         out of it unless a human is actually needed.
       </p>
 

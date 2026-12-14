@@ -60,7 +60,7 @@ const Offer = () => (
     <div className="wb-message">
       <div className="wb-message-head">
         <FaCommentDots />
-        <span>Drafted SMS — featured customer</span>
+        <span>Drafted SMS: featured customer</span>
       </div>
       <p className="wb-message-body">
         Hi Marcus, it's been a while since your last visit with us! Book a $59
@@ -88,7 +88,7 @@ const ReplyBooking = () => (
     <div className="wb-booking is-shown">
       <FaCalendarCheck className="wb-booking-icon" />
       <div>
-        <p className="wb-booking-title">Booked — Return tune-up</p>
+        <p className="wb-booking-title">Booked: Return tune-up</p>
         <p className="wb-booking-meta">Thu 2:30 PM · $220 job</p>
       </div>
     </div>
@@ -117,7 +117,7 @@ const Results = () => (
     </div>
     <p className="wb-revenue">$9,020 booked</p>
     <p className="wb-takeaway">
-      41 lapsed customers rebooked from one campaign — off a list you already
+      41 lapsed customers rebooked from one campaign, off a list you already
       owned, with no ad spend.
     </p>
   </div>

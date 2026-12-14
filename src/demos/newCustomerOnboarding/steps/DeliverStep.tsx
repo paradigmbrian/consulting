@@ -35,11 +35,11 @@ const DeliverStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="nco-step">
       <h3 className="nco-heading">
-        It reaches the customer — minutes after booking
+        It reaches the customer minutes after booking
       </h3>
       <p className="nco-sub">
         The welcome and packet link go out to {delivery.recipientName} as a text
-        and an email. No waiting, no owner effort — just a warm start.
+        and an email. No waiting, no owner effort, just a warm start.
       </p>
 
       <div className="nco-deliver">

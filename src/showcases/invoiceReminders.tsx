@@ -94,7 +94,7 @@ const Messages = () => (
         <span className="inv-message-tone">Warm, informational</span>
       </div>
       <p className="inv-message-body">
-        Hi Marcus — quick heads-up that your invoice for the panel upgrade
+        Hi Marcus, quick heads-up that your invoice for the panel upgrade
         ($2,450) is due tomorrow. Pay in a tap here: [link]. Thanks again!
       </p>
     </div>
@@ -104,7 +104,7 @@ const Messages = () => (
         <span className="inv-message-tone">Friendly, no pressure</span>
       </div>
       <p className="inv-message-body">
-        Hi Marcus, just circling back — the $2,450 invoice for your panel
+        Hi Marcus, just circling back: the $2,450 invoice for your panel
         upgrade is a few days past due. No worries if it slipped your mind;
         you can pay anytime here: [link].
       </p>
@@ -127,7 +127,7 @@ const Results = () => (
     <div className="inv-payment">
       <FaMoneyBillWave className="inv-payment-icon" />
       <div>
-        <p className="inv-payment-title">$2,450 paid · Card — one-tap link</p>
+        <p className="inv-payment-title">$2,450 paid · Card, one-tap link</p>
         <p className="inv-payment-meta">
           Paid ~2 hrs after the firm reminder · 11 days to pay
         </p>

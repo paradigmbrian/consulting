@@ -9,11 +9,11 @@ const QueueStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="jd-step">
       <h3 className="jd-heading">
-        Eight jobs, four vans, one emergency — the morning pile
+        Eight jobs, four vans, one emergency: the morning pile
       </h3>
       <p className="jd-sub">
         {business.name} starts every day with a stack of unassigned jobs and a
-        dispatcher playing Tetris — matching skills to jobs, protecting time
+        dispatcher playing Tetris: matching skills to jobs, protecting time
         windows, and squeezing in whatever just broke. Here's this morning's
         pile.
       </p>
@@ -56,7 +56,7 @@ const QueueStep = ({ provider }: { provider: WorkflowProvider }) => {
       </div>
 
       <p className="jd-note">
-        Dense and unsorted — an hour of the owner's morning, every morning.
+        Dense and unsorted. An hour of the owner's morning, every morning.
       </p>
     </div>
   );

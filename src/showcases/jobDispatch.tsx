@@ -19,7 +19,7 @@ const Queue = () => (
           <FaExclamationTriangle /> Emergency
         </span>
       </div>
-      <span className="jd-job-type">Burst pipe — active leak</span>
+      <span className="jd-job-type">Burst pipe, active leak</span>
       <div className="jd-job-meta">
         <span className="jd-job-location">Maple Ridge</span>
         <span className="jd-job-window">ASAP</span>
@@ -51,7 +51,7 @@ const Assign = () => (
         <span className="jd-assign-tech">Marcus T.</span>
       </div>
       <p className="jd-assign-reason">
-        Closest certified tech, already routed through Maple Ridge — bumped to
+        Closest certified tech, already routed through Maple Ridge. Bumped to
         the front of his day.
       </p>
     </div>
@@ -81,9 +81,9 @@ const Route = () => (
       </span>
     </div>
     <ol className="jd-route-stops">
-      <li className="jd-route-stop">Danika Ruiz — Maple Ridge (burst pipe)</li>
-      <li className="jd-route-stop">Foster Ln. — drain cleaning</li>
-      <li className="jd-route-stop">Birchwood Ct. — fixture repair</li>
+      <li className="jd-route-stop">Danika Ruiz: Maple Ridge (burst pipe)</li>
+      <li className="jd-route-stop">Foster Ln, drain cleaning</li>
+      <li className="jd-route-stop">Birchwood Ct, fixture repair</li>
     </ol>
     <p className="jd-route-note">
       Emergency locked as stop one; the rest batched to cut backtracking
@@ -99,7 +99,7 @@ const Notify = () => (
       <span className="jd-notify-channel">SMS · sent 7:52 AM</span>
     </div>
     <p className="jd-notify-message">
-      Hi Danika — Marcus is on his way for the leak, arriving by 8:15 AM.
+      Hi Danika, Marcus is on his way for the leak, arriving by 8:15 AM.
       We'll text again when he's close.
     </p>
     <ol className="jd-lifecycle">
@@ -117,7 +117,7 @@ const Notify = () => (
       </li>
     </ol>
     <p className="jd-notify-note">
-      Read. Danika knows help is on the way — before Marcus has even pulled
+      Read. Danika knows help is on the way before Marcus has even pulled
       up.
     </p>
   </div>

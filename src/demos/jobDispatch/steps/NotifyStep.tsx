@@ -39,7 +39,7 @@ const NotifyStep = ({ provider }: { provider: WorkflowProvider }) => {
   return (
     <div className="jd-step">
       <h3 className="jd-heading">
-        Every customer gets an ETA — before the van pulls up
+        Every customer gets an ETA before the van pulls up
       </h3>
       <p className="jd-sub">
         The moment routes are set, each customer gets a text with who's coming
@@ -74,7 +74,7 @@ const NotifyStep = ({ provider }: { provider: WorkflowProvider }) => {
 
         {status === "opened" && (
           <p className="jd-notify-note">
-            Read. {notify.recipientName} knows help is on the way — before
+            Read. {notify.recipientName} knows help is on the way before
             anyone's even shown up.
           </p>
         )}

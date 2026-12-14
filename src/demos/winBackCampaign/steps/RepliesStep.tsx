@@ -32,7 +32,7 @@ const RepliesStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="wb-step">
-      <h3 className="wb-heading">A patient replies — and books</h3>
+      <h3 className="wb-heading">A patient replies, and books</h3>
       <p className="wb-sub">{reply.receivedLabel}, {reply.fromName} texts back.</p>
 
       <div className={"wb-reply-card" + (shown ? " is-shown" : "")}>
@@ -49,7 +49,7 @@ const RepliesStep = ({ provider }: { provider: WorkflowProvider }) => {
       <div className={"wb-booking" + (shown ? " is-shown" : "")}>
         <FaCalendarCheck className="wb-booking-icon" />
         <div>
-          <p className="wb-booking-title">Booked — {booking.service}</p>
+          <p className="wb-booking-title">Booked: {booking.service}</p>
           <p className="wb-booking-meta">
             {booking.when} · {booking.value}
           </p>

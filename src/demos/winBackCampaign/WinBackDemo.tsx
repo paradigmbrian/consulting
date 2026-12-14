@@ -42,9 +42,9 @@ const WinBackDemo = () => {
     <DemoProvider steps={steps}>
       <SendLifecycleProvider>
         <DemoShell
-          eyebrow="Paradigm Shift — Automation Demo"
+          eyebrow="Paradigm Shift: Automation Demo"
           title={`Win-back campaign for ${practice.name}`}
-          lede="A click-through of how the automation wakes up a practice's lapsed patients — import, segment, offer, send, and book — end to end."
+          lede="A click-through of how the automation wakes up a practice's lapsed patients: import, segment, offer, send, and book, end to end."
           backTo={workflowPath("win-back-campaigns")}
           renderStage={renderStage}
         />
