@@ -53,7 +53,7 @@ export interface ResultsSummary {
   reviewsGained: number;
   ratingBefore: string;
   ratingAfter: string;
-  intercepted: number;
+  ownerAlerts: number;
   takeaway: string;
 }
 

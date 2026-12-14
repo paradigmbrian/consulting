@@ -15,7 +15,7 @@ import type {
 export const business: Business = {
   name: "Lumière Med Spa",
   category: "Aesthetics & skincare",
-  ratingContext: "4.6★ on Google — and new bookings track that rating",
+  ratingContext: "4.6★ on Google, and new bookings track that rating",
 };
 
 export const appointment: Appointment = {
@@ -26,7 +26,7 @@ export const appointment: Appointment = {
 };
 
 export const request: ReviewRequest = {
-  body: "Hi Jenna! It was so lovely seeing you at Lumière today 💛 How was your visit?",
+  body: "Hi Jenna! It was so lovely seeing you at Lumière today. How was your visit?",
   delayLabel: "~2 hours later",
 };
 
@@ -35,7 +35,7 @@ export const replies: Record<ReplyKind, ClientReply> = {
     kind: "happy",
     name: "Jenna Alvarez",
     service: "HydraFacial",
-    body: "Obsessed!! My skin is glowing and Maya was amazing 🤍",
+    body: "Obsessed!! My skin is glowing and Maya was amazing",
     sentiment: "positive",
     receivedLabel: "Replied 2h later",
   },
@@ -53,14 +53,14 @@ export const routing: Record<ReplyKind, Routing> = {
   happy: {
     kind: "happy",
     sentiment: "positive",
-    decision: "Delighted client — invite her to leave a public Google review",
-    destination: "Google review (one-tap link)",
+    decision: "Reply received. Send her the Google review link, with a draft in her own words.",
+    destination: "Google review link (one tap)",
   },
   unhappy: {
     kind: "unhappy",
     sentiment: "negative",
-    decision: "Not happy — keep this private and make it right, don't ask for a public review",
-    destination: "Private feedback + owner alert",
+    decision: "Reply received. Send her the same Google review link, and alert the owner today.",
+    destination: "Google review link + owner alert",
   },
 };
 
@@ -68,7 +68,7 @@ export const googleReview: GoogleReview = {
   clientName: "Jenna Alvarez",
   stars: 5,
   suggestedBody:
-    "Had the best HydraFacial with Maya at Lumière — my skin has never looked this good. Warm team, spotless space, and I already booked my next visit. Highly recommend!",
+    "Had the best HydraFacial with Maya at Lumière. My skin has never looked this good. Warm team, spotless space, and I already booked my next visit. Highly recommend!",
 };
 
 export const privateCatch: PrivateCatch = {
@@ -78,7 +78,7 @@ export const privateCatch: PrivateCatch = {
   alertLines: [
     "Rachel K. wasn't fully happy today",
     "Issue: ~25-min front-desk wait",
-    "She was NOT asked for a public review",
+    "She got the same review link as everyone",
     "Suggested: personal text + a comp to make it right",
   ],
 };
@@ -88,28 +88,28 @@ export const results: ResultsSummary = {
   reviewsGained: 27,
   ratingBefore: "4.6",
   ratingAfter: "4.8",
-  intercepted: 5,
+  ownerAlerts: 5,
   takeaway:
-    "27 fresh 5-star reviews in a month and the rating up to 4.8 — plus 5 unhappy clients handled privately instead of becoming public 1-stars.",
+    "27 new reviews in a month and the rating up to 4.8. The owner heard from 5 unhappy clients the same day, while there was still time to make it right.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
   route: {
     step: "route",
-    title: "AI — reading the reply",
+    title: "AI: reading the reply",
     lines: [
       "Reading Jenna's reply for tone and specifics.",
-      "Sentiment: clearly positive — 'obsessed', 'glowing', names her provider.",
-      "Rule: only genuinely delighted clients get pushed to a public review.",
-      "Routing Jenna to a one-tap Google review.",
-      "(A lukewarm or negative reply takes the other branch — caught privately.)",
+      "Sentiment: clearly positive. 'Obsessed', 'glowing', names her provider.",
+      "Rule: every client who replies gets the Google review link.",
+      "Sending Jenna the one-tap link, with a draft in her own words.",
+      "(A lukewarm or negative reply gets the same link, and also alerts the owner.)",
     ],
   },
   draft: {
     step: "draft",
-    title: "AI — drafting the review",
+    title: "AI: drafting the review",
     lines: [
-      "Writing a short review in Jenna's own voice — not a template.",
+      "Writing a short review in Jenna's own voice, not a template.",
       "Working in the specifics she mentioned: HydraFacial, Maya, glowing skin.",
       "Keeping it honest and natural, no exaggeration.",
       "Attaching a one-tap link so posting takes five seconds.",

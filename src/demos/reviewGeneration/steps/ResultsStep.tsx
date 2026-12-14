@@ -5,15 +5,16 @@ const ResultsStep = ({ provider }: { provider: WorkflowProvider }) => {
   const results = provider.getResults();
   const tally = [
     { num: results.requestsSent, label: "Requests sent" },
-    { num: results.reviewsGained, label: "New 5★ reviews", hl: true },
-    { num: results.intercepted, label: "Caught privately" },
+    { num: results.reviewsGained, label: "New reviews", hl: true },
+    { num: results.ownerAlerts, label: "Owner alerts" },
   ];
 
   return (
     <div className="rg-step">
       <h3 className="rg-heading">One month, on autopilot</h3>
       <p className="rg-sub">
-        Every completed visit asked, every reply read and routed.
+        Every completed visit asked, every reply read, every client sent the
+        review link.
       </p>
 
       <div className="rg-tally">

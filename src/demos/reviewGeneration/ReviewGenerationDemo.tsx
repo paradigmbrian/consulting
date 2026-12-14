@@ -42,9 +42,9 @@ const ReviewGenerationDemo = () => {
     <DemoProvider steps={steps}>
       <SendLifecycleProvider>
         <DemoShell
-          eyebrow="Paradigm Shift — Automation Demo"
+          eyebrow="Paradigm Shift: Automation Demo"
           title={`Review generation for ${business.name}`}
-          lede="A click-through of how every happy client becomes a 5-star review — and every unhappy one gets caught before it goes public."
+          lede="A click-through of how every client gets asked for a review, and how the owner hears about an unhappy one the same day."
           backTo={workflowPath("review-generation")}
           renderStage={renderStage}
         />

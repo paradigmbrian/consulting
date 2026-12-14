@@ -6,7 +6,7 @@ import type { JSX } from "react";
 /**
  * Static "product-shot" snippets for the review-generation detail page.
  * Reuses the demo's real `.rg-*` classes (styled by reviews.css, colored by
- * the enclosing .demo-scope) with fixed sample content — no provider, no
+ * the enclosing .demo-scope) with fixed sample content: no provider, no
  * interactivity. One snippet per key.
  */
 
@@ -26,9 +26,9 @@ const Review = () => (
     </div>
     <p className="rg-review-body">
       "Booked in fast, the results speak for themselves, and the whole visit
-      was easy start to finish. Already rebooked — highly recommend."
+      was easy start to finish. Already rebooked. Highly recommend."
     </p>
-    <p className="rg-review-author">— Priya Nair</p>
+    <p className="rg-review-author">Priya Nair</p>
   </div>
 );
 
@@ -51,7 +51,7 @@ const Thread = () => (
     <div className="rg-turn" style={{ alignItems: "flex-start" }}>
       <div className="rg-bubble rg-bubble-business">
         <p className="rg-bubble-body">
-          Hi Jenna — how was your visit with Maya today? Mind sharing a quick
+          Hi Jenna, how was your visit with Maya today? Mind sharing a quick
           word?
         </p>
       </div>
@@ -78,7 +78,7 @@ const Route = () => (
     <div className="rg-route-decision">
       <p className="rg-route-dest">Send a one-tap Google review link</p>
       <p className="rg-route-note">
-        Happy client — invite the public review while the visit is fresh.
+        Every client gets the link. An unhappy reply also alerts you.
       </p>
     </div>
   </div>

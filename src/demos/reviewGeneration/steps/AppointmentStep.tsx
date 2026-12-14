@@ -9,8 +9,8 @@ const AppointmentStep = ({ provider }: { provider: WorkflowProvider }) => {
     <div className="rg-step">
       <h3 className="rg-heading">A great visit just wrapped</h3>
       <p className="rg-sub">
-        {business.name} — {business.ratingContext}. Every happy client who walks
-        out is a review waiting to happen. Here's one.
+        {business.name}: {business.ratingContext}. Every client who walks out
+        is a review waiting to happen. Here's one.
       </p>
 
       <div className="rg-appt">
@@ -28,8 +28,8 @@ const AppointmentStep = ({ provider }: { provider: WorkflowProvider }) => {
       </div>
 
       <p className="rg-note">
-        Most happy clients never leave a review — not because they won't, but
-        because no one asked at the right moment.
+        Most clients never leave a review. It isn't that they won't. No one
+        asked at the right moment.
       </p>
     </div>
   );

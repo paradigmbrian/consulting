@@ -35,10 +35,10 @@ const RequestStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="rg-step">
-      <h3 className="rg-heading">A warm, well-timed ask — automatically</h3>
+      <h3 className="rg-heading">A warm, well-timed ask, sent automatically</h3>
       <p className="rg-sub">
         {request.delayLabel}, {appt.client} gets a friendly text. No pushy
-        "leave us 5 stars" — just a real question.
+        "leave us 5 stars", just a real question.
       </p>
 
       <div className="rg-outbox">
@@ -64,8 +64,8 @@ const RequestStep = ({ provider }: { provider: WorkflowProvider }) => {
 
         {status === "opened" && (
           <p className="rg-done-note">
-            Read. Now the important part — what she says next decides what
-            happens.
+            Read. Whatever she says next, she gets the review link. Her reply
+            decides if the owner hears about it today.
           </p>
         )}
       </div>

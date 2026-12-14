@@ -1,9 +1,4 @@
-import {
-  FaShieldAlt,
-  FaLock,
-  FaBell,
-  FaExclamationTriangle,
-} from "react-icons/fa";
+import { FaPhoneAlt, FaBell, FaExclamationTriangle } from "react-icons/fa";
 import type { WorkflowProvider } from "../types";
 
 const CaughtStep = ({ provider }: { provider: WorkflowProvider }) => {
@@ -14,10 +9,11 @@ const CaughtStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="rg-step">
-      <h3 className="rg-heading">The other branch: caught before it goes public</h3>
+      <h3 className="rg-heading">An unhappy reply: the same link, and the owner hears today</h3>
       <p className="rg-sub">
-        Not everyone leaves happy. When the reply isn't positive, the automation
-        does the opposite of asking for a review — it protects your rating.
+        Not everyone leaves happy. An unhappy client still gets the review
+        link, like everyone else. The automation also tells the owner the same
+        day, while there's still time to make it right.
       </p>
 
       <div className="rg-thread">
@@ -39,7 +35,6 @@ const CaughtStep = ({ provider }: { provider: WorkflowProvider }) => {
         <span className="rg-route-arrow">→</span>
         <div className="rg-route-decision">
           <p className="rg-route-dest">
-            <FaLock className="rg-route-lock" />
             {routing.destination}
           </p>
           <p className="rg-route-note">{routing.decision}</p>
@@ -47,9 +42,9 @@ const CaughtStep = ({ provider }: { provider: WorkflowProvider }) => {
       </div>
 
       <div className="rg-catch">
-        <FaShieldAlt className="rg-catch-icon" />
+        <FaPhoneAlt className="rg-catch-icon" />
         <div>
-          <p className="rg-catch-title">Kept off Google — handled privately</p>
+          <p className="rg-catch-title">The owner hears the same day</p>
           <p className="rg-catch-meta">{privateCatch.concern}</p>
           <p className="rg-catch-action">{privateCatch.ownerAction}</p>
         </div>
