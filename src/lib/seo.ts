@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BLOG_AUTHOR_NAME, BLOG_RSS_PATH, BLOG_TITLE, blogPostPath } from "../data/blog";
+import { activeCampaign, campaigns, type Campaign } from "../data/campaign";
 import { servicePath, type Service } from "../data/services";
 import { smallBusiness } from "../data/smallBusiness";
 import {
@@ -37,20 +38,48 @@ export interface PageMeta {
   path: string;
   /** Use `title` as the entire <title>, without the site suffix. */
   absoluteTitle?: boolean;
+  /** The canonical URL when it is another page: a campaign home that "/" also shows. */
+  canonicalPath?: string;
+  /** Keep the page out of search results: the inactive campaign's home. */
+  noindex?: boolean;
 }
+
+export interface HomeRouteSeo {
+  canonical: string;
+  noindex: boolean;
+  inSitemap: boolean;
+}
+
+/**
+ * The search rules of the three home routes. "/" shows the active campaign's
+ * home. That campaign's own route (/small-business or /startups) is the same
+ * page, so it names "/" as its canonical. The other campaign's home stays
+ * live but is noindex while it is inactive. Neither is in the sitemap. Every
+ * other path is an ordinary page. `active` exists so a test can check both.
+ */
+export const homeRouteSeo = (path: string, active: Campaign = activeCampaign): HomeRouteSeo => {
+  const home = Object.values(campaigns).find((c) => c.homePath === path);
+  if (!home) return { canonical: path, noindex: false, inSitemap: true };
+  return home.key === active
+    ? { canonical: "/", noindex: false, inSitemap: false }
+    : { canonical: path, noindex: true, inSitemap: false };
+};
 
 export function pageMetadata({
   title,
   description,
   path,
   absoluteTitle = false,
+  canonicalPath,
+  noindex = false,
 }: PageMeta): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_SHORT_NAME}`;
   const image = { url: ogImagePath(path), width: 1200, height: 630, alt: title };
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: canonicalPath ?? path },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "website",
       locale: "en_US",

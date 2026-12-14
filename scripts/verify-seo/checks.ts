@@ -41,27 +41,44 @@ export function verify({
   const titles = new Map<string, string[]>();
   const descriptions = new Map<string, string[]>();
   const urlOf = (path: string): string => (path === "/" ? siteUrl : `${siteUrl}${path}`);
+  const builtUrls = new Set(pages.map((p) => urlOf(p.path)));
+  /**
+   * A copy: a page that names ANOTHER built page as its canonical (a campaign
+   * home that "/" also shows). It shares that page's title and description on
+   * purpose, and must stay out of the sitemap.
+   */
+  const copies = new Set<string>();
+  /** A noindex page (the inactive campaign's home, a draft post) need not be in the sitemap. */
+  const hidden = new Set<string>();
 
   for (const { path, html } of pages) {
     const root = parse(html);
 
+    const canonical = root.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? "";
+    const isCopy =
+      !(path in canonicalOverrides) && canonical !== urlOf(path) && builtUrls.has(canonical);
+    if (isCopy) copies.add(path);
+    const robots = root.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "";
+    if (/\bnoindex\b/i.test(robots)) hidden.add(path);
+
     const title = root.querySelector("title")?.text.trim() ?? "";
     if (!title) problems.push(`${path}: missing <title>`);
-    else titles.set(title, [...(titles.get(title) ?? []), path]);
+    else if (!isCopy) titles.set(title, [...(titles.get(title) ?? []), path]);
 
     const description =
       root.querySelector('meta[name="description"]')?.getAttribute("content")?.trim() ?? "";
     if (!description) problems.push(`${path}: missing meta description`);
     else {
-      descriptions.set(description, [...(descriptions.get(description) ?? []), path]);
+      if (!isCopy) {
+        descriptions.set(description, [...(descriptions.get(description) ?? []), path]);
+      }
       if (description.length < 70 || description.length > 160) {
         problems.push(`${path}: description is ${description.length} chars, expected 70–160`);
       }
     }
 
-    const canonical = root.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? "";
     if (!canonical) problems.push(`${path}: missing canonical`);
-    else if (canonical !== (canonicalOverrides[path] ?? urlOf(path))) {
+    else if (!isCopy && canonical !== (canonicalOverrides[path] ?? urlOf(path))) {
       problems.push(
         `${path}: canonical is ${canonical}, expected ${canonicalOverrides[path] ?? urlOf(path)}`,
       );
@@ -94,7 +111,14 @@ export function verify({
   const inSitemap = new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   const built = new Set(pages.map((p) => urlOf(p.path)));
   for (const p of pages) {
-    if (!inSitemap.has(urlOf(p.path))) problems.push(`${p.path}: not in sitemap.xml`);
+    const listed = inSitemap.has(urlOf(p.path));
+    if (copies.has(p.path)) {
+      if (listed) {
+        problems.push(`${p.path}: its canonical is another page, but it is listed in sitemap.xml`);
+      }
+    } else if (!listed && !hidden.has(p.path)) {
+      problems.push(`${p.path}: not in sitemap.xml`);
+    }
   }
   for (const url of inSitemap) {
     if (!built.has(url)) problems.push(`sitemap.xml lists ${url}, which was not built`);

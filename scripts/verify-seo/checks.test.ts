@@ -120,4 +120,55 @@ describe("verify", () => {
       expect(verify(input([{ path: "/a", html }]))).toEqual([]);
     }
   });
+
+  describe("secondary pages (the campaign home routes)", () => {
+    const home = { path: "/", html: page("/") };
+
+    it("accepts a copy of a page whose canonical is that page, out of the sitemap", () => {
+      const copy = {
+        path: "/small-business",
+        html: page("/small-business", {
+          title: "<title>Title /</title>",
+          description: page("/").match(/<meta name="description"[^>]*>/)![0],
+          canonical: `<link rel="canonical" href="${SITE}">`,
+        }),
+      };
+      expect(verify(input([home, copy], ["/"]))).toEqual([]);
+    });
+
+    it("accepts a noindex page that is not in the sitemap", () => {
+      const hidden = {
+        path: "/startups",
+        html: page("/startups", {
+          og: `<meta property="og:image" content="${SITE}/og/x.png"><meta name="robots" content="noindex, follow">`,
+        }),
+      };
+      expect(verify(input([home, hidden], ["/"]))).toEqual([]);
+    });
+
+    it("rejects a copy that is listed in the sitemap", () => {
+      const copy = {
+        path: "/small-business",
+        html: page("/small-business", { canonical: `<link rel="canonical" href="${SITE}">` }),
+      };
+      expect(verify(input([home, copy]))).toEqual([
+        "/small-business: its canonical is another page, but it is listed in sitemap.xml",
+      ]);
+    });
+
+    it("rejects a canonical that points at a page the build does not have", () => {
+      const lost = {
+        path: "/a",
+        html: page("/a", { canonical: `<link rel="canonical" href="${SITE}/gone">` }),
+      };
+      expect(verify(input([home, lost]))).toEqual([
+        `/a: canonical is ${SITE}/gone, expected ${SITE}/a`,
+      ]);
+    });
+
+    it("still rejects two indexed pages with one title", () => {
+      const twin = { path: "/a", html: page("/a", { title: "<title>Title /</title>" }) };
+      expect(verify(input([home, twin]))).toEqual(['duplicate title "Title /": /, /a']);
+    });
+  });
 });

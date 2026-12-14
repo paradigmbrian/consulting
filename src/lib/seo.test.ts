@@ -8,6 +8,7 @@ import {
   demoBreadcrumb,
   demoMeta,
   faqJsonLd,
+  homeRouteSeo,
   ogImagePath,
   ogName,
   organizationJsonLd,
@@ -233,5 +234,60 @@ describe("JSON-LD", () => {
 describe("requireService", () => {
   it("throws on a slug the site does not define", () => {
     expect(() => requireService("nope")).toThrow("Unknown service: nope");
+  });
+});
+
+describe("the three home routes", () => {
+  it("while small business is active", () => {
+    expect(homeRouteSeo("/", "smb")).toEqual({ canonical: "/", noindex: false, inSitemap: true });
+    expect(homeRouteSeo("/small-business", "smb")).toEqual({
+      canonical: "/",
+      noindex: false,
+      inSitemap: false,
+    });
+    expect(homeRouteSeo("/startups", "smb")).toEqual({
+      canonical: "/startups",
+      noindex: true,
+      inSitemap: false,
+    });
+  });
+
+  it("while startup is active", () => {
+    expect(homeRouteSeo("/", "startup")).toEqual({ canonical: "/", noindex: false, inSitemap: true });
+    expect(homeRouteSeo("/startups", "startup")).toEqual({
+      canonical: "/",
+      noindex: false,
+      inSitemap: false,
+    });
+    expect(homeRouteSeo("/small-business", "startup")).toEqual({
+      canonical: "/small-business",
+      noindex: true,
+      inSitemap: false,
+    });
+  });
+
+  it("leaves every other page alone", () => {
+    expect(homeRouteSeo("/terms", "smb")).toEqual({
+      canonical: "/terms",
+      noindex: false,
+      inSitemap: true,
+    });
+  });
+
+  it("lets a page name another page as its canonical, and mark itself noindex", () => {
+    const duplicate = pageMetadata({
+      title: "T",
+      description: "D",
+      path: "/small-business",
+      canonicalPath: "/",
+    });
+    expect(duplicate.alternates?.canonical).toBe("/");
+    expect(duplicate.robots).toBeUndefined();
+    // The social card stays the page's own.
+    expect(JSON.stringify(duplicate.openGraph)).toContain("/og/small-business.png");
+
+    const hidden = pageMetadata({ title: "T", description: "D", path: "/startups", noindex: true });
+    expect(hidden.alternates?.canonical).toBe("/startups");
+    expect(hidden.robots).toEqual({ index: false, follow: true });
   });
 });
