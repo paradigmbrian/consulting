@@ -161,6 +161,9 @@ any statistic.
   Plumbing). A message to a customer is one the owner or office approved or set up in
   advance; a reply goes to the office and a person books. The weekly report goes to
   the owner only. `e2e/smb.spec.ts` fails on any other industry's words.
+  The demo shell's chip reads "Example demo" (never "Powered by real AI": the demos are
+  scripted). The welcome demo promises no outage hours or panel clearance, and the
+  weekly report's last step is "Flag it for the owner".
 - **The home hero card shows no big price** (Brian, 14 Dec 2026): its large line is
   `heroCard.headline`; the price is on the button.
 - **The blog list page follows the switch** (Brian, 14 Dec 2026): `/blog` wears the

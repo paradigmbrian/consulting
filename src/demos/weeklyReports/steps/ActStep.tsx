@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FaThumbtack, FaCheckCircle } from "react-icons/fa";
+import { FaFlag, FaCheckCircle } from "react-icons/fa";
 import type { WorkflowProvider } from "../types";
 import { usePrefersReducedMotion } from "../../shared/usePrefersReducedMotion";
 
@@ -30,11 +30,11 @@ const ActStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="wr-step">
-      <h3 className="wr-heading">One tap keeps both items in view</h3>
+      <h3 className="wr-heading">The report flags it for the owner</h3>
       <p className="wr-sub">
-        The owner decides what to do about the unpaid invoices and the missed
-        calls. One tap in the email keeps both at the top of next week's
-        report. Nothing goes to a customer.
+        The report marks the unpaid invoices and the missed calls as the two
+        things to look at. The owner decides what to do about them. Nothing
+        goes to a customer.
       </p>
 
       <div className="wr-act">
@@ -44,8 +44,8 @@ const ActStep = ({ provider }: { provider: WorkflowProvider }) => {
           onClick={fire}
           disabled={fired}
         >
-          <FaThumbtack aria-hidden="true" />
-          {fired ? "Saved" : action.actionLabel}
+          <FaFlag aria-hidden="true" />
+          {fired ? "Flagged" : action.actionLabel}
         </button>
 
         <div className={"wr-act-confirm" + (fired ? " is-shown" : "")}>

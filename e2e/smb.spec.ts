@@ -213,6 +213,29 @@ test.describe("content", () => {
     ]);
   });
 
+  // Brian, 14 Dec 2026: three edits after the re-skins.
+  test("scripted demos say they are examples, not real AI", async ({ page }) => {
+    for (const route of demoRoutes) {
+      await page.goto(route);
+      await expect(page.locator(".demo-ai-chip"), route).toHaveText("Example demo");
+      await expect(page.locator("body"), route).not.toContainText("Powered by real AI");
+    }
+  });
+
+  test("the welcome use case promises no outage hours or panel clearance", async ({ page }) => {
+    await page.goto("/small-business/new-customer-onboarding");
+    const main = page.getByRole("main");
+    await expect(main).toContainText("We'll confirm the timing and prep with you");
+    await expect(main).not.toContainText(/6 to 8 hours|3 feet/);
+  });
+
+  test("the weekly report ends by flagging it for the owner", async ({ page }) => {
+    await page.goto("/small-business/weekly-owner-reports/demo");
+    await expect(page.locator(".flow-node-label").nth(4)).toHaveText("Flag it for the owner");
+    await page.goto("/small-business/weekly-owner-reports");
+    await expect(page.getByRole("main")).not.toContainText(/next week's report|next Monday's report/);
+  });
+
   test("no use-case page or demo still shows another industry", async ({ page }) => {
     for (const route of demoRoutes) {
       for (const path of [route.replace(/\/demo$/, ""), route]) {

@@ -82,8 +82,8 @@ export const digest: Digest = {
     "5 invoices are still unpaid, $2,930 in all. The biggest is the Okafor water heater at $1,650. And 5 of the 7 missed calls came in after 5 PM.",
   recommendedAction: {
     summary:
-      "Keep both on next Monday's report, so you can see if they moved.",
-    actionLabel: "Keep both on next week's report",
+      "Both are flagged for the owner. What to do about them is the owner's call.",
+    actionLabel: "Flag it for the owner",
   },
 };
 
@@ -94,9 +94,9 @@ export const delivery: Delivery = {
 };
 
 export const actionResult: ActionResult = {
-  confirmation: "Done. Both stay at the top of next Monday's report.",
+  confirmation: "Flagged for the owner.",
   detail:
-    "The 5 unpaid invoices and the after-hours calls will show first next week, with what changed. Nothing goes to a customer.",
+    "The 5 unpaid invoices and the after-hours calls are marked in the report. The owner decides what to do. Nothing goes to a customer.",
 };
 
 export const results: ResultsSummary = {

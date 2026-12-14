@@ -643,9 +643,9 @@ export const workflows: Workflow[] = [
           "Same day, same time, every week: Monday morning, Friday afternoon, whatever fits how you work. It shows up whether the week was good or bad.",
       },
       {
-        title: "The two things to look at stay in view",
+        title: "The two things to look at are flagged for you",
         description:
-          "The report names one or two things to look at, such as an invoice that has sat unpaid. One tap keeps them on next week's report. Nothing goes to a customer.",
+          "The report names one or two things to look at, such as an invoice that has sat unpaid. What you do about them is your call. Nothing goes to a customer.",
       },
       {
         title: "You see what it actually did",
@@ -693,8 +693,8 @@ export const workflows: Workflow[] = [
         },
         {
           eyebrow: "The follow-through",
-          title: "The two things to look at stay in view",
-          body: "The report names one or two things to look at, such as an invoice that has sat unpaid. One tap keeps them on next week's report. Nothing goes to a customer.",
+          title: "The two things to look at are flagged for you",
+          body: "The report names one or two things to look at, such as an invoice that has sat unpaid. What you do about them is your call. Nothing goes to a customer.",
           snippet: "act",
         },
       ],

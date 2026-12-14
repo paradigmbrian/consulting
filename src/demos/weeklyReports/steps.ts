@@ -3,7 +3,7 @@ import {
   FaBrain,
   FaPenFancy,
   FaEnvelope,
-  FaThumbtack,
+  FaFlag,
   FaChartLine,
 } from "react-icons/fa";
 import type { DemoStep } from "../shared/types";
@@ -13,6 +13,6 @@ export const steps: DemoStep[] = [
   { id: "analyze", label: "Read the week", Icon: FaBrain, isAi: true },
   { id: "write", label: "Write the report", Icon: FaPenFancy, isAi: true },
   { id: "deliver", label: "Email the owner", Icon: FaEnvelope },
-  { id: "act", label: "Keep it in view", Icon: FaThumbtack },
+  { id: "act", label: "Flag it for the owner", Icon: FaFlag },
   { id: "results", label: "After twelve Mondays", Icon: FaChartLine },
 ];

@@ -66,15 +66,13 @@ const Welcome = () => (
         <li className="nco-expect-item">
           <FaCheck className="nco-expect-icon" aria-hidden="true" />
           <span>
-            Power to the house will be off for about 6 to 8 hours that day.
-            Please plan ahead for anything that needs power.
+            We&apos;ll confirm the timing and prep with you.
           </span>
         </li>
         <li className="nco-expect-item">
           <FaCheck className="nco-expect-icon" aria-hidden="true" />
           <span>
-            Please keep about 3 feet clear in front of the panel. Reply with
-            your gate code and tell us about any pets.
+            Reply with your gate code and tell us about any pets.
           </span>
         </li>
       </ul>
@@ -108,9 +106,9 @@ const Packet = () => (
     </div>
     <div className="nco-packet-item">
       <div className="nco-packet-main">
-        <span className="nco-packet-label">Power shutoff notice</span>
+        <span className="nco-packet-label">Power shutoff and prep</span>
         <span className="nco-packet-detail">
-          Power off for about 6 to 8 hours. Dana confirms she has read it.
+          We&apos;ll confirm the timing and prep with you.
         </span>
       </div>
       <span className="nco-pill nco-pill-requested">
@@ -119,9 +117,9 @@ const Packet = () => (
     </div>
     <div className="nco-packet-item">
       <div className="nco-packet-main">
-        <span className="nco-packet-label">Panel access, pets, gate code</span>
+        <span className="nco-packet-label">Pets and gate code</span>
         <span className="nco-packet-detail">
-          3 feet clear at the garage panel, any pets at home, and the gate code for Marco
+          Any pets at home, and the gate code for Marco
         </span>
       </div>
       <span className="nco-pill nco-pill-requested">

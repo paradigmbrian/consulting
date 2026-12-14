@@ -38,8 +38,8 @@ export const welcome: Welcome = {
   ],
   whatToExpect: [
     "We file the city permit. It covers the panel replacement and the city inspection after the work.",
-    "Power to the house will be off for about 6 to 8 hours that day. Please plan ahead for anything that needs power.",
-    "Please keep about 3 feet clear in front of the panel. Reply with your gate code and tell us about any pets.",
+    "We'll confirm the timing and prep with you.",
+    "Reply with your gate code and tell us about any pets.",
   ],
 };
 
@@ -55,13 +55,13 @@ export const packet: PacketItem[] = [
     status: "ready",
   },
   {
-    label: "Power shutoff notice",
-    detail: "Power off for about 6 to 8 hours. Dana confirms she has read it.",
+    label: "Power shutoff and prep",
+    detail: "We'll confirm the timing and prep with you.",
     status: "requested",
   },
   {
-    label: "Panel access, pets, gate code",
-    detail: "3 feet clear at the garage panel, any pets at home, and the gate code for Marco",
+    label: "Pets and gate code",
+    detail: "Any pets at home, and the gate code for Marco",
     status: "requested",
   },
   {

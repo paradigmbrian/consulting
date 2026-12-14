@@ -1,4 +1,4 @@
-import { FaCheck, FaExclamationTriangle, FaThumbtack, FaCheckCircle } from "react-icons/fa";
+import { FaCheck, FaExclamationTriangle, FaFlag, FaCheckCircle } from "react-icons/fa";
 import "../demos/weeklyReports/reports.css";
 
 import type { JSX } from "react";
@@ -66,11 +66,12 @@ const Report = () => (
     </div>
 
     <div className="wr-action-row">
-      <FaThumbtack className="wr-action-icon" aria-hidden="true" />
+      <FaFlag className="wr-action-icon" aria-hidden="true" />
       <div>
         <p className="wr-action-label">Next step</p>
         <p className="wr-action-text">
-          Keep both on next Monday's report, so you can see if they moved.
+          Both are flagged for the owner. What to do about them is the
+          owner's call.
         </p>
       </div>
     </div>
@@ -114,17 +115,17 @@ const Deliver = () => (
 const Act = () => (
   <div className="wr-act">
     <button type="button" className="wr-act-btn is-fired" disabled>
-      <FaThumbtack aria-hidden="true" />
-      Saved
+      <FaFlag aria-hidden="true" />
+      Flagged
     </button>
 
     <div className="wr-act-confirm is-shown">
       <FaCheckCircle className="wr-act-confirm-icon" aria-hidden="true" />
       <div>
-        <p className="wr-act-confirm-title">Done. Both stay at the top of next Monday's report.</p>
+        <p className="wr-act-confirm-title">Flagged for the owner.</p>
         <p className="wr-act-confirm-detail">
-          The 5 unpaid invoices and the after-hours calls will show first next
-          week, with what changed. Nothing goes to a customer.
+          The 5 unpaid invoices and the after-hours calls are marked in the
+          report. The owner decides what to do. Nothing goes to a customer.
         </p>
       </div>
     </div>
