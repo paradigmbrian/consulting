@@ -41,16 +41,16 @@ test.describe("content", () => {
 
       const cards = main.locator(".smb-offer");
       await expect(cards).toHaveCount(3);
-      await expect(cards.nth(0)).toContainText("$495");
+      await expect(cards.nth(0)).toContainText("$500");
       await expect(cards.nth(1)).toContainText("$1,500");
-      await expect(cards.nth(2)).toContainText("$297");
+      await expect(cards.nth(2)).toContainText("$300");
 
       // Buy buttons: only the Check sells online while the two flags are off.
       const stripe = await main
         .locator("a[href^='https://buy.stripe.com/']")
         .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
       expect(stripe).toEqual([CHECK_PAY, CHECK_PAY]);
-      await expect(main.getByRole("link", { name: "Start the Check ($495)" })).toHaveCount(2);
+      await expect(main.getByRole("link", { name: "Start the Check ($500)" })).toHaveCount(2);
       await expect(main.getByRole("link", { name: "Book a call to start" })).toHaveAttribute("href", LEAD_CALL);
       await expect(main.getByRole("link", { name: "Ask about the Watch Plan" })).toHaveAttribute(
         "href",
@@ -131,7 +131,7 @@ test.describe("content", () => {
   test("the Lead Leak Check page sells online", async ({ page }) => {
     await page.goto("/lead-leak-check");
     await expect(page.locator("h1")).toContainText("Lead Leak Check");
-    const pay = page.getByRole("main").getByRole("link", { name: "Start the Check ($495)" });
+    const pay = page.getByRole("main").getByRole("link", { name: "Start the Check ($500)" });
     expect(await pay.count()).toBeGreaterThan(0);
     for (const link of await pay.all()) await expect(link).toHaveAttribute("href", CHECK_PAY);
     await expectStart(page, "What happens after you pay");

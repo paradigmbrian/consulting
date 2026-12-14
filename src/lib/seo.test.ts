@@ -300,7 +300,7 @@ describe("small business offer JSON-LD", () => {
       "@type": "Service",
       name: "Lead Leak Check",
       url: "https://paradigmshiftdev.io/lead-leak-check",
-      offers: { "@type": "Offer", price: 495, priceCurrency: "USD" },
+      offers: { "@type": "Offer", price: 500, priceCurrency: "USD" },
     });
     expect(
       (smbOfferJsonLd(leakCheck).offers as Record<string, unknown>).priceSpecification,
@@ -309,7 +309,7 @@ describe("small business offer JSON-LD", () => {
 
   it("prices the Watch Plan by the month", () => {
     expect(smbOfferJsonLd(watchPlan)).toMatchObject({
-      offers: { price: 297, priceSpecification: { unitCode: "MON", price: 297 } },
+      offers: { price: 300, priceSpecification: { unitCode: "MON", price: 300 } },
     });
   });
 });

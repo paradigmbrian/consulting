@@ -16,9 +16,9 @@ import { FORBIDDEN_IN_SMB_COPY as FORBIDDEN } from "./voiceRules";
 describe("small business offers", () => {
   it("has the three offers in order, at the handoff's prices", () => {
     expect(smbOffers.map((o) => [o.name, o.price, o.path])).toEqual([
-      ["Lead Leak Check", 495, "/lead-leak-check"],
+      ["Lead Leak Check", 500, "/lead-leak-check"],
       ["Lead Catch Setup", 1500, "/lead-catch-setup"],
-      ["Watch Plan", 297, "/watch-plan"],
+      ["Watch Plan", 300, "/watch-plan"],
     ]);
   });
 
@@ -59,7 +59,7 @@ describe("the buy flags", () => {
   it("always sells the Lead Leak Check through Stripe", () => {
     expect(smbCta(leakCheck)).toEqual({
       kind: "pay",
-      label: "Start the Check ($495)",
+      label: "Start the Check ($500)",
       href: leakCheck.checkoutUrl,
     });
   });
@@ -93,7 +93,7 @@ describe("the buy flags", () => {
   it("sells the Watch Plan through Stripe when its flag is on", () => {
     expect(smbCta(watchPlan, true)).toEqual({
       kind: "pay",
-      label: "Start the Watch Plan ($297/mo)",
+      label: "Start the Watch Plan ($300/mo)",
       href: watchPlan.checkoutUrl,
     });
   });

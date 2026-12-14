@@ -58,7 +58,8 @@ for (const path of ALL) {
     // The Lead Catch Setup costs $1,500 (14 Dec 2026), and the terms say so.
     if (path !== "/terms") await expect(body).not.toContainText("$1,500");
     await expect(body).not.toContainText("$8,000");
-    await expect(body).not.toContainText("$500");
+    // The Lead Leak Check costs $500 (14 Dec 2026), and the terms say so.
+    if (path !== "/terms") await expect(body).not.toContainText("$500");
     await expect(body).not.toContainText(/normally/i);
   });
 }

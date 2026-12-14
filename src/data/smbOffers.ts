@@ -23,7 +23,7 @@ export const setupBuyEnabled: boolean = false;
 /**
  * THE WATCH PLAN BUY SWITCH. While `false`, the Watch Plan's button is
  * "Ask about the Watch Plan" (the free call). Set it to `true` to sell it
- * straight through its Stripe link: "Start the Watch Plan ($297/mo)".
+ * straight through its Stripe link: "Start the Watch Plan ($300/mo)".
  */
 export const watchPlanBuyEnabled: boolean = false;
 
@@ -68,7 +68,7 @@ export const leakCheck: SmbOffer = {
   path: LEAD_LEAK_CHECK_PATH,
   name: "Lead Leak Check",
   navLabel: "Lead Leak Check",
-  price: 495,
+  price: 500,
   priceUnit: "",
   step: "Count it",
   line: "Two weeks. Your own call and lead data, counted.",
@@ -81,18 +81,18 @@ export const leakCheck: SmbOffer = {
   ],
   note: "Credited in full if you start a Setup within 60 days. 30-day money-back.",
   checkoutUrl: "https://buy.stripe.com/28EcN46bRb0615365zbsc09",
-  payLabel: "Start the Check ($495)",
+  payLabel: "Start the Check ($500)",
   callLabel: null,
   buyEnabled: true,
   metaDescription:
-    "A two-week count of your own missed calls, slow replies and unanswered web leads, with a one-page report of your top 3 fixes. $495, credited toward a Setup.",
+    "A two-week count of your own missed calls, slow replies and unanswered web leads, with a one-page report of your top 3 fixes. $500, credited toward a Setup.",
   afterPayFirst: "After you pay, you'll pick a time for a 30-minute kickoff.",
   callFirst: "After you pay, you'll pick a time for a 30-minute kickoff.",
   nextSteps: [
     "On the kickoff we go through where your calls and leads come in, which tools you use, and what data you can share.",
     "We count two weeks of your own records. That needs one of three things: call history from your phone carrier or phone system, read-only access or an export from your job software, or a temporary tracking number set up in your own account.",
     "You get a one-page report with your numbers and your top 3 fixes, and a recorded video walkthrough. Both are yours to keep.",
-    "If you sign a Lead Catch Setup within 60 days, the full $495 comes off the Setup fee. If you ask in writing within 30 days of paying, you get a full refund.",
+    "If you sign a Lead Catch Setup within 60 days, the full $500 comes off the Setup fee. If you ask in writing within 30 days of paying, you get a full refund.",
   ],
   faqQuestions: [
     "What if it gets something wrong?",
@@ -129,7 +129,7 @@ export const catchSetup: SmbOffer = {
   callFirst:
     "Book a free 20-minute call. If the Setup fits your business, we send you a short agreement and the fixed price.",
   nextSteps: [
-    "You sign the agreement and pay the fee before kickoff. If you paid for a Lead Leak Check in the last 60 days, its $495 comes off the fee.",
+    "You sign the agreement and pay the fee before kickoff. If you paid for a Lead Leak Check in the last 60 days, its $500 comes off the fee.",
     "We set everything up in accounts in your name. You pay the software directly, and you can remove our access at any time.",
     "Before launch we run a written test script against your real services and price list, and show you the results.",
     "It goes live within 30 days of kickoff. If it isn't live by then for reasons on our side, we keep working at no extra charge until it is.",
@@ -148,7 +148,7 @@ export const watchPlan: SmbOffer = {
   path: WATCH_PLAN_PATH,
   name: "Watch Plan",
   navLabel: "Watch Plan",
-  price: 297,
+  price: 300,
   priceUnit: "/month",
   step: "Watch it",
   line: "You'll know the same day if it stops working.",
@@ -162,11 +162,11 @@ export const watchPlan: SmbOffer = {
   ],
   note: "Month-to-month. Fixes within 1 business day; if anything breaks, calls fall back to your voicemail or phone.",
   checkoutUrl: "https://buy.stripe.com/8x26oG7fV3xE7tr65zbsc0b",
-  payLabel: "Start the Watch Plan ($297/mo)",
+  payLabel: "Start the Watch Plan ($300/mo)",
   callLabel: "Ask about the Watch Plan",
   buyEnabled: watchPlanBuyEnabled,
   metaDescription:
-    "A weekly test call and test lead on your lead system, spend alerts against your cap and a one-page monthly report. $297 a month, month-to-month.",
+    "A weekly test call and test lead on your lead system, spend alerts against your cap and a one-page monthly report. $300 a month, month-to-month.",
   afterPayFirst: "After you pay, you'll book a 20-minute call to get the plan started.",
   callFirst:
     "Ask about the Watch Plan on a free 20-minute call. It starts once your Setup is accepted.",
@@ -187,7 +187,7 @@ export const watchPlan: SmbOffer = {
 /** In the order of the path: count it, catch it, watch it. */
 export const smbOffers: SmbOffer[] = [leakCheck, catchSetup, watchPlan];
 
-/** "$495", "$1,500 fixed", "$297/month". */
+/** "$500", "$1,500 fixed", "$300/month". */
 export const smbPrice = (offer: SmbOffer): string =>
   offer.priceUnit === "/month"
     ? `${usd(offer.price)}/month`

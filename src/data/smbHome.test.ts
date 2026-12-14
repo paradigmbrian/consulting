@@ -12,7 +12,7 @@ describe("small business home copy", () => {
   it("has the handoff's hero", () => {
     expect(hero.eyebrow).toBe("For Texas HVAC, plumbing and electrical contractors");
     expect(hero.title).toBe("Catch the calls and leads you miss while you're on a job");
-    expect(hero.secondaryLabel).toBe("See the $495 Lead Leak Check");
+    expect(hero.secondaryLabel).toBe("See the $500 Lead Leak Check");
     expect(heroCard.body).toContain("Your own numbers in two weeks");
   });
 

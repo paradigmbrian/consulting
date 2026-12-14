@@ -10,7 +10,7 @@ export const hero = {
   highlight: "calls and leads",
   subtitle:
     "We count what's slipping through the cracks, set up a fix on the tools you already use, and watch it so it doesn't quietly break. Everything stays in your accounts.",
-  secondaryLabel: "See the $495 Lead Leak Check",
+  secondaryLabel: "See the $500 Lead Leak Check",
 };
 
 /** The card beside the hero text. Its name, price and button come from smbOffers.ts. */
@@ -64,7 +64,7 @@ export const smbFaq: { q: string; a: string }[] = [
   },
   {
     q: "What does it cost each month?",
-    a: "You pay the software directly, usually $29 to $300 a month, with a written cap. The Watch Plan is $297 a month if you want us watching it.",
+    a: "You pay the software directly, usually $29 to $300 a month, with a written cap. The Watch Plan is $300 a month if you want us watching it.",
   },
   {
     q: "You're not local. How does this work?",

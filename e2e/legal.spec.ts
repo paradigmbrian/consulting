@@ -35,9 +35,9 @@ test("the terms carry the small business services (14 Dec 2026)", async ({ page 
   );
   const section = page.locator("#small-business");
   await expect(section.locator("h3")).toHaveText([
-    "Lead Leak Check: $495",
+    "Lead Leak Check: $500",
     "Lead Catch Setup: $1,500 fixed",
-    "Watch Plan: $297 a month",
+    "Watch Plan: $300 a month",
     "Team AI Session: $1,200",
   ]);
   await expect(section).toContainText("credited in full toward a Lead Catch Setup signed within 60 days");

@@ -44,9 +44,9 @@ describe("buildLlmsTxt", () => {
   });
 
   it("states the small business prices and terms", () => {
-    expect(text).toContain("- Lead Leak Check: $495. Credited in full if you start a Setup within 60 days. 30-day money-back.");
+    expect(text).toContain("- Lead Leak Check: $500. Credited in full if you start a Setup within 60 days. 30-day money-back.");
     expect(text).toContain("- Lead Catch Setup: $1,500 fixed.");
-    expect(text).toContain("- Watch Plan: $297 per month.");
+    expect(text).toContain("- Watch Plan: $300 per month.");
     expect(text).toContain("- Team AI Session: $1,200");
     expect(text).toContain("- [Book a free 20-minute call](https://calendly.com/brian-paradigmshiftdev/free-20-minute-lead-call)");
     const smbPart = text.slice(text.indexOf("## Small business services"), text.indexOf("## Interactive demos"));
