@@ -27,9 +27,10 @@ describe("the missed-call demo only captures the lead", () => {
     expect(last?.body).toMatch(/can't quote a price or set a time by text/);
   });
 
-  it("keeps the first text informational", () => {
+  // The home FAQ promises that every contact says it is automatic (Brian, 14 Dec 2026).
+  it("says in the first text that the line is automatic", () => {
     expect(script.autoText.body).toBe(
-      "Hi, this is Summit Air & Plumbing. Sorry we missed your call. Text us what you need and a person will call you back.",
+      "Hi, this is Summit Air & Plumbing's automatic text line. Sorry we missed your call. Text us what you need and a person will call you back.",
     );
   });
 

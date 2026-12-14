@@ -72,7 +72,7 @@ export interface WorkflowProvider {
   getReply(kind: ReplyKind): ClientReply;
   getRouting(kind: ReplyKind): Routing;
   getGoogleReview(): GoogleReview;
-  getReviewLinkText(): string;
+  getThanksText(): string;
   getPrivateCatch(): PrivateCatch;
   getResults(): ResultsSummary;
   getAiReasoning(step: AiStep): AiReasoning;

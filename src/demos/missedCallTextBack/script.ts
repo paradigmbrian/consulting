@@ -29,7 +29,7 @@ export const missedCall: MissedCall = {
 // and hands them to a person. It never quotes a price or sets a time, and the
 // results claim no revenue. script.test.ts pins this.
 export const autoText: AutoText = {
-  body: "Hi, this is Summit Air & Plumbing. Sorry we missed your call. Text us what you need and a person will call you back.",
+  body: "Hi, this is Summit Air & Plumbing's automatic text line. Sorry we missed your call. Text us what you need and a person will call you back.",
   responseSeconds: 14,
 };
 

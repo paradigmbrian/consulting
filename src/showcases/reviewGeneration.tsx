@@ -51,8 +51,9 @@ const Thread = () => (
     <div className="rg-turn" style={{ alignItems: "flex-start" }}>
       <div className="rg-bubble rg-bubble-business">
         <p className="rg-bubble-body">
-          Hi Jenna, how did the AC repair with Luis go today? Mind sharing a quick
-          word?
+          Hi Jenna, this is Summit Air &amp; Plumbing. Luis finished your AC
+          repair today. How did it go? If you have a minute, a Google review
+          helps a small shop a lot: g.page/r/summit-air
         </p>
       </div>
       <span className="rg-turn-time">You · just now</span>
@@ -72,13 +73,14 @@ const Route = () => (
   <div className="rg-route rg-route-positive">
     <span className="rg-route-sentiment">
       <FaThumbsUp className="rg-route-sentiment-icon" />
-      Positive
+      Any reply
     </span>
     <span className="rg-route-arrow">→</span>
     <div className="rg-route-decision">
-      <p className="rg-route-dest">Send a one-tap Google review link</p>
+      <p className="rg-route-dest">Thank you</p>
       <p className="rg-route-note">
-        Every customer gets the link. An unhappy reply also alerts you.
+        Unhappy reply → owner alert today. Everyone got the link in the first
+        text.
       </p>
     </div>
   </div>

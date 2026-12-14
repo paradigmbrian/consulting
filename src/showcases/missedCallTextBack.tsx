@@ -42,8 +42,9 @@ const TextBack = () => (
     <div className="mc-outbox">
       <div className="mc-bubble mc-bubble-business">
         <p className="mc-bubble-body">
-          Hi, this is Summit Air &amp; Plumbing. Sorry we missed your call.
-          Text us what you need and a person will call you back.
+          Hi, this is Summit Air &amp; Plumbing&apos;s automatic text line.
+          Sorry we missed your call. Text us what you need and a person will
+          call you back.
         </p>
       </div>
       <ol className="mc-stages">

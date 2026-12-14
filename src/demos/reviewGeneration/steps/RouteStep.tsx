@@ -13,11 +13,10 @@ const RouteStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="rg-step">
-      <h3 className="rg-heading">It reads the reply, then sends the link</h3>
+      <h3 className="rg-heading">It reads the reply, to see if you should hear today</h3>
       <p className="rg-sub">
-        Every customer who replies gets the Google review link. The AI reads
-        what the customer actually said, to see if the owner should hear about
-        it today.
+        Everyone already has the link. The AI reads replies only to spot an
+        unhappy customer so the owner hears the same day.
       </p>
 
       <div className="rg-thread">
@@ -50,8 +49,8 @@ const RouteStep = ({ provider }: { provider: WorkflowProvider }) => {
           </div>
         </div>
         <p className="rg-note">
-          A lukewarm or negative reply gets the same link, plus an alert to
-          the owner. You'll see that in a couple of steps.
+          A lukewarm or negative reply alerts the owner the same day. You'll
+          see that in a couple of steps.
         </p>
       </div>
     </div>

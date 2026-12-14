@@ -26,7 +26,8 @@ export const appointment: Appointment = {
 };
 
 export const request: ReviewRequest = {
-  body: "Hi Jenna, this is Summit Air & Plumbing. Luis finished your AC repair today. How did it go?",
+  body:
+    "Hi Jenna, this is Summit Air & Plumbing. Luis finished your AC repair today. How did it go? If you have a minute, a Google review helps a small shop a lot: g.page/r/summit-air",
   delayLabel: "~2 hours later",
 };
 
@@ -53,14 +54,14 @@ export const routing: Record<ReplyKind, Routing> = {
   happy: {
     kind: "happy",
     sentiment: "positive",
-    decision: "Reply received. Send her the Google review link.",
-    destination: "Google review link (one tap)",
+    decision: "Nothing to fix. Thank her. She already has the link.",
+    destination: "Thank-you text",
   },
   unhappy: {
     kind: "unhappy",
     sentiment: "negative",
-    decision: "Reply received. Send her the same Google review link, and alert the owner today.",
-    destination: "Google review link + owner alert",
+    decision: "She already has the same review link as everyone. The owner hears today.",
+    destination: "Owner alert today",
   },
 };
 
@@ -71,9 +72,8 @@ export const googleReview: GoogleReview = {
     "Summit fixed our AC the same day. Luis was on time, found the bad part fast and the house was cool again in an hour. Clear about the work and tidy. Would call them again.",
 };
 
-/** The same text goes to every customer who replies, whatever they said. */
-export const reviewLinkText =
-  "Thanks for telling us. If you have a minute, a Google review helps a small shop a lot: g.page/r/summit-air";
+/** A reply gets a short thank-you. No second link: the first text carried it. */
+export const thanksText = "Thanks for telling us, Jenna. We'll pass it on to Luis.";
 
 export const privateCatch: PrivateCatch = {
   clientName: "Rachel K.",
@@ -82,7 +82,7 @@ export const privateCatch: PrivateCatch = {
   alertLines: [
     "Rachel K. wasn't fully happy today",
     "Issue: tech arrived almost 2 hours late",
-    "She got the same review link as everyone",
+    "She already has the same review link as everyone",
     "Suggested: a personal call today",
   ],
 };
@@ -104,9 +104,9 @@ export const aiReasoning: Record<AiStep, AiReasoning> = {
     lines: [
       "Reading Jenna's reply for tone and specifics.",
       "Sentiment: clearly positive. 'Great', 'on time', names her tech.",
-      "Rule: every customer who replies gets the Google review link.",
-      "Sending Jenna the one-tap link. She writes her own words, or nothing.",
-      "(A lukewarm or negative reply gets the same link, and also alerts the owner.)",
+      "Jenna already has the review link. It was in the first text.",
+      "Nothing here for the owner to fix. Sending a short thank-you.",
+      "(A lukewarm or negative reply alerts the owner the same day.)",
     ],
   },
 };

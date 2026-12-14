@@ -37,8 +37,9 @@ const RequestStep = ({ provider }: { provider: WorkflowProvider }) => {
     <div className="rg-step">
       <h3 className="rg-heading">A warm, well-timed ask, sent automatically</h3>
       <p className="rg-sub">
-        {request.delayLabel}, {appt.client} gets a friendly text. No pushy
-        "leave us 5 stars", just a real question.
+        {request.delayLabel}, {appt.client} gets one friendly text: a real
+        question, with the Google review link in it. Every customer gets the
+        same text.
       </p>
 
       <div className="rg-outbox">
@@ -64,8 +65,8 @@ const RequestStep = ({ provider }: { provider: WorkflowProvider }) => {
 
         {status === "opened" && (
           <p className="rg-done-note">
-            Read. Whatever she says next, she gets the review link. Her reply
-            decides if the owner hears about it today.
+            Read. She has the review link now, whatever she says next. A reply
+            decides only if the owner hears about it today.
           </p>
         )}
       </div>

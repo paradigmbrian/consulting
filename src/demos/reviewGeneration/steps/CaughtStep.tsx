@@ -9,11 +9,12 @@ const CaughtStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="rg-step">
-      <h3 className="rg-heading">An unhappy reply: the same link, and the owner hears today</h3>
+      <h3 className="rg-heading">An unhappy reply: the owner hears today</h3>
       <p className="rg-sub">
-        Not everyone leaves happy. An unhappy customer still gets the review
-        link, like everyone else. The automation also tells the owner the same
-        day, while there's still time to make it right.
+        Not everyone leaves happy. An unhappy customer already has the same
+        review link as everyone else, from the first text. The automation
+        tells the owner the same day, while there's still time to make it
+        right.
       </p>
 
       <div className="rg-thread">
