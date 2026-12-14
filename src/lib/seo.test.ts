@@ -98,15 +98,27 @@ describe("workflow and demo meta", () => {
     }
   });
 
-  it("keeps every title, with the site suffix, within 60 characters", () => {
+  it("keeps every title, as the browser shows it, within 60 characters", () => {
     for (const m of all) {
-      expect(`${m.title} | ${SITE_SHORT_NAME}`.length, m.title).toBeLessThanOrEqual(60);
+      const shown = m.absoluteTitle ? m.title : `${m.title} | ${SITE_SHORT_NAME}`;
+      expect(shown.length, m.title).toBeLessThanOrEqual(60);
     }
   });
 
-  it("titles a workflow by its label and a demo by label + Demo", () => {
-    expect(workflowMeta(missedCall).title).toBe(missedCall.label);
-    expect(demoMeta(missedCall).title).toBe(`${missedCall.label} Demo`);
+  it("drops the site suffix only from a search title that would pass 60 with it", () => {
+    const sync = publishedWorkflows().find((w) => w.slug === "tool-sync")!;
+    const quoting = publishedWorkflows().find((w) => w.slug === "automated-quoting")!;
+    expect(workflowMeta(missedCall).absoluteTitle).toBe(true);
+    expect(workflowMeta(sync).absoluteTitle).toBe(true);
+    expect(workflowMeta(quoting).absoluteTitle).toBe(false);
+    expect(demoMeta(missedCall).absoluteTitle).toBe(false);
+  });
+
+  it("titles a workflow by its search title and a demo by Demo: + its plain name", () => {
+    expect(workflowMeta(missedCall).title).toBe(
+      "Missed Call Text Back for HVAC, Plumbing and Electrical",
+    );
+    expect(demoMeta(missedCall).title).toBe("Demo: Text back the calls you miss");
   });
 
   it("uses the hand-written descriptions, not the hero copy", () => {
@@ -184,7 +196,7 @@ describe("JSON-LD", () => {
     const data = workflowJsonLd(missedCall);
     expect(data).toMatchObject({
       "@type": "Service",
-      name: missedCall.label,
+      name: missedCall.seoTitle,
       url: "https://paradigmshiftdev.io/small-business/missed-call-text-back",
     });
     expect(JSON.stringify(data)).not.toContain("sourceUrl");

@@ -62,7 +62,6 @@ const WorkflowPage = ({ workflow }: WorkflowPageProps) => {
       {workflow.hasDemo && (
         <WorkflowDemoCta
           slug={workflow.slug}
-          label={workflow.label}
           preview={shot(workflow.showcase.heroSnippet, true)}
         />
       )}

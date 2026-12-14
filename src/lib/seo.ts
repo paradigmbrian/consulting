@@ -128,18 +128,30 @@ export function pageMetadata({
   };
 }
 
-export const workflowMeta = (
-  w: PublishedWorkflow,
-): { title: string; description: string } => ({
-  title: w.label,
+interface UseCaseMeta {
+  title: string;
+  description: string;
+  absoluteTitle: boolean;
+}
+
+/** The longest <title> we ship. A search result cuts a longer one. */
+const TITLE_MAX = 60;
+
+/**
+ * The search title is Brian's wording, so it is never shortened. When it
+ * would pass TITLE_MAX with " | Paradigm Shift" after it, the suffix goes.
+ */
+export const workflowMeta = (w: PublishedWorkflow): UseCaseMeta => ({
+  title: w.seoTitle,
   description: w.metaDescription,
+  absoluteTitle: `${w.seoTitle} | ${SITE_SHORT_NAME}`.length > TITLE_MAX,
 });
 
-export const demoMeta = (
-  w: PublishedWorkflow,
-): { title: string; description: string } => ({
-  title: `${w.label} Demo`,
+/** A demo is titled by the plain name: the use-case page owns the search title. */
+export const demoMeta = (w: PublishedWorkflow): UseCaseMeta => ({
+  title: `Demo: ${w.label}`,
   description: w.demoDescription,
+  absoluteTitle: false,
 });
 
 export const organizationJsonLd = (): JsonLd => ({
@@ -247,7 +259,7 @@ export const smbOfferJsonLd = (offer: SmbOffer): JsonLd => ({
 export const workflowJsonLd = (w: PublishedWorkflow): JsonLd => ({
   "@context": CONTEXT,
   "@type": "Service",
-  name: w.label,
+  name: w.seoTitle,
   description: w.metaDescription,
   url: absoluteUrl(workflowPath(w.slug)),
   provider: { "@id": ORGANIZATION_ID },

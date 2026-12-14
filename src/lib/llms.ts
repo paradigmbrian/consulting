@@ -41,7 +41,7 @@ const smbSections = (): string[] => [
     "Interactive demos",
     featuredWorkflows().map((w) =>
       link(
-        `${w.label} demo`,
+        `Demo: ${w.label}`,
         workflowDemoPath(w.slug),
         "A working click-through on a made-up business.",
       ),

@@ -20,7 +20,10 @@ export interface Stat {
 
 export interface WorkflowCard {
   slug: string;
+  /** The plain name, in the owner's words: lists, the page eyebrow, breadcrumbs, social cards. */
   label: string;
+  /** The search title: the <title> and the JSON-LD name. Never shown in a list. */
+  seoTitle: string;
   icon: IconType;
   cardSummary: string;
   hasDemo: boolean;
@@ -63,7 +66,8 @@ export type Workflow = (WorkflowCard & { published: false }) | PublishedWorkflow
 export const workflows: Workflow[] = [
   {
     slug: "missed-call-text-back",
-    label: "Missed-Call Text-Back",
+    label: "Text back the calls you miss",
+    seoTitle: "Missed Call Text Back for HVAC, Plumbing and Electrical",
     icon: FaCommentDots,
     cardSummary: "Texts the caller back in seconds, then tells you who to call",
     hasDemo: true,
@@ -165,7 +169,8 @@ export const workflows: Workflow[] = [
   },
   {
     slug: "review-generation",
-    label: "Review Generation",
+    label: "Ask every customer for a review",
+    seoTitle: "Google Review Requests for HVAC, Plumbing and Electrical",
     icon: FaStar,
     cardSummary: "Asks every customer how the job went",
     hasDemo: true,
@@ -269,8 +274,9 @@ export const workflows: Workflow[] = [
   {
     slug: "win-back-campaigns",
     label: "Bring back past customers",
+    seoTitle: "Customer Win-Back Texts for Contractors",
     icon: FaUndo,
-    cardSummary: "Re-engage past customers automatically",
+    cardSummary: "A text to customers you have not seen in a year",
     hasDemo: true,
     published: true,
     hero: {
@@ -370,9 +376,10 @@ export const workflows: Workflow[] = [
   },
   {
     slug: "invoice-reminders",
-    label: "Invoice & Payment Reminders",
+    label: "Get paid without chasing",
+    seoTitle: "Invoice and Payment Reminders for Contractors",
     icon: FaMoneyBillWave,
-    cardSummary: "Get paid without chasing",
+    cardSummary: "Polite reminders until the invoice is paid",
     hasDemo: true,
     published: true,
     hero: {
@@ -489,7 +496,8 @@ export const workflows: Workflow[] = [
   },
   {
     slug: "new-customer-onboarding",
-    label: "New customer welcome",
+    label: "Welcome new customers",
+    seoTitle: "New Customer Onboarding for Contractors",
     icon: FaUserPlus,
     cardSummary: "Welcome, paperwork, and scheduling handled",
     hasDemo: true,
@@ -591,7 +599,8 @@ export const workflows: Workflow[] = [
   },
   {
     slug: "weekly-owner-reports",
-    label: "Weekly Owner Reports",
+    label: "Your numbers, every week",
+    seoTitle: "Weekly Owner Reports for Contractors",
     icon: FaChartLine,
     cardSummary: "The numbers that matter, in your inbox",
     hasDemo: true,
@@ -694,6 +703,7 @@ export const workflows: Workflow[] = [
   {
     slug: "tool-sync",
     label: "Stop typing jobs in twice",
+    seoTitle: "Job Software and Accounting Sync for Contractors",
     icon: FaSyncAlt,
     cardSummary: "Your job software and your books stay in step",
     hasDemo: true,
@@ -790,7 +800,8 @@ export const workflows: Workflow[] = [
   },
   {
     slug: "automated-quoting",
-    label: "Automated Quoting",
+    label: "Quotes drafted for you to approve",
+    seoTitle: "Quote Drafting for Contractors",
     icon: FaFileInvoiceDollar,
     cardSummary: "Drafts the quote, you approve it",
     hasDemo: true,
@@ -892,7 +903,8 @@ export const workflows: Workflow[] = [
   },
   {
     slug: "job-dispatch",
-    label: "Job Scheduling & Dispatch",
+    label: "Help your office plan the day",
+    seoTitle: "Job Scheduling and Dispatch for Contractors",
     icon: FaTruck,
     cardSummary: "Right job, right person, customer notified",
     hasDemo: true,

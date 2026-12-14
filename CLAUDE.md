@@ -137,8 +137,10 @@ any statistic.
   home page links two use cases in `smb/DemoList.tsx` (rows, not cards):
   `FEATURED_SLUGS` in `data/workflows.ts`. The other seven are add-ons: a plain text list
   under "Later, once the basics work" (`laterWorkflows()`), never cards and never part of
-  the Setup; `llms.txt` omits them. Three have owner-word names: "Bring back past
-  customers", "New customer welcome", "Stop typing jobs in twice". The missed-call demo
+  the Setup; `llms.txt` omits them. All nine use cases carry two names
+  (Brian, 14 Dec 2026): `label`, a plain name in the owner's words for lists, eyebrows,
+  breadcrumbs and social cards, and `seoTitle` for the `<title>` and the JSON-LD name.
+  Both are his wording; `data/data.test.ts` pins all nine. The missed-call demo
   only captures the lead and hands it to a person: it never quotes a price, books a time
   or claims revenue (`demos/missedCallTextBack/script.test.ts`), which matches "What we
   won't do". Demo results must stay near the research figures (about 15 to 26 reviews
@@ -155,7 +157,9 @@ any statistic.
   smell — prefer an anchor link or CSS.
 - **Every page needs metadata.** A new route exports `metadata` (or `generateMetadata`)
   built with `pageMetadata()` from `lib/seo.ts`, and must be added to `lib/routes.ts`.
-  Workflow titles are the label alone (`<Label> | Paradigm Shift`; demos `<Label> Demo`);
+  A use-case title is its `seoTitle`, with ` | Paradigm Shift` after it unless that
+  would pass 60 characters (then the suffix goes, never the wording); a demo is
+  `Demo: <label>`;
   a published workflow must carry hand-written `metaDescription` and `demoDescription`
   (70–160 chars). The build fails otherwise: the gate requires a unique title and a unique
   70–160-character description, a self-canonical, a built `og:image`, exactly one `<h1>`,

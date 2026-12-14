@@ -8,7 +8,7 @@ const LEAD_CALL = "https://calendly.com/brian-paradigmshiftdev/free-20-minute-le
 const CHECK_PAY = "https://buy.stripe.com/3cI5kCbwb1pwcNLdy1bsc0c";
 const HOMES = ["/", "/small-business"];
 const OFFER_PAGES = ["/lead-leak-check", "/lead-catch-setup", "/watch-plan"];
-const DEMOS = ["Missed-Call Text-Back", "Review Generation"];
+const DEMOS = ["Text back the calls you miss", "Ask every customer for a review"];
 
 // Words that belong to the startup campaign, and wording Brian has ruled out.
 const FORBIDDEN =
@@ -85,12 +85,12 @@ test.describe("content", () => {
       );
       await expect(later.locator("li a")).toHaveText([
         "Bring back past customers",
-        "Invoice & Payment Reminders",
-        "New customer welcome",
-        "Weekly Owner Reports",
+        "Get paid without chasing",
+        "Welcome new customers",
+        "Your numbers, every week",
         "Stop typing jobs in twice",
-        "Automated Quoting",
-        "Job Scheduling & Dispatch",
+        "Quotes drafted for you to approve",
+        "Help your office plan the day",
       ]);
       await expect(main.locator(".aw-example-card")).toHaveCount(0);
 
@@ -188,6 +188,18 @@ test.describe("content", () => {
       const html = await page.content();
       expect(html, path).not.toMatch(/\$495|\$297|28EcN46bRb0615365zbsc09|8x26oG7fV3xE7tr65zbsc0b/);
     }
+  });
+
+  test("a use-case page has a plain name on the page and a search title in the head", async ({ page }) => {
+    await page.goto("/small-business/missed-call-text-back");
+    await expect(page).toHaveTitle("Missed Call Text Back for HVAC, Plumbing and Electrical");
+    await expect(page.getByRole("main")).toContainText("Text back the calls you miss");
+    await page.goto("/small-business/tool-sync");
+    await expect(page).toHaveTitle("Job Software and Accounting Sync for Contractors");
+    await page.goto("/small-business/automated-quoting");
+    await expect(page).toHaveTitle("Quote Drafting for Contractors | Paradigm Shift");
+    await page.goto("/small-business/missed-call-text-back/demo");
+    await expect(page).toHaveTitle("Demo: Text back the calls you miss | Paradigm Shift");
   });
 
   test("a use-case page books the lead call", async ({ page }) => {

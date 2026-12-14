@@ -240,12 +240,26 @@ describe("the demos shown on the small business home (Brian, 14 Dec 2026)", () =
   it("lists the other seven as add-ons, under owner-word names", () => {
     expect(laterWorkflows().map((w) => w.label)).toEqual([
       "Bring back past customers",
-      "Invoice & Payment Reminders",
-      "New customer welcome",
-      "Weekly Owner Reports",
+      "Get paid without chasing",
+      "Welcome new customers",
+      "Your numbers, every week",
       "Stop typing jobs in twice",
-      "Automated Quoting",
-      "Job Scheduling & Dispatch",
+      "Quotes drafted for you to approve",
+      "Help your office plan the day",
+    ]);
+  });
+
+  it("gives every use case a plain name and a separate search title (Brian, 14 Dec 2026)", () => {
+    expect(workflows.map((w) => [w.slug, w.label, w.seoTitle])).toEqual([
+      ["missed-call-text-back", "Text back the calls you miss", "Missed Call Text Back for HVAC, Plumbing and Electrical"],
+      ["review-generation", "Ask every customer for a review", "Google Review Requests for HVAC, Plumbing and Electrical"],
+      ["win-back-campaigns", "Bring back past customers", "Customer Win-Back Texts for Contractors"],
+      ["invoice-reminders", "Get paid without chasing", "Invoice and Payment Reminders for Contractors"],
+      ["new-customer-onboarding", "Welcome new customers", "New Customer Onboarding for Contractors"],
+      ["weekly-owner-reports", "Your numbers, every week", "Weekly Owner Reports for Contractors"],
+      ["tool-sync", "Stop typing jobs in twice", "Job Software and Accounting Sync for Contractors"],
+      ["automated-quoting", "Quotes drafted for you to approve", "Quote Drafting for Contractors"],
+      ["job-dispatch", "Help your office plan the day", "Job Scheduling and Dispatch for Contractors"],
     ]);
   });
 });
