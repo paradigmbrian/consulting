@@ -55,7 +55,8 @@ for (const path of ALL) {
     const body = page.locator("body");
     await expect(body).not.toContainText(/founding/i);
     await expect(body).not.toContainText(/testimonial/i);
-    await expect(body).not.toContainText("$1,500");
+    // The Lead Catch Setup costs $1,500 (14 Dec 2026), and the terms say so.
+    if (path !== "/terms") await expect(body).not.toContainText("$1,500");
     await expect(body).not.toContainText("$8,000");
     await expect(body).not.toContainText("$500");
     await expect(body).not.toContainText(/normally/i);
@@ -258,5 +259,5 @@ test("the terms state the new prices and tiers", async ({ page }) => {
     await expect(page.locator("body")).not.toContainText(/job description|Ask for it on the free call/);
   }
   await page.goto("/terms");
-  await expect(page.locator(".tm-updated")).toHaveText("Last updated: December 7, 2026");
+  await expect(page.locator(".tm-updated")).toHaveText("Last updated: December 14, 2026");
 });

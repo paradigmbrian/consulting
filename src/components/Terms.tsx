@@ -5,11 +5,14 @@
  * fractional-ai-lead-agreement.md). It is not a new contract. Every term here
  * comes from those documents or from Brian directly (the Session refund and
  * the Travis County venue, 2 Dec 2026; the prices, the Check and the two
- * retainer tiers, 5 Dec 2026).
+ * retainer tiers, 5 Dec 2026). The "Small business services" section is
+ * Brian's wording of 14 Dec 2026; its terms are in lead-leak-check-agreement.md
+ * and lead-catch-setup-and-watch-plan-agreement.md.
  */
 import Link from "next/link";
 import { buildProject, check, retainer, session, sprint, usd } from "../data/offers";
 import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
+import { catchSetup, leakCheck, teamSession, watchPlan } from "../data/smbOffers";
 import {
   CONTACT_EMAIL,
   LEGAL_COUNTY,
@@ -37,8 +40,9 @@ const Terms = () => (
       <div className="tm-intro">
         <p>
           <strong>Who we are.</strong> {LEGAL_NAME} is a {LEGAL_STATE} limited
-          liability company (&quot;we&quot;, &quot;us&quot;). We sell AI strategy
-          consulting to startups. To reach us, email{" "}
+          liability company (&quot;we&quot;, &quot;us&quot;). We sell AI and
+          automation services for startups and small businesses. To reach us,
+          email{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
         <p>
@@ -113,6 +117,44 @@ const Terms = () => (
           team. Hiring help is part of {leadPlus.name} only. Hands-on builds
           are quoted separately as an {buildProject.name}.
         </p>
+      </section>
+
+      <section className="tm-section" id="small-business">
+        <h2>Small business services</h2>
+
+        <h3>
+          {leakCheck.name}: {usd(leakCheck.price)}
+        </h3>
+        <p>
+          A two-week count of your own call and lead records, with a one-page
+          report and a video walkthrough. The {usd(leakCheck.price)} is
+          credited in full toward a {catchSetup.name} signed within 60 days.
+          Full refund on written request within 30 days of payment.
+        </p>
+
+        <h3>
+          {catchSetup.name}: {usd(catchSetup.price)} fixed
+        </h3>
+        <p>
+          One install on the tools you already use. Software is billed to you
+          directly. The install is live within 30 days, or work continues at
+          no charge. We do not guarantee business results. A signed agreement
+          is required before work starts.
+        </p>
+
+        <h3>
+          {watchPlan.name}: {usd(watchPlan.price)} a month
+        </h3>
+        <p>
+          Month-to-month. Cancel before the next billing date. We give you
+          same-day notice of a problem and fix it within 1 business day. The{" "}
+          {watchPlan.name} does not include on-call or emergency support.
+        </p>
+
+        <h3>
+          {teamSession.name}: {usd(teamSession.price)}
+        </h3>
+        <p>Paid by invoice.</p>
       </section>
 
       <section className="tm-section" id="payment">

@@ -210,6 +210,9 @@ export const smbCta = (offer: SmbOffer, enabled: boolean = offer.buyEnabled): Sm
     ? { kind: "pay", label: offer.payLabel, href: offer.checkoutUrl }
     : { kind: "call", label: offer.callLabel, href: LEAD_CALL_URL };
 
+/** Sold on request and by invoice: no page, no Stripe link. */
+export const teamSession = { name: "Team AI Session", price: 1200 };
+
 /** The small line under the offers. Wording: Brian, 14 Dec 2026. */
 export const teamSessionLine =
   "Running a team that wants to use AI day to day? We also run a 2.5-hour Team AI Session ($1,200, up to 8 people). Ask on the call.";

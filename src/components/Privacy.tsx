@@ -84,7 +84,8 @@ const Privacy = () => (
         <p>
           {LEGAL_NAME} (&quot;Paradigm Shift&quot;, &quot;we&quot;, &quot;us&quot;)
           is a {LEGAL_STATE} limited liability company. We run
-          paradigmshiftdev.io and provide AI strategy consulting to startups.
+          paradigmshiftdev.io and provide AI and automation services to startups
+          and small businesses.
           This policy explains what personal information we collect, why, who
           helps us handle it, and the choices you have.
         </p>
@@ -142,6 +143,17 @@ const Privacy = () => (
           account or government ID numbers). Please don&apos;t send it to us.{" "}
           <strong>We never see your full card or bank details.</strong> Stripe
           handles those directly.
+        </p>
+      </section>
+
+      <section className="tm-section" id="client-systems">
+        <h2>Client systems</h2>
+        <p>
+          When we set up or monitor call answering, texting or lead forms for a
+          client, the calls, recordings, transcripts and messages belong to the
+          client and stay in the client&apos;s accounts. We access them only to
+          set up, test, monitor and fix the system, and never use them to train
+          AI or contact the client&apos;s customers.
         </p>
       </section>
 
