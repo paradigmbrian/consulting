@@ -1,7 +1,7 @@
 import { FaCalendarAlt, FaPlay } from "react-icons/fa";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CALENDLY_URL } from "../../data/site";
+import { campaigns } from "../../data/campaign";
 import { workflowDemoPath, type Stat } from "../../data/workflows";
 
 interface WorkflowHeroProps {
@@ -30,13 +30,13 @@ const WorkflowHero = ({
       <p className="wf-hero-subtitle">{subhead}</p>
       <div className="wf-hero-actions">
         <a
-          href={CALENDLY_URL}
+          href={campaigns.smb.callUrl}
           className="wf-hero-btn"
           target="_blank"
           rel="noopener noreferrer"
         >
           <FaCalendarAlt className="wf-hero-btn-icon" />
-          Book a free automation consult →
+          {campaigns.smb.callLabel} →
         </a>
         {hasDemo && (
           <Link

@@ -1,5 +1,5 @@
 import { FaCalendarAlt } from "react-icons/fa";
-import { CALENDLY_URL } from "../../data/site";
+import { campaigns } from "../../data/campaign";
 import "./AwFinalCta.css";
 
 const AwFinalCta = () => {
@@ -11,13 +11,13 @@ const AwFinalCta = () => {
             Curious what's automatable in your business?
           </h2>
           <a
-            href={CALENDLY_URL}
+            href={campaigns.smb.callUrl}
             className="aw-cta-btn"
             target="_blank"
             rel="noopener noreferrer"
           >
             <FaCalendarAlt className="aw-cta-btn-icon" />
-            Book a free automation consult →
+            {campaigns.smb.callLabel} →
           </a>
         </div>
       </div>

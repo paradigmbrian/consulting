@@ -196,3 +196,32 @@ describe("workflows", () => {
     }
   });
 });
+
+describe("the nine use cases (Brian, 14 Dec 2026)", () => {
+  it("leads with missed calls and reviews, and ends with quoting and dispatch", () => {
+    expect(workflows.map((w) => w.slug)).toEqual([
+      "missed-call-text-back",
+      "review-generation",
+      "win-back-campaigns",
+      "invoice-reminders",
+      "new-customer-onboarding",
+      "weekly-owner-reports",
+      "tool-sync",
+      "automated-quoting",
+      "job-dispatch",
+    ]);
+  });
+
+  it("says who approves a quote, and that every customer is asked for a review", () => {
+    const line = (slug: string) => workflows.find((w) => w.slug === slug)?.cardSummary;
+    expect(line("automated-quoting")).toBe("Drafts the quote, you approve it");
+    expect(line("review-generation")).toBe("Asks every customer how the job went");
+  });
+
+  it("has no em dash, no \"10+\" and no emoji in any card or page", () => {
+    // Icons are components: leave them out of the text.
+    const text = JSON.stringify(workflows, (key, value) => (key === "icon" ? undefined : value));
+    const hits = text.match(/[^.!?"]*(—|10\+|\p{Extended_Pictographic})[^.!?"]*/gu) ?? [];
+    expect(hits).toEqual([]);
+  });
+});
