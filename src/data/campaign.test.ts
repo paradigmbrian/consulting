@@ -1,0 +1,104 @@
+import { describe, expect, it } from "vitest";
+import {
+  activeCampaign,
+  campaignHome,
+  campaigns,
+  navFor,
+  otherCampaign,
+} from "./campaign";
+
+describe("the campaign switch", () => {
+  it("has small business as the active campaign", () => {
+    expect(activeCampaign).toBe("smb");
+  });
+
+  it("names the other campaign", () => {
+    expect(otherCampaign("smb")).toBe("startup");
+    expect(otherCampaign("startup")).toBe("smb");
+  });
+
+  it("puts the active campaign's home at / and the other at its own route", () => {
+    expect(campaignHome("smb", "smb")).toBe("/");
+    expect(campaignHome("smb", "startup")).toBe("/small-business");
+    expect(campaignHome("startup", "startup")).toBe("/");
+    expect(campaignHome("startup", "smb")).toBe("/startups");
+  });
+});
+
+describe("header nav", () => {
+  it("lists the small business links in the handoff's order", () => {
+    const nav = navFor("smb", "smb");
+    expect(nav.map((n) => n.label)).toEqual([
+      "Lead Leak Check",
+      "Setup",
+      "Watch Plan",
+      "Use cases",
+      "About",
+    ]);
+    expect(nav.map((n) => n.href)).toEqual([
+      "/lead-leak-check",
+      "/lead-catch-setup",
+      "/watch-plan",
+      "/small-business#use-cases",
+      "/#about",
+    ]);
+  });
+
+  it("sends About to the campaign's own route while that campaign is inactive", () => {
+    expect(navFor("smb", "startup").at(-1)?.href).toBe("/small-business#about");
+    expect(navFor("startup", "smb").at(-1)?.href).toBe("/startups#about");
+    expect(navFor("startup", "startup").at(-1)?.href).toBe("/#about");
+  });
+
+  it("keeps today's startup links", () => {
+    expect(navFor("startup", "startup").map((n) => n.href)).toEqual([
+      "/services/ai-strategy-sprint",
+      "/services/fractional-ai-lead",
+      "/#about",
+    ]);
+  });
+});
+
+describe("campaign config", () => {
+  it("gives each campaign its own free call", () => {
+    expect(campaigns.smb.callUrl).toBe(
+      "https://calendly.com/brian-paradigmshiftdev/free-20-minute-lead-call",
+    );
+    expect(campaigns.smb.callLabel).toBe("Book a free 20-minute call");
+    expect(campaigns.startup.callUrl).toBe(
+      "https://calendly.com/brian-paradigmshiftdev/ai-strategy-call-20-min",
+    );
+    expect(campaigns.startup.callLabel).toBe("Book a 20-minute AI strategy call");
+  });
+
+  it("has no small business scorecard yet, and keeps the startup one", () => {
+    expect(campaigns.smb.scorecardPath).toBeNull();
+    expect(campaigns.startup.scorecardPath).toBe("/scorecard");
+  });
+
+  it("carries the handoff's home title, description and tagline", () => {
+    expect(campaigns.smb.homeTitle).toBe("Catch the calls and leads you miss · Paradigm Shift");
+    expect(campaigns.smb.homeDescription.length).toBeGreaterThanOrEqual(70);
+    expect(campaigns.smb.homeDescription.length).toBeLessThanOrEqual(160);
+    expect(campaigns.smb.footerTagline).toBe(
+      "Lead capture for Texas contractors, from an engineer who ships it.",
+    );
+    expect(campaigns.startup.footerTagline).toBe(
+      "AI strategy for startups, from an engineer who ships it.",
+    );
+  });
+
+  it("links each campaign to the other", () => {
+    expect(campaigns.smb.otherCampaignLink).toEqual({ label: "For startups", href: "/startups" });
+    expect(campaigns.startup.otherCampaignLink).toEqual({
+      label: "For small businesses",
+      href: "/small-business",
+    });
+  });
+
+  it("keeps the small business config in the house voice", () => {
+    const text = JSON.stringify(campaigns.smb);
+    expect(text).not.toContain("—");
+    expect(text).not.toContain("10+");
+  });
+});

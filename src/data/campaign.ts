@@ -1,0 +1,137 @@
+/**
+ * THE CAMPAIGN SWITCH (Brian, 14 Dec 2026).
+ *
+ * The site holds two complete campaigns: "smb" (small business: Texas trades
+ * contractors) and "startup". Both are always built. `activeCampaign` decides
+ * which one owns the front door. To switch, change that one value, open a PR,
+ * check the preview, merge.
+ *
+ * Flipping `activeCampaign` changes exactly this:
+ *   1. The page at "/": the small business home or the startup home.
+ *   2. The header, footer and call button of the pages that follow the active
+ *      campaign: "/", /terms, /privacy and the 404 page.
+ *   3. The <title> and meta description of "/", the Organization description
+ *      in the JSON-LD of every page, and the social card of "/".
+ *   4. Search engines: the active home's own route (/small-business or
+ *      /startups) points its canonical at "/"; the inactive home is `noindex`.
+ *      Both are left out of sitemap.xml. See homeRouteSeo() in lib/seo.ts.
+ *   5. llms.txt: the active campaign is listed first.
+ *   6. Where a campaign's logo and "About" links go: "/" while it is active,
+ *      its own route while it is not.
+ *
+ * It does NOT change: any page's URL, the small business pages (always the
+ * small business header) or the startup pages (/startups, /services/*,
+ * /scorecard, /blog: always the startup header), Stripe links, Calendly
+ * events, prices or copy. Nothing from either campaign is ever deleted.
+ */
+import { SCORECARD_PATH } from "./scorecard";
+import { publishedServices, servicePath } from "./services";
+import {
+  CALENDLY_URL,
+  CTA_LABEL,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  LEAD_CALL_URL,
+  SMB_CTA_LABEL,
+} from "./site";
+import { SMALL_BUSINESS_PATH } from "./smallBusiness";
+import { LEAD_CATCH_SETUP_PATH, LEAD_LEAK_CHECK_PATH, WATCH_PLAN_PATH } from "./smbOffers";
+
+export type Campaign = "smb" | "startup";
+
+export const activeCampaign: Campaign = "smb";
+
+export const STARTUPS_PATH = "/startups";
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface CampaignConfig {
+  key: Campaign;
+  /** The campaign's home under its own URL. It exists whichever campaign is active. */
+  homePath: string;
+  /** Header links before "About", which navFor() adds. */
+  nav: NavItem[];
+  /** The free call: the header button and every "book a call" button of the campaign. */
+  callUrl: string;
+  callLabel: string;
+  /** The header button's text on a narrow screen. */
+  callShortLabel: string;
+  footerTagline: string;
+  /** The campaign's free scorecard, or null when it has none yet. */
+  scorecardPath: string | null;
+  /** The whole <title> of the home page (no site suffix is added). */
+  homeTitle: string;
+  homeDescription: string;
+  /** The headline on the home page's social card. */
+  ogHomeTitle: string;
+  /** The small footer link to the other campaign's home. */
+  otherCampaignLink: NavItem;
+}
+
+export const campaigns: Record<Campaign, CampaignConfig> = {
+  smb: {
+    key: "smb",
+    homePath: SMALL_BUSINESS_PATH,
+    nav: [
+      { label: "Lead Leak Check", href: LEAD_LEAK_CHECK_PATH },
+      { label: "Setup", href: LEAD_CATCH_SETUP_PATH },
+      { label: "Watch Plan", href: WATCH_PLAN_PATH },
+      { label: "Use cases", href: `${SMALL_BUSINESS_PATH}#use-cases` },
+    ],
+    callUrl: LEAD_CALL_URL,
+    callLabel: SMB_CTA_LABEL,
+    callShortLabel: "Book a call",
+    footerTagline: "Lead capture for Texas contractors, from an engineer who ships it.",
+    // The small business scorecard comes later: give its path here when it exists.
+    scorecardPath: null,
+    homeTitle: "Catch the calls and leads you miss · Paradigm Shift",
+    homeDescription:
+      "We count the calls and leads your business misses, set up a fix on the tools you already use, and watch it so it doesn't quietly break. For Texas contractors.",
+    ogHomeTitle: "Catch the calls and leads you miss while you're on a job",
+    otherCampaignLink: { label: "For startups", href: STARTUPS_PATH },
+  },
+  startup: {
+    key: "startup",
+    homePath: STARTUPS_PATH,
+    nav: publishedServices.map((s) => ({ label: s.label, href: servicePath(s.slug) })),
+    callUrl: CALENDLY_URL,
+    callLabel: CTA_LABEL,
+    callShortLabel: "Book a call",
+    footerTagline: "AI strategy for startups, from an engineer who ships it.",
+    scorecardPath: SCORECARD_PATH,
+    homeTitle: HOME_TITLE,
+    homeDescription: HOME_DESCRIPTION,
+    ogHomeTitle: "AI strategy for startups, from an engineer who ships it",
+    otherCampaignLink: { label: "For small businesses", href: SMALL_BUSINESS_PATH },
+  },
+};
+
+export const otherCampaign = (campaign: Campaign): Campaign =>
+  campaign === "smb" ? "startup" : "smb";
+
+/**
+ * Where a campaign's home is right now: "/" while it is the active campaign,
+ * its own route while it is not. The `active` argument exists so a test can
+ * check both states.
+ */
+export const campaignHome = (campaign: Campaign, active: Campaign = activeCampaign): string =>
+  campaign === active ? "/" : campaigns[campaign].homePath;
+
+/** `/#about` on the active campaign, `/startups#about` (say) on the other. */
+export const campaignAnchor = (
+  campaign: Campaign,
+  id: string,
+  active: Campaign = activeCampaign,
+): string => {
+  const home = campaignHome(campaign, active);
+  return `${home}#${id}`;
+};
+
+/** The header links of a campaign, in order, ending with About. */
+export const navFor = (campaign: Campaign, active: Campaign = activeCampaign): NavItem[] => [
+  ...campaigns[campaign].nav,
+  { label: "About", href: campaignAnchor(campaign, "about", active) },
+];

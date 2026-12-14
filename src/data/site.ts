@@ -32,3 +32,8 @@ export const PROFILE_LINKS: { label: string; href: string }[] = [
 export const HOME_TITLE = "AI Strategy for Startups | Paradigm Shift Software Development";
 export const HOME_DESCRIPTION =
   "AI strategy for pre-seed to Series B startups: a 14-day fixed-fee sprint and a fractional AI lead, from an engineer who ships AI in production.";
+
+/** The small business campaign's free call (Brian, 14 Dec 2026). Read through data/campaign.ts. */
+export const LEAD_CALL_URL =
+  "https://calendly.com/brian-paradigmshiftdev/free-20-minute-lead-call";
+export const SMB_CTA_LABEL = "Book a free 20-minute call";
