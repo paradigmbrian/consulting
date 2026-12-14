@@ -1,4 +1,4 @@
-import { FaGoogle, FaStar, FaCheckCircle, FaSpa, FaThumbsUp } from "react-icons/fa";
+import { FaGoogle, FaStar, FaCheckCircle, FaTools, FaThumbsUp } from "react-icons/fa";
 import "../demos/reviewGeneration/reviews.css";
 
 import type { JSX } from "react";
@@ -25,8 +25,8 @@ const Review = () => (
       ))}
     </div>
     <p className="rg-review-body">
-      "Booked in fast, the results speak for themselves, and the whole visit
-      was easy start to finish. Already rebooked. Highly recommend."
+      "Fixed our AC the same day. On time, clear about the work and tidy.
+      Would call them again."
     </p>
     <p className="rg-review-author">Priya Nair</p>
   </div>
@@ -35,11 +35,11 @@ const Review = () => (
 const Appt = () => (
   <div className="rg-appt">
     <div className="rg-appt-icon">
-      <FaSpa />
+      <FaTools />
     </div>
     <div className="rg-appt-body">
       <p className="rg-appt-name">Jenna Alvarez</p>
-      <p className="rg-appt-service">HydraFacial · with Maya</p>
+      <p className="rg-appt-service">AC repair · with Luis</p>
       <p className="rg-appt-meta">Today 1:30 PM · visit complete</p>
     </div>
     <span className="rg-appt-tag">Done</span>
@@ -51,7 +51,7 @@ const Thread = () => (
     <div className="rg-turn" style={{ alignItems: "flex-start" }}>
       <div className="rg-bubble rg-bubble-business">
         <p className="rg-bubble-body">
-          Hi Jenna, how was your visit with Maya today? Mind sharing a quick
+          Hi Jenna, how did the AC repair with Luis go today? Mind sharing a quick
           word?
         </p>
       </div>
@@ -60,7 +60,7 @@ const Thread = () => (
     <div className="rg-turn">
       <div className="rg-bubble rg-bubble-caller">
         <p className="rg-bubble-body">
-          Honestly one of the best facials I've had. Maya was great!
+          Great. Luis was on time and the house was cool in an hour.
         </p>
       </div>
       <span className="rg-turn-time">Jenna · replied 6 min later</span>
@@ -78,7 +78,7 @@ const Route = () => (
     <div className="rg-route-decision">
       <p className="rg-route-dest">Send a one-tap Google review link</p>
       <p className="rg-route-note">
-        Every client gets the link. An unhappy reply also alerts you.
+        Every customer gets the link. An unhappy reply also alerts you.
       </p>
     </div>
   </div>

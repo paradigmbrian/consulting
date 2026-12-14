@@ -15,8 +15,8 @@ const RouteStep = ({ provider }: { provider: WorkflowProvider }) => {
     <div className="rg-step">
       <h3 className="rg-heading">It reads the reply, then sends the link</h3>
       <p className="rg-sub">
-        Every client who replies gets the Google review link. The AI reads
-        what the client actually said, to see if the owner should hear about
+        Every customer who replies gets the Google review link. The AI reads
+        what the customer actually said, to see if the owner should hear about
         it today.
       </p>
 

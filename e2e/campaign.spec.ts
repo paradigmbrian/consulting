@@ -11,7 +11,7 @@ const ORIGIN = "https://paradigmshiftdev.io";
 const LEAD_CALL = "https://calendly.com/brian-paradigmshiftdev/free-20-minute-lead-call";
 const STRATEGY_CALL = "https://calendly.com/brian-paradigmshiftdev/ai-strategy-call-20-min";
 
-const SMB_NAV = ["Lead Leak Check", "Setup", "Watch Plan", "Use cases", "About"];
+const SMB_NAV = ["Lead Leak Check", "Setup", "Watch Plan", "Demos", "About"];
 const STARTUP_NAV = ["Sprint", "Fractional AI Lead", "About"];
 
 const headerLinks = (page: Page) => page.locator(".site-header-link").allTextContents();

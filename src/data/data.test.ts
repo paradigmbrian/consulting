@@ -18,7 +18,7 @@ import {
 } from "./offers";
 import { getService, publishedServices, servicePath, services } from "./services";
 import { CALENDLY_URL, SITE_SHORT_NAME } from "./site";
-import { workflows } from "./workflows";
+import { featuredWorkflows, workflows } from "./workflows";
 
 describe("services", () => {
   it("lists the startup path in order: the Sprint, then the retainer", () => {
@@ -223,5 +223,17 @@ describe("the nine use cases (Brian, 14 Dec 2026)", () => {
     const text = JSON.stringify(workflows, (key, value) => (key === "icon" ? undefined : value));
     const hits = text.match(/[^.!?"]*(—|10\+|\p{Extended_Pictographic})[^.!?"]*/gu) ?? [];
     expect(hits).toEqual([]);
+  });
+});
+
+describe("the demos shown on the small business home (Brian, 14 Dec 2026)", () => {
+  // After the audit against the small business research: only the use cases
+  // that match what is sold are linked. The other seven pages stay live.
+  it("are missed-call text-back and review generation, in that order", () => {
+    expect(featuredWorkflows().map((w) => w.slug)).toEqual([
+      "missed-call-text-back",
+      "review-generation",
+    ]);
+    expect(featuredWorkflows().every((w) => w.hasDemo)).toBe(true);
   });
 });

@@ -47,7 +47,7 @@ test("next/link navigates in the browser, without reloading the document", async
   ).toBe("alive");
 
   await waitForHydration(page);
-  await page.getByRole("main").getByRole("link", { name: /Missed-Call Text-Back/ }).click();
+  await page.locator("#demos").getByRole("link", { name: "How it works" }).first().click();
   await expect(page).toHaveURL("/small-business/missed-call-text-back");
   await expect(page.locator("h1")).toHaveText("A missed call doesn't wait for you to call back");
 

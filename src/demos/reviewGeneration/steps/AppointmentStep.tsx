@@ -1,4 +1,4 @@
-import { FaSpa } from "react-icons/fa";
+import { FaTools } from "react-icons/fa";
 import type { WorkflowProvider } from "../types";
 
 const AppointmentStep = ({ provider }: { provider: WorkflowProvider }) => {
@@ -7,15 +7,15 @@ const AppointmentStep = ({ provider }: { provider: WorkflowProvider }) => {
 
   return (
     <div className="rg-step">
-      <h3 className="rg-heading">A great visit just wrapped</h3>
+      <h3 className="rg-heading">A job just wrapped</h3>
       <p className="rg-sub">
-        {business.name}: {business.ratingContext}. Every client who walks out
+        {business.name}: {business.ratingContext}. Every customer who walks out
         is a review waiting to happen. Here's one.
       </p>
 
       <div className="rg-appt">
         <div className="rg-appt-icon">
-          <FaSpa />
+          <FaTools />
         </div>
         <div className="rg-appt-body">
           <p className="rg-appt-name">{appt.client}</p>
@@ -28,7 +28,7 @@ const AppointmentStep = ({ provider }: { provider: WorkflowProvider }) => {
       </div>
 
       <p className="rg-note">
-        Most clients never leave a review. It isn't that they won't. No one
+        Most customers never leave a review. It isn't that they won't. No one
         asked at the right moment.
       </p>
     </div>

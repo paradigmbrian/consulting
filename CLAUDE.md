@@ -3,7 +3,7 @@
 ## Overview
 Consulting website for Paradigm Shift Software Development (PDS). The site holds **two campaigns** and one setting chooses which one owns the home page: `activeCampaign` in `src/data/campaign.ts` (`"smb"` or `"startup"`; today `"smb"`). The comment at the top of that file lists everything a flip changes. Nothing of either campaign is ever deleted for a flip.
 
-**Small business ("smb", active since 14 Dec 2026):** Texas trades contractors (HVAC, plumbing, electrical). One path: a free 20-minute call → the **Lead Leak Check** ($500) → the **Lead Catch Setup** ($1,500 fixed) → the **Watch Plan** ($300/month), plus a Team AI Session ($1,200, on request, by invoice). Pages: the home (`/small-business`, and `/` while active), `/lead-leak-check`, `/lead-catch-setup`, `/watch-plan`, and the nine use-case pages under `/small-business/<slug>`, each with an interactive demo. Company voice ("we"); "I" only in the About section, which names Brian (his decision for this page, 14 Dec 2026) with no photo.
+**Small business ("smb", active since 14 Dec 2026):** Texas trades contractors (HVAC, plumbing, electrical). One path: a free 20-minute call → the **Lead Leak Check** ($500) → the **Lead Catch Setup** ($1,500 fixed) → the **Watch Plan** ($300/month), plus a Team AI Session ($1,200, on request, by invoice). Pages: the home (`/small-business`, and `/` while active), `/lead-leak-check`, `/lead-catch-setup`, `/watch-plan`, and nine use-case pages under `/small-business/<slug>`, each with an interactive demo; the home page links two of them. Company voice ("we"); "I" only in the About section, which names Brian (his decision for this page, 14 Dec 2026) with no photo.
 
 **Startup:** non-technical founders and stretched-thin CTOs at pre-seed to Series B startups. One path: a free 20-minute AI strategy call → the **AI Cost and Observability Check** ($2,000) → the **14-Day AI Strategy Sprint** ($4,500) → the **Fractional AI Lead** retainer in two tiers (Lead $3,000/month, Lead Plus $5,000/month), with AI Build Projects (from $10,000) for Sprint and retainer clients and a 90-minute session ($750) as the small option. There is no founding offer (removed 5 Dec 2026). Pages: the home (`/startups`, and `/` when active), the two service pages, `/scorecard`, `/blog`. Written in first person ("I"); no startup page names Brian except the blog byline.
 
@@ -126,6 +126,15 @@ any statistic.
   `data/data.test.ts`, `demos/voice.test.ts`) and `e2e/smb.spec.ts` enforce them on the
   pages, the nine use cases, the demos and the showcases. The wording of the offers, the
   pains, "What we won't do", the About paragraph and the FAQ is Brian's.
+- **Two featured demos, capture only** (Brian, 14 Dec 2026, after an audit against the
+  vault research `Consulting/marketing/smb-research/smb-ai-automation-research.md`). The
+  home page links two use cases in `smb/DemoList.tsx` (rows, not cards):
+  `FEATURED_SLUGS` in `data/workflows.ts`. The other seven pages and demos stay live at
+  their URLs but nothing links to them, and `llms.txt` omits them. The missed-call demo
+  only captures the lead and hands it to a person: it never quotes a price, books a time
+  or claims revenue (`demos/missedCallTextBack/script.test.ts`), which matches "What we
+  won't do". Demo results must stay near the research figures (about 15 to 26 reviews
+  per 100 requests).
 - **Reviews are never gated** (Brian, 14 Dec 2026): in the review use case and its demo
   every customer gets the Google review link; an unhappy reply ALSO alerts the owner.
   `demos/reviewGeneration/script.test.ts` pins this. Never write copy that steers an

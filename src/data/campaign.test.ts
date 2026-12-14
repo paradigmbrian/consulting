@@ -33,14 +33,14 @@ describe("header nav", () => {
       "Lead Leak Check",
       "Setup",
       "Watch Plan",
-      "Use cases",
+      "Demos",
       "About",
     ]);
     expect(nav.map((n) => n.href)).toEqual([
       "/lead-leak-check",
       "/lead-catch-setup",
       "/watch-plan",
-      "/small-business#use-cases",
+      "/small-business#demos",
       "/#about",
     ]);
   });
@@ -110,7 +110,7 @@ describe("footer links", () => {
       { label: "Lead Leak Check", href: "/lead-leak-check" },
       { label: "Lead Catch Setup", href: "/lead-catch-setup" },
       { label: "Watch Plan", href: "/watch-plan" },
-      { label: "Use cases", href: "/small-business#use-cases" },
+      { label: "Demos", href: "/small-business#demos" },
       { label: "About", href: "/#about" },
     ]);
   });

@@ -13,7 +13,7 @@ const ResultsStep = ({ provider }: { provider: WorkflowProvider }) => {
     <div className="rg-step">
       <h3 className="rg-heading">One month, on autopilot</h3>
       <p className="rg-sub">
-        Every completed visit asked, every reply read, every client sent the
+        Every completed visit asked, every reply read, every customer sent the
         review link.
       </p>
 

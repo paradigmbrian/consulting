@@ -1013,5 +1013,17 @@ export const workflows: Workflow[] = [
 
 export { workflowPath, workflowDemoPath } from "./workflowPaths";
 
+/**
+ * The use cases linked from the small business home (Brian, 14 Dec 2026). An
+ * audit against the small business research kept the two that match what is
+ * sold. The other seven pages and demos stay live at their URLs, unlinked.
+ */
+export const FEATURED_SLUGS: string[] = ["missed-call-text-back", "review-generation"];
+
+export const featuredWorkflows = (): PublishedWorkflow[] =>
+  FEATURED_SLUGS.map((slug) => workflows.find((w) => w.slug === slug)).filter(
+    (w): w is PublishedWorkflow => Boolean(w?.published),
+  );
+
 export const getWorkflow = (slug: string): Workflow | undefined =>
   workflows.find((workflow) => workflow.slug === slug);

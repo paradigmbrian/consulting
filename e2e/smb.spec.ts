@@ -8,17 +8,7 @@ const LEAD_CALL = "https://calendly.com/brian-paradigmshiftdev/free-20-minute-le
 const CHECK_PAY = "https://buy.stripe.com/28EcN46bRb0615365zbsc09";
 const HOMES = ["/", "/small-business"];
 const OFFER_PAGES = ["/lead-leak-check", "/lead-catch-setup", "/watch-plan"];
-const USE_CASES = [
-  "Missed-Call Text-Back",
-  "Review Generation",
-  "Win-Back Campaigns",
-  "Invoice & Payment Reminders",
-  "New-Customer Onboarding",
-  "Weekly Owner Reports",
-  "Tool-to-Tool Sync",
-  "Automated Quoting",
-  "Job Scheduling & Dispatch",
-];
+const DEMOS = ["Missed-Call Text-Back", "Review Generation"];
 
 // Words that belong to the startup campaign, and wording Brian has ruled out.
 const FORBIDDEN =
@@ -61,9 +51,11 @@ test.describe("content", () => {
 
       for (const line of wontDo) await expect(main.locator(".smb-wont")).toContainText(line);
 
-      await expect(main.locator("#use-cases .aw-example-title")).toHaveText(USE_CASES);
-      await expect(main.locator("#use-cases")).toContainText("Drafts the quote, you approve it");
-      await expect(main.locator("#use-cases")).toContainText("Asks every customer how the job went");
+      // Two demos in rows, not nine cards (Brian, 14 Dec 2026).
+      await expect(main.locator("#demos .smb-demo-title")).toHaveText(DEMOS);
+      await expect(main.locator("#demos").getByRole("link", { name: "Try the demo" })).toHaveCount(2);
+      await expect(main.locator("#demos")).toContainText("Asks every customer how the job went");
+      await expect(main.locator("a[href='/small-business/automated-quoting']")).toHaveCount(0);
 
       const about = main.locator("#about");
       await expect(about).toContainText("I'm Brian");
@@ -103,18 +95,27 @@ test.describe("content", () => {
   }
 
   test("use-case pages and demos have no em dash and no '10+'", async ({ page }) => {
-    const pages = await (async () => {
-      await page.goto("/small-business");
-      return page
-        .locator("#use-cases a.aw-example-card-link")
-        .evaluateAll((links) => links.map((a) => a.getAttribute("href") as string));
-    })();
+    // All nine pages stay live, linked from the home page or not.
+    const pages = demoRoutes.map((route) => route.replace(/\/demo$/, ""));
     expect(pages).toHaveLength(9);
     for (const path of [...pages, ...demoRoutes]) {
       await page.goto(path);
       const text = (await page.locator("body").innerText()) ?? "";
       expect(text, path).not.toMatch(/—|10\+/);
     }
+  });
+
+  test("the missed-call demo quotes no price and books nothing", async ({ page }) => {
+    await page.goto("/small-business/missed-call-text-back/demo");
+    const count = page.locator(".demo-stage-count");
+    for (let step = 1; step <= 6; step++) {
+      await expect(count).toHaveText(`Step ${step} of 6`);
+      const stage = await page.locator(".demo-content").innerText();
+      expect(stage, `step ${step}`).not.toMatch(/\$\d|\bbooked\b|dispatch/i);
+      if (step < 6) await page.getByRole("button", { name: "Next →" }).click();
+    }
+    await page.goto("/small-business/missed-call-text-back");
+    await expect(page.getByRole("main")).not.toContainText(/\$189|books the job|Booked:/);
   });
 
   test("a use-case page books the lead call", async ({ page }) => {

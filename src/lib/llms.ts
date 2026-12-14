@@ -6,9 +6,9 @@ import { SCORECARD_DESCRIPTION, SCORECARD_PATH, SCORECARD_TITLE } from "../data/
 import { SITE_NAME } from "../data/site";
 import { smallBusiness } from "../data/smallBusiness";
 import { smbOffers, teamSession } from "../data/smbOffers";
+import { featuredWorkflows } from "../data/workflows";
 import { workflowDemoPath, workflowPath } from "../data/workflowPaths";
 import { publishedPosts } from "./blog/posts";
-import { demoWorkflows, publishedWorkflows } from "./routes";
 import { absoluteUrl } from "./seo";
 
 const link = (name: string, path: string, note: string): string =>
@@ -35,11 +35,11 @@ const smbSections = (): string[] => [
   ]),
   section(
     "Small business use cases",
-    publishedWorkflows().map((w) => link(w.label, workflowPath(w.slug), w.cardSummary)),
+    featuredWorkflows().map((w) => link(w.label, workflowPath(w.slug), w.cardSummary)),
   ),
   section(
     "Interactive demos",
-    demoWorkflows().map((w) =>
+    featuredWorkflows().map((w) =>
       link(
         `${w.label} demo`,
         workflowDemoPath(w.slug),

@@ -115,76 +115,68 @@
   transform: translateY(1px);
 }
 
-/* ---- Use cases: the nine cards (moved here from the old automations page) ---- */
-.aw-examples-grid {
-  display: grid;
-  grid-template-columns: 1fr;
+/* ---- Demos: one row each, divided by a line (not cards) ---- */
+.smb-demos {
+  list-style: none;
+  margin-left: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.smb-demo {
+  display: flex;
+  align-items: center;
   gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
-@media (min-width: 640px) {
-  .aw-examples-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Nine cards: three rows of three, with no card left alone on a row. */
-@media (min-width: 968px) {
-  .aw-examples-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.aw-example-card {
-  display: block;
-  padding: var(--spacing-md);
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  background: var(--color-bg);
-  color: inherit;
-  text-align: left;
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.aw-example-card:hover {
-  border-color: var(--color-primary);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-sm);
-}
-
-.aw-example-icon {
-  font-size: 1.75rem;
+.smb-demo-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-btn);
+  background: var(--color-primary-soft, rgba(37, 99, 235, 0.1));
   color: var(--color-primary);
-  margin-bottom: var(--spacing-sm);
+  font-size: 1.2rem;
 }
 
-.aw-example-title {
-  margin-bottom: var(--spacing-xs);
+.smb-demo-text {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
-.aw-example-description {
+.smb-demo-title {
+  margin: 0 0 0.15rem;
+  font-size: 1.15rem;
+}
+
+.smb-demo-text p {
   margin: 0;
 }
 
-.aw-example-card-link::after {
-  content: "See how it works →";
-  display: block;
-  margin-top: var(--spacing-sm);
-  color: var(--color-primary);
-  font-weight: 600;
-  font-size: 0.9rem;
+.smb-demo-links {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .aw-example-card {
-    transition: none;
+@media (max-width: 640px) {
+  .smb-demo {
+    flex-wrap: wrap;
+    gap: 0.85rem 1rem;
   }
 
-  .aw-example-card:hover {
-    transform: none;
+  .smb-demo-text {
+    flex-basis: calc(100% - 44px - 1rem);
+  }
+
+  .smb-demo-links {
+    flex-basis: 100%;
   }
 }
 

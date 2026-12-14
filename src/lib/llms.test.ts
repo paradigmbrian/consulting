@@ -14,7 +14,7 @@ describe("buildLlmsTxt", () => {
     expect(text).toMatch(/[^\n]\n$/);
   });
 
-  it("lists both campaigns: services, prices, the use cases, nine demos and two contact links", () => {
+  it("lists both campaigns: services, prices, the two featured demos and two contact links", () => {
     // trimEnd: the file's own trailing newline is not part of the last section.
     const section = (heading: string): string[] =>
       text.trimEnd().split(`## ${heading}\n\n`)[1].split("\n\n")[0].split("\n");
@@ -24,8 +24,8 @@ describe("buildLlmsTxt", () => {
     expect(section("Small business services")).toHaveLength(4);
     // Three offers and the Team AI Session.
     expect(section("Small business pricing")).toHaveLength(4);
-    expect(section("Small business use cases")).toHaveLength(9);
-    expect(section("Interactive demos")).toHaveLength(9);
+    expect(section("Small business use cases")).toHaveLength(2);
+    expect(section("Interactive demos")).toHaveLength(2);
     expect(section("Contact")).toHaveLength(2);
   });
 

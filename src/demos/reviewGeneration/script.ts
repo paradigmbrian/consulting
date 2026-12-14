@@ -13,20 +13,20 @@ import type {
 } from "./types";
 
 export const business: Business = {
-  name: "Lumière Med Spa",
-  category: "Aesthetics & skincare",
-  ratingContext: "4.6★ on Google, and new bookings track that rating",
+  name: "Tall Pine Heating & Air",
+  category: "HVAC repair and install",
+  ratingContext: "4.6★ on Google, and new calls track that rating",
 };
 
 export const appointment: Appointment = {
   client: "Jenna Alvarez",
-  service: "HydraFacial",
-  provider: "Maya",
+  service: "AC repair",
+  provider: "Luis",
   timeLabel: "Today 1:30 PM",
 };
 
 export const request: ReviewRequest = {
-  body: "Hi Jenna! It was so lovely seeing you at Lumière today. How was your visit?",
+  body: "Hi Jenna, this is Tall Pine Heating & Air. Luis finished your AC repair today. How did it go?",
   delayLabel: "~2 hours later",
 };
 
@@ -34,16 +34,16 @@ export const replies: Record<ReplyKind, ClientReply> = {
   happy: {
     kind: "happy",
     name: "Jenna Alvarez",
-    service: "HydraFacial",
-    body: "Obsessed!! My skin is glowing and Maya was amazing",
+    service: "AC repair",
+    body: "Great. Luis was on time, found the bad part fast and the house was cool again in an hour.",
     sentiment: "positive",
     receivedLabel: "Replied 2h later",
   },
   unhappy: {
     kind: "unhappy",
     name: "Rachel K.",
-    service: "Dermal filler",
-    body: "It was fine. Front desk kept me waiting like 25 min though.",
+    service: "Furnace tune-up",
+    body: "It works. But the tech showed up almost 2 hours after the window you gave me.",
     sentiment: "negative",
     receivedLabel: "Replied 40m later",
   },
@@ -68,29 +68,29 @@ export const googleReview: GoogleReview = {
   clientName: "Jenna Alvarez",
   stars: 5,
   suggestedBody:
-    "Had the best HydraFacial with Maya at Lumière. My skin has never looked this good. Warm team, spotless space, and I already booked my next visit. Highly recommend!",
+    "Tall Pine fixed our AC the same day. Luis was on time, found the bad part fast and the house was cool again in an hour. Clear about the work and tidy. Would call them again.",
 };
 
 export const privateCatch: PrivateCatch = {
   clientName: "Rachel K.",
-  concern: "Long front-desk wait (~25 min)",
-  ownerAction: "Owner reaches out personally to apologize and comp her next visit",
+  concern: "Tech arrived almost 2 hours after the window",
+  ownerAction: "Owner calls her personally to apologize",
   alertLines: [
     "Rachel K. wasn't fully happy today",
-    "Issue: ~25-min front-desk wait",
+    "Issue: tech arrived almost 2 hours late",
     "She got the same review link as everyone",
-    "Suggested: personal text + a comp to make it right",
+    "Suggested: a personal call today",
   ],
 };
 
 export const results: ResultsSummary = {
   requestsSent: 42,
-  reviewsGained: 27,
+  reviewsGained: 9,
   ratingBefore: "4.6",
-  ratingAfter: "4.8",
+  ratingAfter: "4.7",
   ownerAlerts: 5,
   takeaway:
-    "27 new reviews in a month and the rating up to 4.8. The owner heard from 5 unhappy clients the same day, while there was still time to make it right.",
+    "42 customers asked, 9 new reviews in a month. The owner heard from 5 unhappy customers the same day, while there was still time to make it right.",
 };
 
 export const aiReasoning: Record<AiStep, AiReasoning> = {
@@ -99,8 +99,8 @@ export const aiReasoning: Record<AiStep, AiReasoning> = {
     title: "AI: reading the reply",
     lines: [
       "Reading Jenna's reply for tone and specifics.",
-      "Sentiment: clearly positive. 'Obsessed', 'glowing', names her provider.",
-      "Rule: every client who replies gets the Google review link.",
+      "Sentiment: clearly positive. 'Great', 'on time', names her tech.",
+      "Rule: every customer who replies gets the Google review link.",
       "Sending Jenna the one-tap link, with a draft in her own words.",
       "(A lukewarm or negative reply gets the same link, and also alerts the owner.)",
     ],
@@ -110,7 +110,7 @@ export const aiReasoning: Record<AiStep, AiReasoning> = {
     title: "AI: drafting the review",
     lines: [
       "Writing a short review in Jenna's own voice, not a template.",
-      "Working in the specifics she mentioned: HydraFacial, Maya, glowing skin.",
+      "Working in the specifics she mentioned: on time, the bad part, cool in an hour.",
       "Keeping it honest and natural, no exaggeration.",
       "Attaching a one-tap link so posting takes five seconds.",
     ],

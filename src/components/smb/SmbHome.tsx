@@ -7,7 +7,7 @@ import SmbOffers from "./SmbOffers";
 import SmbPains from "./SmbPains";
 import SmbSteps from "./SmbSteps";
 import SmbWontDo from "./SmbWontDo";
-import UseCaseGrid from "./UseCaseGrid";
+import DemoList from "./DemoList";
 
 /**
  * The small business home: /small-business always, and "/" while small
@@ -21,7 +21,7 @@ const SmbHome = () => (
     <SmbSteps />
     <SmbOffers />
     <SmbWontDo />
-    <UseCaseGrid />
+    <DemoList />
     <SmbAbout />
     <SmbFaq faq={smbFaq} />
     <SmbFinalCta />
