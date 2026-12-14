@@ -18,15 +18,17 @@
   background-size: 22px 22px;
 }
 
-/* Top bar */
+/* Top bar: a dark "ink" band, like the site header (2026-12 restyle). The
+   step content below stays on a light ground. */
 .demo-topbar {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  padding: 0.6rem 1rem;
-  border-bottom: 1px solid var(--demo-border);
-  background: var(--demo-surface);
+  padding: 0.7rem 1.25rem;
+  border-bottom: 1px solid var(--ink-line-soft);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .demo-topbar-heading {
@@ -41,13 +43,15 @@
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-primary);
+  color: var(--on-ink-label);
   font-weight: 600;
 }
 
 .demo-title {
   margin: 0;
+  font-family: var(--font-display);
   font-size: 1.15rem;
+  color: var(--on-ink-strong);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -55,7 +59,7 @@
 
 .demo-stage-count {
   font-size: 0.8rem;
-  color: var(--demo-muted);
+  color: var(--on-ink-muted);
   white-space: nowrap;
 }
 
@@ -72,31 +76,30 @@
   gap: 0.4rem;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  background: var(--demo-accent-soft);
-  border: 1px solid var(--demo-accent);
-  color: var(--demo-accent-bright);
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  color: var(--on-ink-label);
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 0 12px var(--demo-accent-glow);
 }
 
 .demo-cta {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
-  background: var(--demo-accent);
-  color: var(--demo-on-accent);
+  /* Amber on a dark ground, like every call button on the site. */
+  background: var(--color-warm);
+  color: var(--warm-ink);
   padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
-  font-weight: 600;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 4px 16px var(--demo-accent-glow);
 }
 
 .demo-cta:hover {
-  background: var(--demo-accent-deep);
-  color: var(--demo-on-accent);
+  background: var(--color-warm-dark);
+  color: var(--warm-ink);
   transform: translateY(-1px);
 }
 
@@ -110,17 +113,17 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.35rem 0.7rem;
-  border: 1px solid var(--demo-border);
-  border-radius: 0.5rem;
-  color: var(--demo-muted);
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius-btn);
+  color: var(--on-ink-soft);
   font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .demo-back:hover {
-  border-color: var(--demo-accent);
-  color: var(--demo-accent-bright);
+  border-color: var(--on-ink-label);
+  color: var(--on-ink-strong);
 }
 
 /* Body: rail + content */
@@ -143,7 +146,7 @@
   flex-direction: column;
   background: var(--demo-surface);
   border: 1px solid var(--demo-border);
-  border-radius: 1rem;
+  border-radius: var(--radius-panel);
   box-shadow: var(--demo-shadow);
   overflow: hidden;
 }
@@ -172,6 +175,7 @@
 }
 
 .demo-stage-title {
+  font-family: var(--font-display);
   font-size: 1.25rem;
   margin: 0;
 }
@@ -192,9 +196,9 @@
 /* Footer nav */
 .demo-footer {
   flex: 0 0 auto;
-  padding: 0.6rem 1rem;
-  border-top: 1px solid var(--demo-border);
-  background: var(--demo-surface);
+  padding: 0.7rem 1.25rem;
+  border-top: 1px solid var(--ink-line-soft);
+  background: var(--ink);
 }
 
 .demo-nav {
@@ -206,7 +210,7 @@
 
 .demo-btn {
   padding: 0.6rem 1.25rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-btn);
   font-weight: 600;
   font-size: 0.95rem;
 }
@@ -218,22 +222,24 @@
 
 .demo-btn-ghost {
   background: transparent;
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
+  color: var(--on-ink);
+  border: 1px solid var(--ink-line);
 }
 
 .demo-btn-ghost:hover:not(:disabled) {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  border-color: var(--on-ink-label);
+  color: var(--on-ink-strong);
 }
 
+/* The footer is a dark band too, so "Next" is amber. */
 .demo-btn-primary {
-  background: var(--demo-accent);
-  color: var(--demo-on-accent);
+  background: var(--color-warm);
+  color: var(--warm-ink);
+  font-weight: 700;
 }
 
 .demo-btn-primary:hover:not(:disabled) {
-  background: var(--demo-accent-deep);
+  background: var(--color-warm-dark);
 }
 
 /* Stacked layout: unlock the viewport frame below 968px */
@@ -272,7 +278,14 @@
     padding: 1rem;
   }
 
+  /* Three buttons on one row on a phone. */
   .demo-nav {
-    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .demo-btn {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
   }
 }
