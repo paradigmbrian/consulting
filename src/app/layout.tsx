@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import JsonLd from "@/components/JsonLd";
-import { HOME_DESCRIPTION, HOME_TITLE, SITE_SHORT_NAME, SITE_URL } from "@/data/site";
+import { activeCampaign, campaigns } from "@/data/campaign";
+import { SITE_SHORT_NAME, SITE_URL } from "@/data/site";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "../index.css";
 
@@ -17,8 +18,8 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: HOME_TITLE, template: `%s | ${SITE_SHORT_NAME}` },
-  description: HOME_DESCRIPTION,
+  title: { default: campaigns[activeCampaign].homeTitle, template: `%s | ${SITE_SHORT_NAME}` },
+  description: campaigns[activeCampaign].homeDescription,
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48 32x32 16x16", type: "image/x-icon" },

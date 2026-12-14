@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { campaignAnchor } from "../data/campaign";
 import Link from "next/link";
 import { FaCoins, FaCompass, FaShieldAlt } from "react-icons/fa";
 import { PRIVACY_PATH, PRIVACY_TITLE } from "../data/privacy";
@@ -43,7 +44,7 @@ const Scorecard = () => (
             </p>
             <p className="su-hero-note">
               Built by an engineer who ships AI in production.{" "}
-              <Link href="/#about" className="su-hero-link">
+              <Link href={campaignAnchor("startup", "about")} className="su-hero-link">
                 About {SITE_SHORT_NAME}
               </Link>
             </p>

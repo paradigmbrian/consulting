@@ -2,34 +2,31 @@ import Link from "next/link";
 import { HiLightBulb } from "react-icons/hi";
 import { FaCalendarAlt } from "react-icons/fa";
 import { BLOG_PATH, BLOG_TITLE } from "../data/blog";
-import { publishedServices, servicePath } from "../data/services";
+import { campaignHome, campaigns, navFor, type Campaign } from "../data/campaign";
 import { publishedPosts } from "../lib/blog/posts";
-import { CALENDLY_URL, CTA_LABEL } from "../data/site";
 import "./Header.css";
 
-const Header = () => {
+/**
+ * The header of one campaign. Which campaign a page shows is decided by the
+ * layout of its route group in app/(site)/, not here: see data/campaign.ts.
+ */
+const Header = ({ campaign }: { campaign: Campaign }) => {
+  const { callUrl, callLabel, callShortLabel } = campaigns[campaign];
   return (
     <header className="site-header">
       <div className="container site-header-inner">
-        <Link href="/" className="site-header-brand">
+        <Link href={campaignHome(campaign)} className="site-header-brand">
           <HiLightBulb className="site-header-brand-icon" />
           <span className="site-header-brand-text">Paradigm Shift</span>
         </Link>
         <nav className="site-header-nav">
-          {publishedServices.map((service) => (
-            <Link
-              key={service.slug}
-              href={servicePath(service.slug)}
-              className="site-header-link"
-            >
-              {service.label}
+          {navFor(campaign).map((item) => (
+            <Link key={item.href} href={item.href} className="site-header-link">
+              {item.label}
             </Link>
           ))}
-          <Link href="/#about" className="site-header-link">
-            About
-          </Link>
-          {/* Only once a post is live: a draft never puts "Blog" in the nav. */}
-          {publishedPosts().length > 0 && (
+          {/* Startup only, and only once a post is live: a draft never puts "Blog" in the nav. */}
+          {campaign === "startup" && publishedPosts().length > 0 && (
             <Link href={BLOG_PATH} className="site-header-link">
               {BLOG_TITLE}
             </Link>
@@ -37,15 +34,15 @@ const Header = () => {
           {/* One CTA. Narrow screens show the short label; the accessible name
               is always the full one. */}
           <a
-            href={CALENDLY_URL}
+            href={callUrl}
             className="site-header-cta"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={CTA_LABEL}
+            aria-label={callLabel}
           >
             <FaCalendarAlt className="site-header-cta-icon" aria-hidden="true" />
-            <span className="site-header-cta-full">{CTA_LABEL}</span>
-            <span className="site-header-cta-short">Book a call</span>
+            <span className="site-header-cta-full">{callLabel}</span>
+            <span className="site-header-cta-short">{callShortLabel}</span>
           </a>
         </nav>
       </div>

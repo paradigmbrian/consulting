@@ -24,7 +24,7 @@
  * /scorecard, /blog: always the startup header), Stripe links, Calendly
  * events, prices or copy. Nothing from either campaign is ever deleted.
  */
-import { SCORECARD_PATH } from "./scorecard";
+import { SCORECARD_NAV_LABEL, SCORECARD_PATH } from "./scorecard";
 import { publishedServices, servicePath } from "./services";
 import {
   CALENDLY_URL,
@@ -54,6 +54,8 @@ export interface CampaignConfig {
   homePath: string;
   /** Header links before "About", which navFor() adds. */
   nav: NavItem[];
+  /** Footer links before "About": the same pages under their full names. */
+  footerNav: NavItem[];
   /** The free call: the header button and every "book a call" button of the campaign. */
   callUrl: string;
   callLabel: string;
@@ -62,6 +64,7 @@ export interface CampaignConfig {
   footerTagline: string;
   /** The campaign's free scorecard, or null when it has none yet. */
   scorecardPath: string | null;
+  scorecardLabel: string | null;
   /** The whole <title> of the home page (no site suffix is added). */
   homeTitle: string;
   homeDescription: string;
@@ -81,12 +84,19 @@ export const campaigns: Record<Campaign, CampaignConfig> = {
       { label: "Watch Plan", href: WATCH_PLAN_PATH },
       { label: "Use cases", href: `${SMALL_BUSINESS_PATH}#use-cases` },
     ],
+    footerNav: [
+      { label: "Lead Leak Check", href: LEAD_LEAK_CHECK_PATH },
+      { label: "Lead Catch Setup", href: LEAD_CATCH_SETUP_PATH },
+      { label: "Watch Plan", href: WATCH_PLAN_PATH },
+      { label: "Use cases", href: `${SMALL_BUSINESS_PATH}#use-cases` },
+    ],
     callUrl: LEAD_CALL_URL,
     callLabel: SMB_CTA_LABEL,
     callShortLabel: "Book a call",
     footerTagline: "Lead capture for Texas contractors, from an engineer who ships it.",
     // The small business scorecard comes later: give its path here when it exists.
     scorecardPath: null,
+    scorecardLabel: null,
     homeTitle: "Catch the calls and leads you miss · Paradigm Shift",
     homeDescription:
       "We count the calls and leads your business misses, set up a fix on the tools you already use, and watch it so it doesn't quietly break. For Texas contractors.",
@@ -97,11 +107,13 @@ export const campaigns: Record<Campaign, CampaignConfig> = {
     key: "startup",
     homePath: STARTUPS_PATH,
     nav: publishedServices.map((s) => ({ label: s.label, href: servicePath(s.slug) })),
+    footerNav: publishedServices.map((s) => ({ label: s.name, href: servicePath(s.slug) })),
     callUrl: CALENDLY_URL,
     callLabel: CTA_LABEL,
     callShortLabel: "Book a call",
     footerTagline: "AI strategy for startups, from an engineer who ships it.",
     scorecardPath: SCORECARD_PATH,
+    scorecardLabel: SCORECARD_NAV_LABEL,
     homeTitle: HOME_TITLE,
     homeDescription: HOME_DESCRIPTION,
     ogHomeTitle: "AI strategy for startups, from an engineer who ships it",
@@ -135,3 +147,17 @@ export const navFor = (campaign: Campaign, active: Campaign = activeCampaign): N
   ...campaigns[campaign].nav,
   { label: "About", href: campaignAnchor(campaign, "about", active) },
 ];
+
+/**
+ * The footer's page links: the campaign's pages, About, and its scorecard when
+ * it has one. The footer itself adds the blog, the call, the other campaign
+ * and the legal pages.
+ */
+export const footerLinksFor = (campaign: Campaign, active: Campaign = activeCampaign): NavItem[] => {
+  const { footerNav, scorecardPath, scorecardLabel } = campaigns[campaign];
+  return [
+    ...footerNav,
+    { label: "About", href: campaignAnchor(campaign, "about", active) },
+    ...(scorecardPath && scorecardLabel ? [{ label: scorecardLabel, href: scorecardPath }] : []),
+  ];
+};

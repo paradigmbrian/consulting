@@ -5,7 +5,6 @@ import { servicePath, type Service } from "../data/services";
 import { smallBusiness } from "../data/smallBusiness";
 import {
   COMPANY_LINKEDIN_URL,
-  HOME_DESCRIPTION,
   OWNER_NAME,
   SITE_NAME,
   SITE_SHORT_NAME,
@@ -120,7 +119,8 @@ export const organizationJsonLd = (): JsonLd => ({
   alternateName: SITE_SHORT_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/favicon/ps-favicon-512.png`,
-  description: HOME_DESCRIPTION,
+  // What the company sells right now: the active campaign's line.
+  description: campaigns[activeCampaign].homeDescription,
   sameAs: [COMPANY_LINKEDIN_URL],
   founder: { "@id": PERSON_ID },
 });

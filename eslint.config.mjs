@@ -24,6 +24,8 @@ export default defineConfig([
   globalIgnores([
     ".next/**",
     "out/**",
+    // A stale build folder from before the Next migration, on some machines.
+    "dist/**",
     "next-env.d.ts",
     "public/**",
     "playwright-report/**",

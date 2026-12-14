@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import NotFound from "@/components/NotFound";
+import { activeCampaign } from "@/data/campaign";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -11,11 +12,11 @@ export const metadata: Metadata = {
 export default function NotFoundPage() {
   return (
     <>
-      <Header />
+      <Header campaign={activeCampaign} />
       <main>
         <NotFound />
       </main>
-      <Footer />
+      <Footer campaign={activeCampaign} />
     </>
   );
 }

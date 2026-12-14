@@ -3,6 +3,7 @@ import {
   activeCampaign,
   campaignHome,
   campaigns,
+  footerLinksFor,
   navFor,
   otherCampaign,
 } from "./campaign";
@@ -100,5 +101,30 @@ describe("campaign config", () => {
     const text = JSON.stringify(campaigns.smb);
     expect(text).not.toContain("—");
     expect(text).not.toContain("10+");
+  });
+});
+
+describe("footer links", () => {
+  it("lists the small business pages, with no scorecard", () => {
+    expect(footerLinksFor("smb", "smb")).toEqual([
+      { label: "Lead Leak Check", href: "/lead-leak-check" },
+      { label: "Lead Catch Setup", href: "/lead-catch-setup" },
+      { label: "Watch Plan", href: "/watch-plan" },
+      { label: "Use cases", href: "/small-business#use-cases" },
+      { label: "About", href: "/#about" },
+    ]);
+  });
+
+  it("keeps today's startup links, the scorecard included", () => {
+    expect(footerLinksFor("startup", "startup")).toEqual([
+      { label: "14-Day AI Strategy Sprint", href: "/services/ai-strategy-sprint" },
+      { label: "Fractional AI Lead", href: "/services/fractional-ai-lead" },
+      { label: "About", href: "/#about" },
+      { label: "Free AI Scorecard", href: "/scorecard" },
+    ]);
+  });
+
+  it("points About at the campaign's own route while it is inactive", () => {
+    expect(footerLinksFor("startup", "smb")[2]).toEqual({ label: "About", href: "/startups#about" });
   });
 });

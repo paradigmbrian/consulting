@@ -1,5 +1,5 @@
 import { FaCalendarAlt } from "react-icons/fa";
-import { CALENDLY_URL, CTA_LABEL } from "../data/site";
+import { campaigns, type Campaign } from "../data/campaign";
 import "./startup/startup.css";
 
 interface BookCallButtonProps {
@@ -9,15 +9,22 @@ interface BookCallButtonProps {
   /**
    * Only for the two places where the call stands in for a buy button: the
    * Build Project ("Talk to me first") and a booked Lead Plus ("Join the
-   * waitlist"). Every other button keeps CTA_LABEL.
+   * waitlist"). Every other button keeps the campaign's call label.
    */
   label?: string;
+  /** Whose free call this is. Startup sections leave it out. */
+  campaign?: Campaign;
 }
 
-/** The free call. The label and the URL come from data/site.ts. */
-const BookCallButton = ({ size = "default", tone = "blue", label = CTA_LABEL }: BookCallButtonProps) => (
+/** The free call. The label and the URL come from the campaign (data/campaign.ts). */
+const BookCallButton = ({
+  size = "default",
+  tone = "blue",
+  campaign = "startup",
+  label = campaigns[campaign].callLabel,
+}: BookCallButtonProps) => (
   <a
-    href={CALENDLY_URL}
+    href={campaigns[campaign].callUrl}
     className={["su-btn", size === "large" && "su-btn-large", tone === "amber" && "su-btn-amber"]
       .filter(Boolean)
       .join(" ")}
