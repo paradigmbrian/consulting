@@ -15,7 +15,7 @@ const DemoList = () => (
       <div className="su-inner">
         <p className="su-eyebrow">Demos</p>
         <h2 className="su-title">See it work before you commit</h2>
-        <p className="su-lede">
+        <p className="su-lede smb-demos-lede">
           Two working demos, each on a made-up contractor. Click through every step.
         </p>
         <ul className="smb-demos su-body">
@@ -27,14 +27,24 @@ const DemoList = () => (
                   <Icon />
                 </span>
                 <div className="smb-demo-text">
-                  <h3 className="smb-demo-title">{workflow.label}</h3>
+                  <h3 className="smb-demo-title">
+                    <Link href={workflowPath(workflow.slug)}>{workflow.label}</Link>
+                  </h3>
                   <p>{workflow.cardSummary}</p>
                 </div>
                 <div className="smb-demo-links">
-                  <Link href={workflowDemoPath(workflow.slug)} className="su-btn">
+                  <Link
+                    href={workflowDemoPath(workflow.slug)}
+                    className="su-btn"
+                    aria-label={`Try the demo: ${workflow.label}`}
+                  >
                     Try the demo
                   </Link>
-                  <Link href={workflowPath(workflow.slug)} className="su-text-link">
+                  <Link
+                    href={workflowPath(workflow.slug)}
+                    className="su-text-link"
+                    aria-label={`How it works: ${workflow.label}`}
+                  >
                     How it works
                   </Link>
                 </div>

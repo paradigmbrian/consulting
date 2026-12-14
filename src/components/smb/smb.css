@@ -116,6 +116,18 @@
 }
 
 /* ---- Demos: one row each, divided by a line (not cards) ---- */
+/* One line on a wide screen, with air under the headline. */
+.smb-demos-lede {
+  max-width: 44em;
+  margin-top: 1rem;
+}
+
+/* Capped so a button never sits far from the text it belongs to. */
+.smb-demos,
+.smb-later {
+  max-width: 800px;
+}
+
 .smb-demos {
   list-style: none;
   margin-left: 0;
@@ -152,6 +164,17 @@
 .smb-demo-title {
   margin: 0 0 0.15rem;
   font-size: 1.15rem;
+}
+
+.smb-demo-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.smb-demo-title a:hover,
+.smb-demo-title a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .smb-demo-text p {
@@ -194,8 +217,15 @@
   padding: 0.4rem 0;
 }
 
+/* Quiet on purpose: these are not what the page sells. */
 .smb-later-list a {
+  color: var(--color-text);
   font-weight: 600;
+  text-decoration: none;
+}
+
+.smb-later-list a:hover,
+.smb-later-list a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }

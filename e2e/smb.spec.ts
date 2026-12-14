@@ -55,6 +55,28 @@ test.describe("content", () => {
       await expect(main.locator("#demos .smb-demo-title")).toHaveText(DEMOS);
       await expect(main.locator("#demos").getByRole("link", { name: "Try the demo" })).toHaveCount(2);
       await expect(main.locator("#demos")).toContainText("Asks every customer how the job went");
+      // The row title is the link to the use-case page, and every repeated
+      // link names its use case for a screen reader.
+      const titles = main.locator("#demos .smb-demo-title a");
+      await expect(titles).toHaveText(DEMOS);
+      await expect(titles.first()).toHaveAttribute("href", "/small-business/missed-call-text-back");
+      for (const name of DEMOS) {
+        await expect(main.locator(`#demos a[aria-label="Try the demo: ${name}"]`)).toHaveCount(1);
+        await expect(main.locator(`#demos a[aria-label="How it works: ${name}"]`)).toHaveCount(1);
+      }
+      // The add-ons are quiet: body colour, no underline until hover.
+      const laterLink = main.locator("#demos .smb-later-list a").first();
+      const style = await laterLink.evaluate((a) => {
+        const cs = getComputedStyle(a);
+        return { color: cs.color, line: cs.textDecorationLine, body: getComputedStyle(document.body).color };
+      });
+      expect(style.line).toBe("none");
+      expect(style.color).toBe(style.body);
+      if ((page.viewportSize()?.width ?? 0) >= 1200) {
+        const box = await main.locator("#demos .smb-demos").boundingBox();
+        expect(box?.width).toBeLessThanOrEqual(800);
+      }
+      await expect(main.locator("#demos")).toContainText("Welcome, paperwork, and scheduling handled");
       // The other seven are a plain list of add-ons, not cards.
       const later = main.locator("#demos .smb-later");
       await expect(later.locator("h3")).toHaveText("Later, once the basics work");

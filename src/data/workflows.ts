@@ -491,7 +491,7 @@ export const workflows: Workflow[] = [
     slug: "new-customer-onboarding",
     label: "New customer welcome",
     icon: FaUserPlus,
-    cardSummary: "Welcome, docs, and scheduling handled",
+    cardSummary: "Welcome, paperwork, and scheduling handled",
     hasDemo: true,
     published: true,
     hero: {
