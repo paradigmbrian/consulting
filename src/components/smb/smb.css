@@ -240,6 +240,18 @@
     columns: 1;
   }
 
+  /* A 44px tap target for each name; the line under it sits close. */
+  .smb-later-list li {
+    padding: 0 0 0.35rem;
+  }
+
+  .smb-later-list a {
+    display: inline-flex;
+    align-items: flex-end;
+    min-height: 44px;
+    padding-bottom: 0.15rem;
+  }
+
   .smb-demo {
     flex-wrap: wrap;
     gap: 0.85rem 1rem;
@@ -336,4 +348,11 @@
 /* The hero's button sits in a .su-pay block; the note follows it. */
 .su-hero-text .su-pay {
   align-items: flex-start;
+}
+
+/* The hero card's big line is a phrase, not a price: smaller than a figure. */
+.smb-hero-card .smb-hero-card-headline {
+  font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }

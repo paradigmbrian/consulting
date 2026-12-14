@@ -13,7 +13,11 @@ describe("small business home copy", () => {
     expect(hero.eyebrow).toBe("For Texas HVAC, plumbing and electrical contractors");
     expect(hero.title).toBe("Catch the calls and leads you miss while you're on a job");
     expect(hero.secondaryLabel).toBe("See the $500 Lead Leak Check");
-    expect(heroCard.body).toContain("Your own numbers in two weeks");
+    // Brian, 14 Dec 2026: no big price on the card; the button states it.
+    expect(heroCard).toEqual({
+      headline: "Your own numbers in two weeks",
+      body: "Missed calls, slow replies, leads nobody answered. Credited if you go ahead. 30-day money-back.",
+    });
   });
 
   it("has four pains and four things we won't do", () => {

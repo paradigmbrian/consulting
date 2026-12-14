@@ -34,11 +34,12 @@ src/
       (smb)/            # Always the small business header and footer
         small-business/…  # the small business home + [slug] use-case pages
         lead-leak-check/, lead-catch-setup/, watch-plan/   # the three offer pages
+      (active)/blog/page.tsx  # /blog, the LIST page: follows the switch (see below)
       (startup)/        # Always the startup header and footer
         startups/         # /startups — the startup home
         services/…        # ai-strategy-sprint, fractional-ai-lead
         scorecard/        # /scorecard — the free Startup AI Scorecard (an embedded Tally form)
-        blog/             # /blog (list), /blog/[slug] (post), /blog/rss.xml
+        blog/             # /blog/[slug] (post), /blog/rss.xml
     small-business/[slug]/demo/page.tsx
                       # OUTSIDE (site) on purpose — demos are full-bleed
     og/[name]/route.tsx   # build-time Open Graph PNGs (out/og/<name>.png)
@@ -145,12 +146,27 @@ any statistic.
   or claims revenue (`demos/missedCallTextBack/script.test.ts`), which matches "What we
   won't do". Demo results must stay near the research figures (about 15 to 26 reviews
   per 100 requests).
-- **Reviews are never gated** (Brian, 14 Dec 2026): in the review use case and its demo
-  every customer gets the same Google review link; an unhappy reply ALSO alerts the owner.
+- **Every automatic message says it is automatic** (Brian, 14 Dec 2026): the missed-call
+  first text names "Summit Air & Plumbing's automatic text line", in the demo and on
+  the page, to match the home FAQ. `demos/missedCallTextBack/script.test.ts` pins it.
+- **Reviews are never gated** (Brian, 14 Dec 2026): the Google review link is in the
+  FIRST text, so a customer who never replies has it too. A reply gets a thank-you with
+  no second link; an unhappy reply ALSO alerts the owner the same day.
   Nothing is written for the customer: no draft review, on the page or in the demo. The
   review page carries no statistics.
   `demos/reviewGeneration/script.test.ts` pins this. Never write copy that steers an
   unhappy customer away from a public review.
+- **Add-on use cases never show AI booking or quoting** (Brian, 14 Dec 2026). Every demo
+  is a made-up trade business (Summit Air & Plumbing, Voltline Electric, Rapid Flow
+  Plumbing). A message to a customer is one the owner or office approved or set up in
+  advance; a reply goes to the office and a person books. The weekly report goes to
+  the owner only. `e2e/smb.spec.ts` fails on any other industry's words.
+- **The home hero card shows no big price** (Brian, 14 Dec 2026): its large line is
+  `heroCard.headline`; the price is on the button.
+- **The blog list page follows the switch** (Brian, 14 Dec 2026): `/blog` wears the
+  active campaign's header and footer, and `blogFor()` in `data/campaign.ts` gives its
+  intro (also the meta description, RSS description and `llms.txt` line) and its
+  no-posts line. Post pages stay with the startup campaign.
 - **Server components by default.** Only the nine demo entry components,
   `startup/TallyEmbed.tsx` (the scorecard form) and four small blog pieces
   (`blog/CopyButton`, `YouTube`, `ChartLazy`, `ChartPlot`) carry `"use client"`. A marketing component that needs a hook or an event handler is a design

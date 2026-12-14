@@ -4,14 +4,27 @@ import { test, expect } from "@playwright/test";
 // at all. These tests pin what a visitor must NOT see until a post is live.
 // The style-guide draft itself is tested in e2e/blog-drafts/ (its own build).
 
-test("the blog list shows the coming-soon note and a link to the scorecard", async ({ page }) => {
+// The list page follows the active campaign (small business today): its copy
+// and its call button talk to contractors (Brian, 14 Dec 2026).
+test("the blog list shows the coming-soon note and talks to contractors", async ({ page }) => {
   await page.goto("/blog");
   await expect(page.locator("h1")).toHaveText("Blog");
   await expect(
-    page.getByText("Plain-English notes on AI strategy, AI costs, and seeing inside your AI, for startup founders and CTOs."),
+    page.getByText(
+      "Plain-English notes on catching more calls and leads, AI answering that doesn't embarrass you, and what it all costs. For Texas contractors.",
+    ),
   ).toBeVisible();
   await expect(page.getByText("First post coming soon")).toBeVisible();
-  await expect(page.locator(".blog-empty a")).toHaveAttribute("href", "/scorecard");
+  await expect(page.locator(".blog-empty a")).toHaveAttribute("href", "/#demos");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    "Plain-English notes on catching more calls and leads, AI answering that doesn't embarrass you, and what it all costs. For Texas contractors.",
+  );
+  await expect(page.getByRole("banner").getByRole("link", { name: /Book a/ })).toHaveAttribute(
+    "href",
+    "https://calendly.com/brian-paradigmshiftdev/free-20-minute-lead-call",
+  );
+  expect(await page.content()).not.toMatch(/for startup founders|ai-strategy-call/);
   await expect(page.locator(".blog-card")).toHaveCount(0);
 });
 

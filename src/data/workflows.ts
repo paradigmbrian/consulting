@@ -80,7 +80,7 @@ export const workflows: Workflow[] = [
     metaDescription:
       "Miss a call and it texts the caller back in seconds, gets the details and alerts you to call back, so leads stop dialing the next company on the list.",
     demoDescription:
-      "Click through the Missed-Call Text-Back automation on a made-up business: the missed call, the reply and the owner alert. No signup, nothing to install.",
+      "Demo: text back the calls you miss. Click through the missed call, the reply and the owner alert on a made-up business. No signup, nothing to install.",
     stats: [],
     painPoints: [
       "You're on a job, the phone rings, and there's nobody in the office to answer it.",
@@ -123,7 +123,7 @@ export const workflows: Workflow[] = [
     faq: [
       {
         q: "Will customers know they're texting a robot?",
-        a: "The thread is written in your voice, and it never pretends to be a person sitting in your office. Most callers just want to know that someone got the message, and that's what they get. It never quotes a price or promises a time. Every conversation is handed to you in full.",
+        a: "Yes. The first text says it's an automatic text line, and every reply says a person will call back. It never pretends to be someone in your office, and it never quotes a price or promises a time.",
       },
       {
         q: "Does this replace my answering service?",
@@ -179,12 +179,12 @@ export const workflows: Workflow[] = [
       headline:
         "Your best work is invisible to the person deciding whether to call you",
       subhead:
-        "Plenty of happy customers just get on with their day, and the review never gets written. The unhappy ones are often motivated enough to post without being asked. This asks every customer how it went, gives every one of them the link to your Google page, and tells you the same day when a reply is unhappy, while there's still a problem you can fix.",
+        "Plenty of happy customers just get on with their day, and the review never gets written. The unhappy ones are often motivated enough to post without being asked. This asks every customer how the job went, with your Google review link in the same text, and alerts you the same day when someone is unhappy, while there's still a problem you can fix.",
     },
     metaDescription:
-      "Asks every customer how the job went, sends every one of them your Google review link, and alerts you the same day when a reply is unhappy.",
+      "Asks every customer how the job went, with your Google review link in the same text, and alerts you the same day when someone is unhappy.",
     demoDescription:
-      "Click through the Review Generation automation on a made-up business: the ask, the review link every customer gets, and the owner alert. No signup.",
+      "Demo: ask every customer for a review. Click through the ask with the review link in it, the thank-you and the owner alert on a made-up business. No signup.",
     stats: [],
     painPoints: [
       "You know the job went well. The customer said so at the door, and the review never appeared.",
@@ -201,7 +201,7 @@ export const workflows: Workflow[] = [
       {
         title: "They get asked while it's fresh",
         description:
-          "A short text asks how the visit went: a real question in your voice, not a link demanding stars. It goes out once the customer has had a chance to look at the work, and it goes to everyone.",
+          "One short text asks how the visit went, in your voice, and carries the link to your Google page. It goes out once the customer has had a chance to look at the work, and it goes to everyone.",
       },
       {
         title: "The reply gets read, not counted",
@@ -209,14 +209,14 @@ export const workflows: Workflow[] = [
           "An AI-assisted step reads what they actually wrote: the tone, and the specifics they mention. It doesn't decide who gets asked for a review, because everyone does. It decides whether you need to hear about this one today.",
       },
       {
-        title: "Every customer gets the review link",
+        title: "A reply gets a thank-you",
         description:
-          "Whatever they said, the next text carries a link straight to your Google review box. Nobody is filtered out and nobody is steered away.",
+          "Everyone already has the link from the first text, so nothing more is asked of them. Nobody is filtered out and nobody is steered away.",
       },
       {
         title: "An unhappy reply also reaches you",
         description:
-          "A lukewarm or negative reply gets the same link as everyone else. It also sends you an alert the same day, with who said it and what went wrong, while there's still time to make it right. What they post is still up to them.",
+          "A customer who replies unhappy already has the same link as everyone else. The reply sends you an alert the same day, with who said it and what went wrong, while there's still time to make it right. What they post is still up to them.",
       },
       {
         title: "You see what it actually did",
@@ -227,7 +227,7 @@ export const workflows: Workflow[] = [
     faq: [
       {
         q: "Isn't this filtering out the bad reviews? Doesn't Google ban that?",
-        a: "Google's rule is against selective solicitation: asking only the customers you expect to be happy, or discouraging the unhappy ones from posting. This does neither. Every customer who has a job done gets asked how it went, and every customer gets the same link to your Google page, whatever they said. The only difference an unhappy reply makes is that you get an alert the same day, so you can put the problem right. What they write, and whether they write it, stays up to them.",
+        a: "Google's rule is against selective solicitation: asking only the customers you expect to be happy, or discouraging the unhappy ones from posting. This does neither. The link to your Google page goes out in the first text, to every customer who has a job done, whatever they say next and whether or not they reply. The only difference an unhappy reply makes is that you get an alert the same day, so you can put the problem right. What they write, and whether they write it, stays up to them.",
       },
       {
         q: "Are you writing fake reviews for me?",
@@ -235,7 +235,7 @@ export const workflows: Workflow[] = [
       },
       {
         q: "Won't my customers find being asked annoying?",
-        a: "It's a short text after the job, and it stops there, with no chasing afterwards. It reads as a question about the work rather than a demand for stars, and the ones who don't want to answer simply don't.",
+        a: "It's one short text after the job, and it stops there, with no chasing afterwards. It asks about the work first, and the ones who don't want to answer simply don't.",
       },
       {
         q: "What if my scheduling software already does review requests?",
@@ -257,15 +257,15 @@ export const workflows: Workflow[] = [
         },
         {
           eyebrow: "The ask",
-          title: "A real question, in your voice, at the right moment",
-          body: "A short text asks how it went, in your words, not a link demanding stars. It reaches everyone, once they've had a chance to see the work.",
+          title: "One text, in your voice, with the link in it",
+          body: "A short text asks how it went, in your words, and carries your Google review link. It reaches everyone, once they've had a chance to see the work.",
           snippet: "thread",
           flip: true,
         },
         {
           eyebrow: "The routing",
-          title: "Everyone gets the link. You hear about the unhappy ones",
-          body: "An AI step reads what they actually wrote. Every customer gets the same one-tap review link. An unhappy reply also alerts you, while there's still time to make it right.",
+          title: "Everyone has the link. You hear about the unhappy ones",
+          body: "Everyone already has the link. An AI step reads replies only to spot an unhappy customer, so you hear the same day, while there's still time to make it right.",
           snippet: "route",
         },
       ],
@@ -287,7 +287,7 @@ export const workflows: Workflow[] = [
     metaDescription:
       "Picks out the past customers who are actually due for work, gives each one a reason that fits their last job, and contacts only them. No blast discounts.",
     demoDescription:
-      "Click through the Win-Back Campaigns automation on a made-up business: who gets picked, what they are sent and why. No signup, nothing to install.",
+      "Demo: bring back past customers. Click through who gets picked, what they are sent and why, on a made-up business. No signup, nothing to install.",
     stats: [],
     painPoints: [
       "You have years of customers in your invoicing software and no way to tell which of them are due for work again.",
@@ -309,7 +309,7 @@ export const workflows: Workflow[] = [
       {
         title: "Each group gets a reason that fits them",
         description:
-          "Someone overdue for routine service doesn't need the same message as someone who had a big job done and never booked the follow-up. The copy is drafted per group, in your voice, with one clear next step and an easy way out.",
+          "Someone overdue for routine service doesn't need the same message as someone who had a big job done and never booked the follow-up. The message is drafted per group, in your voice, with one clear next step and an easy way out. You approve it before anything goes out.",
       },
       {
         title: "It goes out to the shortlist, not the list",
@@ -319,7 +319,7 @@ export const workflows: Workflow[] = [
       {
         title: "Replies turn into jobs on the calendar",
         description:
-          "When someone answers, the thread handles the back-and-forth and books against your real availability. Anything it can't handle cleanly comes to you with the whole conversation attached.",
+          "When someone answers, the reply goes to your office with the whole conversation attached. A person calls and books the visit.",
       },
       {
         title: "You see what it actually recovered",
@@ -361,7 +361,7 @@ export const workflows: Workflow[] = [
         {
           eyebrow: "The message",
           title: "Each group gets a reason that fits them",
-          body: "An overdue routine customer doesn't get the same message as someone who never booked the follow-up on a big job. The offer and the copy are drafted per group, in your voice, with one clear next step.",
+          body: "An overdue routine customer doesn't get the same message as someone who never booked the follow-up on a big job. The message is drafted per group, in your voice, with one clear next step. You set the offer and approve the message before it goes.",
           snippet: "offer",
           flip: true,
         },
@@ -390,7 +390,7 @@ export const workflows: Workflow[] = [
     metaDescription:
       "Follows up on unpaid invoices on a schedule, in a tone you would put your name to, and stops the moment the customer pays. No more evenings chasing money.",
     demoDescription:
-      "Click through the Invoice & Payment Reminders automation on a made-up business: each follow-up, and the moment it stops. No signup, nothing to install.",
+      "Demo: get paid without chasing. Click through each follow-up, and the moment it stops, on a made-up business. No signup, nothing to install.",
     stats: [
       {
         value: "39%",
@@ -505,12 +505,12 @@ export const workflows: Workflow[] = [
     hero: {
       headline: "A new customer signs up, and then hears nothing until you turn up",
       subhead:
-        "The welcome you meant to send, the agreement you meant to chase, the gate code nobody thought to ask for: it all lands on you at the end of a long day, or it doesn't land at all. This sends the welcome the moment they book, collects the paperwork and the access details in one message, and gets the first visit on the calendar before you've read the notification.",
+        "The welcome you meant to send, the agreement you meant to chase, the gate code nobody thought to ask for: it all lands on you at the end of a long day, or it doesn't land at all. This sends the welcome you approved the moment a job is agreed, asks for the paperwork and the access details in one message, and confirms the visit window your office set.",
     },
     metaDescription:
-      "Sends the welcome the moment a customer books, collects the paperwork and access details in one message, and gets the first visit onto the calendar.",
+      "Sends the welcome you approved the moment a job is agreed, asks for the paperwork and access details in one message, and confirms the visit window you set.",
     demoDescription:
-      "Click through the New-Customer Onboarding automation on a made-up business: welcome, paperwork, access details and first visit. No signup, nothing to install.",
+      "Demo: welcome new customers. Click through the welcome, the paperwork, the access details and the visit window on a made-up business. No signup.",
     stats: [],
     painPoints: [
       "You meant to send a proper welcome the night they signed up. It's Wednesday and it's still sitting in your drafts.",
@@ -527,7 +527,7 @@ export const workflows: Workflow[] = [
       {
         title: "The welcome gets written in your voice",
         description:
-          "It reads what they actually booked (the service, the property, how they'd like to be visited) and writes a welcome that names it back to them, along with who's coming and what happens on the visit. Not a template with their name pasted at the top.",
+          "It reads what was agreed (the job, the property, who's coming) and fills in the welcome you wrote and approved, so it names the job back to them and says what happens on the visit.",
       },
       {
         title: "Everything they need gets gathered in one place",
@@ -537,12 +537,12 @@ export const workflows: Workflow[] = [
       {
         title: "It goes out while they're still thinking about you",
         description:
-          "Text and email, sent the moment they book, with the agreement as a one-tap sign and the access question in the same message. They're not hunting through a portal to find it.",
+          "Text and email, sent the moment the job is agreed, with the paperwork and the access question in the same message. They're not hunting through a portal to find it.",
       },
       {
         title: "The first visit lands on the calendar",
         description:
-          "It offers a slot against your real availability and the right route, books it when they confirm, and reminds them the day before. You didn't touch the calendar.",
+          "The message carries the visit window your office set. The customer confirms it, or asks for a change, and a change goes to your office. It reminds them the day before.",
       },
       {
         title: "You see what it actually did",
@@ -577,8 +577,8 @@ export const workflows: Workflow[] = [
       rows: [
         {
           eyebrow: "The welcome",
-          title: "It reads what they actually booked",
-          body: "The AI reads the service, the property, how they'd like to be visited, then writes a welcome that names it back to them, along with who's coming and what happens on the visit. Not a template with their name pasted at the top.",
+          title: "Your welcome, filled in for this job",
+          body: "The AI reads the job, the property and who's coming, then fills in the welcome you wrote and approved. It names the job back to them and says what happens on the visit. It states no price.",
           snippet: "booking",
         },
         {
@@ -590,8 +590,8 @@ export const workflows: Workflow[] = [
         },
         {
           eyebrow: "The first visit",
-          title: "It lands on the calendar without you touching it",
-          body: "A slot gets offered against your real availability and the right route, booked the moment they confirm, with a reminder the day before. You never open the calendar.",
+          title: "The visit window your office set, confirmed",
+          body: "The welcome carries the window your office set. The customer confirms it, and a request to change it goes to a person. A reminder goes out the day before.",
           snippet: "schedule",
         },
       ],
@@ -613,7 +613,7 @@ export const workflows: Workflow[] = [
     metaDescription:
       "Pulls the numbers from your job software, invoicing and calendar every week and puts a short, readable summary in your inbox. What you do next is your call.",
     demoDescription:
-      "Click through the Weekly Owner Reports automation on a made-up business: scattered numbers in, a readable summary out. No signup, nothing to install.",
+      "Demo: your numbers, every week. Click through scattered numbers going in and a readable summary coming out, on a made-up business. No signup.",
     stats: [],
     painPoints: [
       "Your jobs live in one system, your invoices in another, and your calendar somewhere else. None of them talk to each other.",
@@ -643,9 +643,9 @@ export const workflows: Workflow[] = [
           "Same day, same time, every week: Monday morning, Friday afternoon, whatever fits how you work. It shows up whether the week was good or bad.",
       },
       {
-        title: "You can act straight from the email",
+        title: "The two things to look at stay in view",
         description:
-          "If something needs chasing, the report gives you a button for it: send the invoice reminder, follow up on the quote. You don't have to go find the right tool and log in.",
+          "The report names one or two things to look at, such as an invoice that has sat unpaid. One tap keeps them on next week's report. Nothing goes to a customer.",
       },
       {
         title: "You see what it actually did",
@@ -687,14 +687,14 @@ export const workflows: Workflow[] = [
         {
           eyebrow: "The digest",
           title: "It writes it in plain English",
-          body: "Not a dashboard, not a wall of charts. A few short paragraphs you can read on your phone in the truck: the win, the one thing to watch, and a single action to take.",
+          body: "Not a dashboard, not a wall of charts. A few short paragraphs you can read on your phone in the truck: the week's numbers and one or two things to look at.",
           snippet: "deliver",
           flip: true,
         },
         {
           eyebrow: "The follow-through",
-          title: "You can act straight from the email",
-          body: "If something needs chasing, the report gives you a button for it: send the invoice reminder, follow up on the quote. You don't have to go find the right tool and log in.",
+          title: "The two things to look at stay in view",
+          body: "The report names one or two things to look at, such as an invoice that has sat unpaid. One tap keeps them on next week's report. Nothing goes to a customer.",
           snippet: "act",
         },
       ],
@@ -716,7 +716,7 @@ export const workflows: Workflow[] = [
     metaDescription:
       "Moves job details between your scheduler, invoicing and books so data is entered once and lands wherever it is needed. No retyping, no records that disagree.",
     demoDescription:
-      "Click through the Tool-to-Tool Sync automation on a made-up business: one entry in the scheduler, landing in invoicing and books. No signup, no install.",
+      "Demo: stop typing jobs in twice. Click through one job entered once, landing in invoicing and the books, on a made-up business. No signup, no install.",
     stats: [],
     painPoints: [
       "You type the customer's address into the scheduler, then type the same address into the invoice, and one of them ends up with a typo.",
@@ -778,21 +778,21 @@ export const workflows: Workflow[] = [
       rows: [
         {
           eyebrow: "The entry",
-          title: "Typed once, not four times",
+          title: "Typed once, not twice",
           body: "A job comes in wherever you already work: the booking form, the scheduler, a call written up afterwards. That single entry is the trigger; nobody has to remember to copy it into anything else.",
           snippet: "intake",
         },
         {
           eyebrow: "The reshaping",
           title: "Each tool gets the shape it expects",
-          body: "Your books want a billing line. The crew app wants a work order and an address. The same facts get turned into what each tool actually needs, instead of being force-fed a format it quietly rejects.",
+          body: "Your job software holds a job and an address. Your books want a customer and an invoice line. The same facts get turned into what each tool actually needs, instead of being force-fed a format it quietly rejects.",
           snippet: "mapping",
           flip: true,
         },
         {
           eyebrow: "The write",
-          title: "All four tools update together",
-          body: "Every record goes out at once, and each write gets confirmed before it's called done, so a tool that's down or rejects the update gets retried and flagged, not silently dropped.",
+          title: "Both records are saved, and checked",
+          body: "Each write gets confirmed before it's called done, so a tool that's down or rejects the update gets retried and flagged, not silently dropped. A customer who may already be on file waits for a person to decide.",
           snippet: "sync",
         },
       ],
@@ -814,7 +814,7 @@ export const workflows: Workflow[] = [
     metaDescription:
       "Reads an incoming request, builds an itemized quote from your own pricing and puts it in front of you to approve the same day, not after dinner.",
     demoDescription:
-      "Click through the Automated Quoting automation on a made-up business: the request, the itemized quote and your approval. No signup, nothing to install.",
+      "Demo: quotes drafted for you to approve. Click through the request, the itemized quote and your approval on a made-up business. No signup.",
     stats: [],
     painPoints: [
       "You're still hand-figuring an estimate at the kitchen table, because the day was full of actual work.",
@@ -918,7 +918,7 @@ export const workflows: Workflow[] = [
     metaDescription:
       "Sorts incoming jobs against skills, zones and the arrival windows you have already promised, routes each van and tells the customer when to expect someone.",
     demoDescription:
-      "Click through the Job Scheduling & Dispatch automation on a made-up business: the job pile, the routing, the customer notice. No signup, nothing to install.",
+      "Demo: help your office plan the day. Click through the job pile, the routing and the customer notice on a made-up business. No signup.",
     stats: [],
     painPoints: [
       "You start the morning rearranging the whiteboard, because the calls that landed overnight don't fit the day you'd already worked out.",

@@ -3,6 +3,7 @@ import {
   activeCampaign,
   campaignHome,
   campaigns,
+  blogFor,
   footerLinksFor,
   navFor,
   otherCampaign,
@@ -132,5 +133,35 @@ describe("footer links", () => {
 
   it("points About at the campaign's own route while it is inactive", () => {
     expect(footerLinksFor("startup", "smb")[2]).toEqual({ label: "About", href: "/startups#about" });
+  });
+});
+
+// Brian, 14 Dec 2026: the blog list page talks to the active campaign's reader.
+describe("the blog framing follows the campaign", () => {
+  it("talks to contractors while small business is active", () => {
+    expect(blogFor("smb")).toEqual({
+      intro:
+        "Plain-English notes on catching more calls and leads, AI answering that doesn't embarrass you, and what it all costs. For Texas contractors.",
+      emptyLead: "Until then, see it work:",
+      emptyLinkLabel: "try the two demos",
+      emptyHref: "/#demos",
+    });
+  });
+
+  it("talks to startups when startup is active", () => {
+    expect(blogFor("startup")).toEqual({
+      intro:
+        "Plain-English notes on AI strategy, AI costs, and seeing inside your AI, for startup founders and CTOs.",
+      emptyLead: "Until then, see where your startup stands:",
+      emptyLinkLabel: "take the free Startup AI Scorecard",
+      emptyHref: "/scorecard",
+    });
+  });
+
+  it("keeps each intro inside the meta description limits", () => {
+    for (const active of ["smb", "startup"] as const) {
+      expect(blogFor(active).intro.length).toBeGreaterThanOrEqual(70);
+      expect(blogFor(active).intro.length).toBeLessThanOrEqual(160);
+    }
   });
 });

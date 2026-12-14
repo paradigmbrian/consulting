@@ -2,7 +2,7 @@ import BookCallButton from "../BookCallButton";
 import Highlight from "../startup/Highlight";
 import PayButton from "../startup/PayButton";
 import { hero, heroCard } from "../../data/smbHome";
-import { leakCheck, smbCta, smbPrice } from "../../data/smbOffers";
+import { leakCheck, smbCta } from "../../data/smbOffers";
 import "../shared-sections.css";
 import "../Home.css";
 import "../startup/startup.css";
@@ -32,7 +32,7 @@ const SmbHero = () => {
                 <p className="su-hero-card-label">Start here</p>
                 <p className="su-hero-card-title">{leakCheck.name}</p>
               </div>
-              <p className="su-hero-card-figure">{smbPrice(leakCheck)}</p>
+              <p className="su-hero-card-figure smb-hero-card-headline">{heroCard.headline}</p>
               <p className="smb-hero-card-body">{heroCard.body}</p>
               <PayButton href={cta.href} label={cta.label} tone="amber" />
             </div>

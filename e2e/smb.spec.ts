@@ -102,6 +102,10 @@ test.describe("content", () => {
         "I track every call an AI makes. On one build, that found a change that cut cost per question by 76%.",
       );
       await expect(main.locator("a[href*='case-study']")).toHaveCount(0);
+      // The hero card leads with what the buyer gets; the price is on the button.
+      const card = main.locator(".smb-hero-card");
+      await expect(card.locator(".smb-hero-card-headline")).toHaveText("Your own numbers in two weeks");
+      await expect(card.getByRole("link", { name: "Start the Check ($500)" })).toHaveCount(1);
       await expect(main.locator(".smb-wont")).toContainText(
         "On calls and texts, the AI never quotes a price or books a job. You or your office do.",
       );
@@ -179,7 +183,46 @@ test.describe("content", () => {
     await page.goto("/small-business/review-generation");
     const main = page.getByRole("main");
     await expect(main).not.toContainText(/draft|97%|74%/i);
-    await expect(main).toContainText("Every customer gets the same one-tap review link.");
+    // The link is in the first text, so a customer who never replies has it too.
+    await expect(main).toContainText(
+      "asks every customer how the job went, with your Google review link in the same text",
+    );
+    await expect(main).toContainText("g.page/r/summit-air");
+    await expect(main).toContainText("Unhappy reply → owner alert today.");
+    await expect(main).not.toContainText(/who replies|Send a one-tap/i);
+  });
+
+  test("the missed-call page says the text line is automatic", async ({ page }) => {
+    await page.goto("/small-business/missed-call-text-back");
+    const main = page.getByRole("main");
+    await expect(main).toContainText("Hi, this is Summit Air & Plumbing's automatic text line.");
+    await expect(main).toContainText(
+      "Yes. The first text says it's an automatic text line, and every reply says a person will call back.",
+    );
+  });
+
+  test("the reviews demo sends the link first, then only a thank-you", async ({ page }) => {
+    await page.goto("/small-business/review-generation/demo");
+    await expect(page.locator(".flow-node-label")).toHaveText([
+      "Appointment done",
+      "Request the review",
+      "Read & route",
+      "Thanks sent",
+      "Unhappy: owner alerted",
+      "Results",
+    ]);
+  });
+
+  test("no use-case page or demo still shows another industry", async ({ page }) => {
+    for (const route of demoRoutes) {
+      for (const path of [route.replace(/\/demo$/, ""), route]) {
+        await page.goto(path);
+        const text = await page.locator("body").innerText();
+        expect(text, path).not.toMatch(
+          /Riverbend|Dental|Clearwater|\bPool\b|Evergreen|\bLawn\b|Guardian|\bPest\b|Tool-to-Tool|who replies|Send a one-tap|for startup founders/i,
+        );
+      }
+    }
   });
 
   test("no page shows an old price or the old Check link", async ({ page }) => {
@@ -263,7 +306,7 @@ test.describe("on a phone", () => {
     test(`header and footer links are at least 44px tall: ${path}`, async ({ page }) => {
       await page.goto(path);
       const heights = await page
-        .locator("header a, footer a")
+        .locator("header a, footer a, .smb-later-list a")
         .evaluateAll((links) =>
           links.map((a) => ({ text: a.textContent, h: Math.round(a.getBoundingClientRect().height) })),
         );

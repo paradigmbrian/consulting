@@ -21,7 +21,7 @@ test("the committed switch is the small business campaign", () => {
   expect(activeCampaign).toBe("smb");
 });
 
-for (const path of ["/", "/small-business", "/lead-leak-check", "/small-business/tool-sync", "/terms", "/privacy"]) {
+for (const path of ["/", "/small-business", "/lead-leak-check", "/small-business/tool-sync", "/terms", "/privacy", "/blog"]) {
   test(`small business header and footer: ${path}`, async ({ page }) => {
     await page.goto(path);
     expect(await headerLinks(page)).toEqual(SMB_NAV);
@@ -34,7 +34,7 @@ for (const path of ["/", "/small-business", "/lead-leak-check", "/small-business
   });
 }
 
-for (const path of ["/startups", "/services/ai-strategy-sprint", "/services/fractional-ai-lead", "/scorecard", "/blog"]) {
+for (const path of ["/startups", "/services/ai-strategy-sprint", "/services/fractional-ai-lead", "/scorecard"]) {
   test(`startup header and footer: ${path}`, async ({ page }) => {
     await page.route("https://tally.so/**", (r) => r.abort());
     await page.goto(path);

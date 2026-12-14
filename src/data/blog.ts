@@ -4,9 +4,7 @@
  */
 export const BLOG_PATH = "/blog";
 export const BLOG_TITLE = "Blog";
-/** The one-line intro on the list page. It is also the meta description. */
-export const BLOG_INTRO =
-  "Plain-English notes on AI strategy, AI costs, and seeing inside your AI, for startup founders and CTOs.";
+// The list page's intro lives in data/campaign.ts (blogFor): it follows the active campaign.
 export const BLOG_RSS_PATH = "/blog/rss.xml";
 
 export const blogPostPath = (slug: string): string => `${BLOG_PATH}/${slug}`;

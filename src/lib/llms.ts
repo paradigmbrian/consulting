@@ -1,5 +1,11 @@
-import { BLOG_INTRO, BLOG_PATH, BLOG_TITLE, blogPostPath } from "../data/blog";
-import { activeCampaign, campaigns, otherCampaign, type Campaign } from "../data/campaign";
+import { BLOG_PATH, BLOG_TITLE, blogPostPath } from "../data/blog";
+import {
+  activeCampaign,
+  blogFor,
+  campaigns,
+  otherCampaign,
+  type Campaign,
+} from "../data/campaign";
 import { buildProject, check, retainer, session, sprint, usd } from "../data/offers";
 import { publishedServices, servicePath } from "../data/services";
 import { SCORECARD_DESCRIPTION, SCORECARD_PATH, SCORECARD_TITLE } from "../data/scorecard";
@@ -86,7 +92,7 @@ export function buildLlmsTxt(active: Campaign = activeCampaign): string {
     ...(posts.length > 0
       ? [
           section(BLOG_TITLE, [
-            link(BLOG_TITLE, BLOG_PATH, BLOG_INTRO),
+            link(BLOG_TITLE, BLOG_PATH, blogFor(active).intro),
             ...posts.map((p) => link(p.title, blogPostPath(p.slug), p.description)),
           ]),
         ]

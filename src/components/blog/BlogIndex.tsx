@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BLOG_INTRO, BLOG_TITLE, blogPostPath } from "@/data/blog";
-import { SCORECARD_PATH } from "@/data/scorecard";
+import { BLOG_TITLE, blogPostPath } from "@/data/blog";
+import { blogFor } from "@/data/campaign";
 import { resolveImage } from "@/lib/blog/assets";
 import { formatDay, isPublished, visiblePosts, type Post } from "@/lib/blog/posts";
 import "../startup/startup.css";
@@ -45,13 +45,14 @@ const PostCard = ({ post }: { post: Post }) => {
 
 const BlogIndex = () => {
   const posts = visiblePosts();
+  const framing = blogFor();
   return (
     <>
       <section className="su-band blog-head">
         <div className="container">
           <div className="blog-head-inner">
             <h1 className="blog-head-title">{BLOG_TITLE}</h1>
-            <p className="blog-head-intro">{BLOG_INTRO}</p>
+            <p className="blog-head-intro">{framing.intro}</p>
           </div>
         </div>
       </section>
@@ -67,9 +68,9 @@ const BlogIndex = () => {
             <div className="blog-empty">
               <p className="blog-empty-title">First post coming soon</p>
               <p>
-                Until then, see where your startup stands:{" "}
-                <Link href={SCORECARD_PATH} className="su-text-link">
-                  take the free Startup AI Scorecard
+                {framing.emptyLead}{" "}
+                <Link href={framing.emptyHref} className="su-text-link">
+                  {framing.emptyLinkLabel}
                 </Link>
                 .
               </p>

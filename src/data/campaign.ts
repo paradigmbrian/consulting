@@ -20,6 +20,8 @@
  *      the sitemap too. They stay live. The blog, /terms and /privacy are
  *      always indexed. See routeSeo() in lib/seo.ts.
  *   5. llms.txt: the active campaign is listed first.
+ *   5b. The blog list page (/blog): its intro, meta description, header,
+ *      footer and call button. Post pages stay with the startup campaign.
  *   6. Where a campaign's logo and its home links ("About", "Demos") go: "/"
  *      while it is active, its own route while it is not.
  *
@@ -42,6 +44,13 @@ import { SMALL_BUSINESS_PATH } from "./smallBusiness";
 import { LEAD_CATCH_SETUP_PATH, LEAD_LEAK_CHECK_PATH, WATCH_PLAN_PATH } from "./smbOffers";
 
 export type Campaign = "smb" | "startup";
+
+export interface BlogFraming {
+  intro: string;
+  emptyLead: string;
+  emptyLinkLabel: string;
+  emptyHref: string;
+}
 
 export const activeCampaign: Campaign = "smb";
 
@@ -78,6 +87,12 @@ export interface CampaignConfig {
   otherCampaignLink: NavItem;
   /** Set to false to hide that footer link. The other home stays live either way. */
   showOtherCampaignLink: boolean;
+  /**
+   * The framing of the blog LIST page (/blog) while this campaign is active:
+   * its intro (also the meta description, the RSS description and the llms.txt
+   * line) and the line shown while no post is live. Posts keep their own voice.
+   */
+  blog: BlogFraming;
 }
 
 export const campaigns: Record<Campaign, CampaignConfig> = {
@@ -109,6 +124,14 @@ export const campaigns: Record<Campaign, CampaignConfig> = {
     ogHomeTitle: "Catch the calls and leads you miss while you're on a job",
     otherCampaignLink: { label: "For startups", href: STARTUPS_PATH },
     showOtherCampaignLink: true,
+    blog: {
+      // Brian's wording, 14 Dec 2026.
+      intro:
+        "Plain-English notes on catching more calls and leads, AI answering that doesn't embarrass you, and what it all costs. For Texas contractors.",
+      emptyLead: "Until then, see it work:",
+      emptyLinkLabel: "try the two demos",
+      emptyHref: `${SMALL_BUSINESS_PATH}#demos`,
+    },
   },
   startup: {
     key: "startup",
@@ -126,6 +149,13 @@ export const campaigns: Record<Campaign, CampaignConfig> = {
     ogHomeTitle: "AI strategy for startups, from an engineer who ships it",
     otherCampaignLink: { label: "For small businesses", href: SMALL_BUSINESS_PATH },
     showOtherCampaignLink: true,
+    blog: {
+      intro:
+        "Plain-English notes on AI strategy, AI costs, and seeing inside your AI, for startup founders and CTOs.",
+      emptyLead: "Until then, see where your startup stands:",
+      emptyLinkLabel: "take the free Startup AI Scorecard",
+      emptyHref: SCORECARD_PATH,
+    },
   },
 };
 
@@ -159,6 +189,13 @@ const onHome = (campaign: Campaign, active: Campaign) => (item: NavItem): NavIte
   return item.href.startsWith(own)
     ? { ...item, href: campaignAnchor(campaign, item.href.slice(own.length), active) }
     : item;
+};
+
+/** The blog list page's framing: the active campaign's, with its home link resolved. */
+export const blogFor = (active: Campaign = activeCampaign): BlogFraming => {
+  const framing = campaigns[active].blog;
+  const link = onHome(active, active)({ label: framing.emptyLinkLabel, href: framing.emptyHref });
+  return { ...framing, emptyHref: link.href };
 };
 
 /** The header links of a campaign, in order, ending with About. */

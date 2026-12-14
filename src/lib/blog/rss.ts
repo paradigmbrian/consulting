@@ -1,4 +1,5 @@
-import { BLOG_AUTHOR_NAME, BLOG_INTRO, BLOG_PATH, BLOG_RSS_PATH, BLOG_TITLE, blogPostPath } from "../../data/blog";
+import { blogFor } from "../../data/campaign";
+import { BLOG_AUTHOR_NAME, BLOG_PATH, BLOG_RSS_PATH, BLOG_TITLE, blogPostPath } from "../../data/blog";
 import { SITE_SHORT_NAME, SITE_URL } from "../../data/site";
 import type { Post } from "./posts";
 
@@ -28,7 +29,7 @@ export function buildRss(posts: Post[]): string {
     "  <channel>",
     `    <title>${escape(`${SITE_SHORT_NAME} ${BLOG_TITLE}`)}</title>`,
     `    <link>${SITE_URL}${BLOG_PATH}</link>`,
-    `    <description>${escape(BLOG_INTRO)}</description>`,
+    `    <description>${escape(blogFor().intro)}</description>`,
     "    <language>en-us</language>",
     `    <atom:link href="${SITE_URL}${BLOG_RSS_PATH}" rel="self" type="application/rss+xml" />`,
     ...items,

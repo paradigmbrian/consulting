@@ -14,8 +14,13 @@ export const hero = {
 };
 
 /** The card beside the hero text. Its name, price and button come from smbOffers.ts. */
+/**
+ * The card beside the hero. The big line says what the buyer gets, not the
+ * price (Brian, 14 Dec 2026): the button under it states the price.
+ */
 export const heroCard = {
-  body: "Your own numbers in two weeks: missed calls, slow replies, leads nobody answered. Credited if you go ahead. 30-day money-back.",
+  headline: "Your own numbers in two weeks",
+  body: "Missed calls, slow replies, leads nobody answered. Credited if you go ahead. 30-day money-back.",
 };
 
 export const pains: string[] = [
