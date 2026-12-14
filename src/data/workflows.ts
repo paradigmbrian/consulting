@@ -602,7 +602,7 @@ export const workflows: Workflow[] = [
     label: "Your numbers, every week",
     seoTitle: "Weekly Owner Reports for Contractors",
     icon: FaChartLine,
-    cardSummary: "The numbers that matter, in your inbox",
+    cardSummary: "Calls, jobs and cash, in your inbox every Monday",
     hasDemo: true,
     published: true,
     hero: {
